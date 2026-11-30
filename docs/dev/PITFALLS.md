@@ -59,6 +59,12 @@
   (`./scripts/build_release.sh <id>`). A full build rezips every plugin and
   changes every zip's sha256 in the manifest without changing a single
   version (Spelling Bee 1.2.11, 2026-11-24).
+- `fleet_patch_bump.py --push` handles one family at a time, game-common by
+  default: after a release of both libraries, run it with `--lib common`
+  and again with `--lib sudoku_common`, or the sudoku family's bumps stay
+  local while the monorepo already points at them (2026-11-30: seven
+  plugins, caught by the release check, pushed 20 minutes later). Check
+  afterwards that every pointer's commit is on its remote.
 - `build_release.sh` takes one plugin id: `build_release.sh a b c` builds
   `a` only and says "1 plugin(s) built" without a warning. Loop over the ids
   (2026-11-26, a six-plugin release).

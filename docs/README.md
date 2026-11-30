@@ -6,7 +6,7 @@ A collection of game and utility plugins for [KOReader](https://koreader.rocks/)
 
 ---
 
-## 🎮 Games (112 plugins)
+## 🎮 Games (119 plugins)
 
 | Plugin | Description |
 |---|---|
@@ -27,6 +27,7 @@ A collection of game and utility plugins for [KOReader](https://koreader.rocks/)
 | [Cave](https://github.com/t2ym5u/cave.koplugin) | Navigate through a cave |
 | [Checkers](https://github.com/t2ym5u/checkers.koplugin) | Draughts / Checkers with an AI opponent (fork of kbarni/checkers.koplugin) |
 | [Chess Puzzles](https://github.com/t2ym5u/chesspuzzles.koplugin) | Rated chess tactics: find the winning move in 10,000 puzzles from real games (Lichess database, CC0), and 58 guided lessons. Adaptive difficulty that follows your rating, themes, hints and a Daily Challenge. |
+| [Chinese Checkers](https://github.com/t2ym5u/chinesecheckers.koplugin) | Race your ten pieces across the star by steps and chains of jumps: 2, 3, 4 or 6 players, any of them the computer. |
 | [Chiffres et Lettres](https://github.com/t2ym5u/numletters.koplugin) | Numbers and letters game (fr) |
 | [Code Words](https://github.com/t2ym5u/codewords.koplugin) | Two teams, one grid of 25 words: spymasters give one-word clues, operatives find their agents and avoid the assassin. Also Double Agents, a cooperative mode for two readers. |
 | [Color Nonogram](https://github.com/t2ym5u/colornonogram.koplugin) | Nonogram with multiple colors |
@@ -34,9 +35,11 @@ A collection of game and utility plugins for [KOReader](https://koreader.rocks/)
 | [Detective](https://github.com/t2ym5u/detective.koplugin) | Logic deduction cases: read the clues, fill the grid, find who did it, where and with what. Also Case for Two: two readers share out the clues. |
 | [Dice](https://github.com/t2ym5u/dice.koplugin) | Roll virtual dice with a configurable number of faces and dice |
 | [Dominosa](https://github.com/t2ym5u/dominosa.koplugin) | Lay a full set of dominoes on the number grid |
+| [Dot Sudoku](https://github.com/t2ym5u/dotsudoku.koplugin) | Sudoku with dots between cells: white for consecutive digits, black for a digit and its double. |
 | [Dots and Boxes](https://github.com/t2ym5u/dotsandboxes.koplugin) | Dots and Boxes — draw lines, close boxes, keep control. |
 | [Draw & Guess](https://github.com/t2ym5u/pictionary.koplugin) | Draw the word, your team guesses (FR « Dessine et devine ») |
 | [Guide & Explorer](https://github.com/t2ym5u/mazeguide.koplugin) | Two readers, one maze: the guide has the map, the explorer is lost inside and sees only the cells around. Talk your way to the key, then the door. |
+| [Havannah](https://github.com/t2ym5u/havannah.koplugin) | Havannah — make a ring, a bridge between two corners or a fork touching three sides, against the AI or a friend. |
 | [Hidden Differences](https://github.com/t2ym5u/spotdiff.koplugin) | Two readers, two grids of symbols that differ in a few cells: describe yours aloud and find the differences together. |
 | [Mystery Face](https://github.com/t2ym5u/mysteryface.koplugin) | Two readers, two secret characters among drawn faces: ask yes/no questions and be the first to find the other's. |
 | [Naval Duel](https://github.com/t2ym5u/navalduel.koplugin) | Battleship for two readers: hide your fleet, call your shots aloud, and your reader answers honestly for you. |
@@ -59,6 +62,7 @@ A collection of game and utility plugins for [KOReader](https://koreader.rocks/)
 | [Heyawake](https://github.com/t2ym5u/heyawake.koplugin) | Shade cells in walled rooms: numbers count the shaded cells, white cells stay connected. |
 | [Hidato](https://github.com/t2ym5u/hidato.koplugin) | Fill a grid with consecutive numbers |
 | [Hitori](https://github.com/t2ym5u/hitori.koplugin) | Blacken cells so no number repeats |
+| [Irregular Sudoku](https://github.com/t2ym5u/jigsawsudoku.koplugin) | Sudoku with nine irregular regions instead of the 3×3 boxes; their shapes change every game. |
 | [KenKen](https://github.com/t2ym5u/kenken.koplugin) | Arithmetic cage puzzle |
 | [Klotski](https://github.com/t2ym5u/klotski.koplugin) | Sliding-block puzzle: slide the blocks around the tray to bring the big square out through the gap at the bottom. The classic Red Donkey and 1600 more levels in four difficulties, hints and a Daily Challenge. |
 | [Letter Pyramid](https://github.com/t2ym5u/letterpyramid.koplugin) | Build a pyramid of words, one letter more on every row: pyramid, upside down or diamond, three levels, English and French, hints and a Daily Challenge. |
@@ -80,6 +84,7 @@ A collection of game and utility plugins for [KOReader](https://koreader.rocks/)
 | [Numberlink](https://github.com/t2ym5u/numberlink.koplugin) | Connect matching numbers with paths |
 | [Numbrix](https://github.com/t2ym5u/numbrix.koplugin) | Connect numbers in sequence |
 | [Nurikabe](https://github.com/t2ym5u/nurikabe.koplugin) | Divide grid into black and white regions |
+| [Odd-Even Sudoku](https://github.com/t2ym5u/oddevensudoku.koplugin) | Sudoku where marked cells must hold an even or an odd digit, with fewer given digits. |
 | [Othello](https://github.com/t2ym5u/othello.koplugin) | Flip your opponent's discs |
 | [Party Questions](https://github.com/t2ym5u/partyquestions.koplugin) | Party card decks to read aloud: Would you rather, Never have I ever, Who's most likely to, Hot seat and more. |
 | [Pass the Word](https://github.com/t2ym5u/passeword.koplugin) | Word-guessing party game for four, two teams of two, inspired by the classic TV game: one-word clues, a 4-round qualification, then a 5-level final with a prize pyramid. |
@@ -121,6 +126,8 @@ A collection of game and utility plugins for [KOReader](https://koreader.rocks/)
 | [Word Pyramid](https://github.com/t2ym5u/wordpyramid.koplugin) | Word-guessing party game for four, two teams of two, inspired by the classic French TV word game: one-word clues that cost bricks, riddles, ping-pong, against the clock, proper names, then the Great Pyramid final. |
 | [Word Search](https://github.com/t2ym5u/wordsearch.koplugin) | Find hidden words in a letter grid |
 | [Wordle](https://github.com/t2ym5u/wordle.koplugin) | Guess the 5-letter word in 6 tries |
+| [XV Sudoku](https://github.com/t2ym5u/xvsudoku.koplugin) | Sudoku with X and V between cells: X for two digits adding up to 10, V for 5. |
+| [Y](https://github.com/t2ym5u/ygame.koplugin) | Y — join the three sides of the triangle with one group of stones, against the AI or a friend. |
 | [Yahtzee](https://github.com/t2ym5u/yahtzee.koplugin) | Classic five-dice game: roll, hold and fill your score sheet. Solo, hotseat or against the computer. |
 
 ---

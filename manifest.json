@@ -958,6 +958,46 @@
       }
     },
     {
+      "id": "chinesecheckers",
+      "dir": "chinesecheckers.koplugin",
+      "fullname": "Chinese Checkers",
+      "description": "Race your ten pieces across the star by steps and chains of jumps: 2, 3, 4 or 6 players, any of them the computer.",
+      "description_i18n": {
+        "fr": "Faites traverser l'étoile à vos dix pions, par pas et par sauts en chaîne : 2, 3, 4 ou 6 joueurs, chacun pouvant être l'ordinateur.",
+        "es": "Cruza la estrella con tus diez fichas, a pasos y con saltos encadenados: 2, 3, 4 o 6 jugadores, cualquiera de ellos el ordenador.",
+        "de": "Bring deine zehn Steine mit Schritten und Sprungketten über den Stern: 2, 3, 4 oder 6 Spieler, jeder davon auch der Computer."
+      },
+      "category": "board",
+      "version": "1.0.0",
+      "files": [
+        "_meta.lua",
+        "ai.lua",
+        "board.lua",
+        "board_widget.lua",
+        "i18n_fr.lua",
+        "main.lua",
+        "screen.lua",
+        "images/chinesecheckers.png"
+      ],
+      "sha256": {
+        "_meta.lua": "0e6aa0c6d9dfd04e50ed0067569793f77fb71f9d3309ddfebe6228d9e68ad0fb",
+        "ai.lua": "751e984f804b9ae77fd83a7de60c39d5e9a63b213230809363847fba630a8a0d",
+        "board.lua": "8cf4f3e111d3f798c734b30a5c62da0efdb2628ff26fbb43202f39d707d58985",
+        "board_widget.lua": "318c23110b912c86e86b2db8b863cf3941859b5054217a71355441a12a76ff9b",
+        "i18n_fr.lua": "b1a2333f3607f6b64f5f36d4a8db22836a5292575a3bff0423254aa819a4a2f3",
+        "main.lua": "f2e340f08af2b1ce2d3e005eee2709ee54b105b1c3876898b28df33d6974a4b1",
+        "screen.lua": "6662ca133b7b9599d0e737eb7a24461a8d1cfba3c501ee71ce3c3e62074070db",
+        "images/chinesecheckers.png": "ce8f5b2fb552a5e95cdf9fe3a86053adf0a38e2309df3142f831fdce1d43acf0"
+      },
+      "common_lib": "common",
+      "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/chinesecheckers.koplugin/main/",
+      "zip": {
+        "path": "dist/chinesecheckers.zip",
+        "sha256": "f7f3c17850125c500b70f992b94036de1594d58a4aa4704b31689023ba39fc43",
+        "size": 181608
+      }
+    },
+    {
       "id": "codewords",
       "dir": "codewords.koplugin",
       "fullname": "Code Words",
@@ -1451,6 +1491,46 @@
         "path": "dist/dotsandboxes.zip",
         "sha256": "c932cfee8475ad475a73c160f713646f176417348f215d721ed0baa479cfe114",
         "size": 162309
+      }
+    },
+    {
+      "id": "dotsudoku",
+      "dir": "dotsudoku.koplugin",
+      "fullname": "Dot Sudoku",
+      "description": "Sudoku with dots between cells: white for consecutive digits, black for a digit and its double.",
+      "description_i18n": {
+        "fr": "Sudoku avec des points entre les cases : blanc pour deux chiffres qui se suivent, noir pour un chiffre et son double.",
+        "es": "Sudoku con puntos entre casillas: blanco para cifras consecutivas, negro para una cifra y su doble.",
+        "de": "Sudoku mit Punkten zwischen Feldern: weiß für aufeinanderfolgende Ziffern, schwarz für eine Ziffer und ihr Doppeltes."
+      },
+      "category": "sudoku",
+      "version": "1.0.0",
+      "files": [
+        "_meta.lua",
+        "board.lua",
+        "board_widget.lua",
+        "i18n.lua",
+        "i18n_fr.lua",
+        "main.lua",
+        "screen.lua",
+        "images/dotsudoku.png"
+      ],
+      "sha256": {
+        "_meta.lua": "e4af57ef600f5a8ab1cf6ef1be02e441203295e7f29eced22f81e6058fa3c786",
+        "board.lua": "fd60198c1a577d414a6261bacbec50780deaad33e5d3071689dd19bbdb811af7",
+        "board_widget.lua": "7ad6e9d127bba342e6be02105eada2d2bd4e5d931dbaefa6252e829962298c7e",
+        "i18n.lua": "60b0a583e37dad43557e2c532b467601cadf6852af6aed3c19bc0054caf49d1d",
+        "i18n_fr.lua": "d8d3f57dc79ff661ff6697f8ede25345d296d0e314b1d2e02b1b3bd00a9b641a",
+        "main.lua": "163ace9a4406f2d56a813b7abe171e9b695727363404c09930f112ea9bb49f28",
+        "screen.lua": "437c89dde2436b53282db0950399b851850047bc8120cb94ef2ce5dbc9b082f1",
+        "images/dotsudoku.png": "39e97593b783b3ebf901697b848b665b5c525114d4b835c3214a8f7cfcd7d312"
+      },
+      "common_lib": "sudoku_common",
+      "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/dotsudoku.koplugin/main/",
+      "zip": {
+        "path": "dist/dotsudoku.zip",
+        "sha256": "d7b59cd51dd23f9ad84523c4399d35c1e94b73ba0c74ca61a5af356da65086fe",
+        "size": 157771
       }
     },
     {
@@ -2030,6 +2110,46 @@
       }
     },
     {
+      "id": "havannah",
+      "dir": "havannah.koplugin",
+      "fullname": "Havannah",
+      "description": "Havannah — make a ring, a bridge between two corners or a fork touching three sides, against the AI or a friend.",
+      "description_i18n": {
+        "fr": "Havannah — formez un anneau, un pont entre deux coins ou une fourche qui touche trois côtés, contre l'IA ou un ami.",
+        "es": "Havannah — forma un anillo, un puente entre dos esquinas o una horquilla que toque tres lados, contra la IA o un amigo.",
+        "de": "Havannah — bilde einen Ring, eine Brücke zwischen zwei Ecken oder eine Gabel an drei Seiten, gegen die KI oder einen Freund."
+      },
+      "category": "board",
+      "version": "1.0.0",
+      "files": [
+        "_meta.lua",
+        "ai.lua",
+        "board.lua",
+        "board_widget.lua",
+        "i18n_fr.lua",
+        "main.lua",
+        "screen.lua",
+        "images/havannah.png"
+      ],
+      "sha256": {
+        "_meta.lua": "7b7bcc4242d59926d06b13cd5f34952cfa3ba1240ad1c0d89321afbb90644d23",
+        "ai.lua": "283c186f69601dde076f2d3fd04da7372a3d674085db6c56634539da14eef1b7",
+        "board.lua": "50de722635b5d251650ef32707f0e43a2a07f02e9a181819d97cfbb2aef66dcf",
+        "board_widget.lua": "d769c8a77d23b1987e48202e30f0f2af11ec9b0e31335e865914152bbca19462",
+        "i18n_fr.lua": "7c8c217ca14b7bd34711bc1ad7b946a55cce290298bf2ac593be4233624fe1d2",
+        "main.lua": "c6afae3668f800c4a1d41ddaf24ee012cc4ea80f15c918e9288f2bf659f6600a",
+        "screen.lua": "7c55a3cb46cd95538b61e508ca9bdbb6e015e2162693e0c5c30b7dec19338f8c",
+        "images/havannah.png": "3111b275e3161a1e6951d97bba54d9555a3c26cb9a220eae00b5a1127f1ef417"
+      },
+      "common_lib": "common",
+      "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/havannah.koplugin/main/",
+      "zip": {
+        "path": "dist/havannah.zip",
+        "sha256": "db8c443c5271c847ea669fa96122f9b581b04fdb9bbe374a1ab76b47496d5fb4",
+        "size": 168896
+      }
+    },
+    {
       "id": "hex",
       "dir": "hex.koplugin",
       "fullname": "Hex",
@@ -2187,6 +2307,50 @@
         "path": "dist/hitori.zip",
         "sha256": "cdd84e453e3e8f9c0e284df19da13fb5cad8a0b18481b7b35d85330b62bd1395",
         "size": 185926
+      }
+    },
+    {
+      "id": "jigsawsudoku",
+      "dir": "jigsawsudoku.koplugin",
+      "fullname": "Irregular Sudoku",
+      "description": "Sudoku with nine irregular regions instead of the 3×3 boxes; their shapes change every game.",
+      "description_i18n": {
+        "fr": "Sudoku à neuf régions irrégulières à la place des carrés 3×3 ; leurs formes changent à chaque partie.",
+        "es": "Sudoku con nueve regiones irregulares en lugar de las cajas 3×3; sus formas cambian en cada partida.",
+        "de": "Sudoku mit neun unregelmäßigen Regionen statt der 3×3-Blöcke; ihre Formen ändern sich in jeder Partie."
+      },
+      "category": "sudoku",
+      "version": "1.0.0",
+      "files": [
+        "_meta.lua",
+        "board.lua",
+        "board_widget.lua",
+        "i18n.lua",
+        "i18n_fr.lua",
+        "layouts.lua",
+        "main.lua",
+        "regions.lua",
+        "screen.lua",
+        "images/jigsawsudoku.png"
+      ],
+      "sha256": {
+        "_meta.lua": "441b6738a9414e7950b2c2464fa465df7783f289d16db0c545c369bc60719c88",
+        "board.lua": "616abb0b75fc702d0b23fa9d4e8faf6f8deeca02b86ac51573719adaa683edf8",
+        "board_widget.lua": "e79cd18d387bc0bf34ec414336776f6542437e7ad199865d30694c263a154afa",
+        "i18n.lua": "60b0a583e37dad43557e2c532b467601cadf6852af6aed3c19bc0054caf49d1d",
+        "i18n_fr.lua": "ac905cddb2bfbd0c7747f4338990b1646d539a9b1b2380ec32c7bbe8087881fb",
+        "layouts.lua": "5434d05d58c30eaaa15ab6d2b989836dfb954132c305f241a9e678d5241ecf72",
+        "main.lua": "7e409a742d11ceb44153085f42be245409b2f74a96f66f036e0e28a40c082bd8",
+        "regions.lua": "cdd312f3ad0419a3a27db22e6e5ae4e1bb0e103d648ddb4ffe33b538a22a8c2a",
+        "screen.lua": "a5013506997d4819a56bf8701c084561df1bd786634df1906ed45bd18a24bd89",
+        "images/jigsawsudoku.png": "6dc6d0e721944ec8735a19c8135591e0f200890d0bad9535bff968b486103ac6"
+      },
+      "common_lib": "sudoku_common",
+      "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/jigsawsudoku.koplugin/main/",
+      "zip": {
+        "path": "dist/jigsawsudoku.zip",
+        "sha256": "ce03d27a0de358e0abaff91b6aa6f33164033585db2035c6f540fe9bdc6c0f9e",
+        "size": 167085
       }
     },
     {
@@ -3221,6 +3385,46 @@
         "path": "dist/nurikabe.zip",
         "sha256": "33c1944fa6ae0d691381fb92c16842acb5f7f65e2bda2ffb23d47312e8b4c794",
         "size": 170451
+      }
+    },
+    {
+      "id": "oddevensudoku",
+      "dir": "oddevensudoku.koplugin",
+      "fullname": "Odd-Even Sudoku",
+      "description": "Sudoku where marked cells must hold an even or an odd digit, with fewer given digits.",
+      "description_i18n": {
+        "fr": "Sudoku où les cases marquées contiennent un chiffre pair ou impair, avec moins de chiffres donnés.",
+        "es": "Sudoku en el que las casillas marcadas llevan una cifra par o impar, con menos cifras dadas.",
+        "de": "Sudoku, in dem markierte Felder eine gerade oder ungerade Ziffer enthalten, mit weniger vorgegebenen Ziffern."
+      },
+      "category": "sudoku",
+      "version": "1.0.0",
+      "files": [
+        "_meta.lua",
+        "board.lua",
+        "board_widget.lua",
+        "i18n.lua",
+        "i18n_fr.lua",
+        "main.lua",
+        "screen.lua",
+        "images/oddevensudoku.png"
+      ],
+      "sha256": {
+        "_meta.lua": "5382057341fb7e469ed00ee2b525995f0724581eeeffc56655f0083aa6dd9821",
+        "board.lua": "ffa267e1a370264138f3facf0a97a381685f91135616e400977e41ba6f8754a1",
+        "board_widget.lua": "82c4ba0926c2f303353024e5ebe31d62a72b8e19aac861da60af325b7bef7130",
+        "i18n.lua": "60b0a583e37dad43557e2c532b467601cadf6852af6aed3c19bc0054caf49d1d",
+        "i18n_fr.lua": "77a6cca74b08a07962c2cf909c587f9d9ce2189271f6eb6672c976f515035001",
+        "main.lua": "6bb3dcc7326e1fdbfa7928a4554ec54e5cfa8f393800389bb039da1c804fc9e0",
+        "screen.lua": "e78b9631d255f3c0d21afe878ea1ca3460db5c4cb7659054fbbfea93597cde02",
+        "images/oddevensudoku.png": "793ca154b016812d4c45ec2fda9e57abac0d61a79a6ab9fb7cf7e44ec126360c"
+      },
+      "common_lib": "sudoku_common",
+      "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/oddevensudoku.koplugin/main/",
+      "zip": {
+        "path": "dist/oddevensudoku.zip",
+        "sha256": "2b110fd5348487c76e4e05f21161b3cb22dc620b96d9a7600d3f959558422e61",
+        "size": 161174
       }
     },
     {
@@ -5477,6 +5681,46 @@
       }
     },
     {
+      "id": "xvsudoku",
+      "dir": "xvsudoku.koplugin",
+      "fullname": "XV Sudoku",
+      "description": "Sudoku with X and V between cells: X for two digits adding up to 10, V for 5.",
+      "description_i18n": {
+        "fr": "Sudoku avec des X et des V entre les cases : X pour deux chiffres qui font 10, V pour 5.",
+        "es": "Sudoku con X y V entre casillas: X para dos cifras que suman 10, V para 5.",
+        "de": "Sudoku mit X und V zwischen Feldern: X für zwei Ziffern mit Summe 10, V für 5."
+      },
+      "category": "sudoku",
+      "version": "1.0.0",
+      "files": [
+        "_meta.lua",
+        "board.lua",
+        "board_widget.lua",
+        "i18n.lua",
+        "i18n_fr.lua",
+        "main.lua",
+        "screen.lua",
+        "images/xvsudoku.png"
+      ],
+      "sha256": {
+        "_meta.lua": "922d51e34bc65eebe98ce84dcf964e67a7913f183064861b5a448c5d49c7c85c",
+        "board.lua": "c7f35bfacfb359838e7db17fd2aaf9ea1bd16cb6dce5c8b3d2e73e8fc8dd52b6",
+        "board_widget.lua": "69662e0aa52d005b5f6d49d348acf52ad9bb497178421758528151c65230f205",
+        "i18n.lua": "60b0a583e37dad43557e2c532b467601cadf6852af6aed3c19bc0054caf49d1d",
+        "i18n_fr.lua": "a803b5f1a605850819bbb09c2fc5b98a5c56ead160e2380794490c050e33685c",
+        "main.lua": "b0ce6e0bd06e80decef508d63f1f4166ff77a0fddd817837b89ec224d8871019",
+        "screen.lua": "fb1fbc7d6ed40b548f8046ca830b08a8c60e8611d9a0b592d51079a168504f05",
+        "images/xvsudoku.png": "2b7e2318259d1acd1b277843f71a0049259eb5031e51d27b57f269088f1636a1"
+      },
+      "common_lib": "sudoku_common",
+      "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/xvsudoku.koplugin/main/",
+      "zip": {
+        "path": "dist/xvsudoku.zip",
+        "sha256": "0029b4d006f6cd78d1ec0a1f7ea4524cd597cc30c22eebcf0ec0dacf5767831f",
+        "size": 162640
+      }
+    },
+    {
       "id": "yahtzee",
       "dir": "yahtzee.koplugin",
       "fullname": "Yahtzee",
@@ -5514,6 +5758,46 @@
         "path": "dist/yahtzee.zip",
         "sha256": "536b998fce224e150fe65dbb959da6623504f9d038e3eb2a9ccada1fd88954b3",
         "size": 187516
+      }
+    },
+    {
+      "id": "ygame",
+      "dir": "ygame.koplugin",
+      "fullname": "Y",
+      "description": "Y — join the three sides of the triangle with one group of stones, against the AI or a friend.",
+      "description_i18n": {
+        "fr": "Y — reliez les trois côtés du triangle avec un seul groupe de pierres, contre l'IA ou un ami.",
+        "es": "Y — une los tres lados del triángulo con un solo grupo de piedras, contra la IA o un amigo.",
+        "de": "Y — verbinde die drei Seiten des Dreiecks mit einer einzigen Steingruppe, gegen die KI oder einen Freund."
+      },
+      "category": "board",
+      "version": "1.0.0",
+      "files": [
+        "_meta.lua",
+        "ai.lua",
+        "board.lua",
+        "board_widget.lua",
+        "i18n_fr.lua",
+        "main.lua",
+        "screen.lua",
+        "images/ygame.png"
+      ],
+      "sha256": {
+        "_meta.lua": "8c31fd01dcd3bec1f8567c2afb4714cef82eb080823e0a66bf6f8bc7c3c693b2",
+        "ai.lua": "293764c812b7e7cf3dfaee824deb032a44cb9035f457569c565b897a32af5fe1",
+        "board.lua": "d2dd1a185955b7652d5a77198e8de792aa7f63e0fb3d6457e8198f888468553a",
+        "board_widget.lua": "4885993748c06ac9d7960a8fe79a07beb524ed807ef41e1e364f1c6dfc07cae3",
+        "i18n_fr.lua": "21d03d3655aabebdb040fb4351dca4e35bbe51ffec934b370d59d077cf3bd145",
+        "main.lua": "5486d89e6392ceb21e2dd6abe39eeb56e53c9163f77547663739f5395bc401c3",
+        "screen.lua": "3406423564f6fd654be7d8283b52b08676e92daad17a7054ed18927e2f626127",
+        "images/ygame.png": "018c4a9b94329cf85afe4f3c57687b5eefe670663d9cc05414939ed8bfd0affc"
+      },
+      "common_lib": "common",
+      "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/ygame.koplugin/main/",
+      "zip": {
+        "path": "dist/ygame.zip",
+        "sha256": "90e5927f5785e6dc7f4e01c9c4270c3540674058ae6176d5260101b4601ef0bf",
+        "size": 164620
       }
     }
   ]

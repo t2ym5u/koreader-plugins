@@ -1217,3 +1217,15 @@ phase I). Rien n'est commité. Livraison, chacune après GO, dans l'ordre de
    chinesecheckers, ygame, havannah.
 Reste : essais sur la Kobo (générations les plus lentes estimées à ~6 s :
 Consécutifs Difficile, Ponts hexagonaux 11×11), `realinstall_test.sh`.
+
+**Livraison (2026-11-30).** Lot 1 : game-common 1.22.0, sudoku-common 1.14.0.
+Lot 2 : sudoku 2.9.0, lightsout 1.1.0, minesweeper 1.5.0, netwalk 1.2.0,
+hidato 1.7.0, bridges 1.6.0, mosaic 1.1.0, plus la hausse de version de
+tous les autres consommateurs (monorepo `fb60e5d`). Les 121 releases
+existent, chaque pointeur est sur son dépôt. Lot 3 : sept nouveaux plugins
+en 1.0.0 (jigsawsudoku, oddevensudoku, dotsudoku, xvsudoku, chinesecheckers,
+ygame, havannah), dépôts créés avec topic, protection de branche et fichiers
+communautaires ; catalogue de 128 plugins. Ils passent leur catégorie à
+`GamesMenu.add` : la table `game_categories.lua` régénérée part avec la
+prochaine release de game-common. Reste : essais sur la Kobo,
+`realinstall_test.sh`.

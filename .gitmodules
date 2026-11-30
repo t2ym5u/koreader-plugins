@@ -517,3 +517,31 @@
 	path = letterpyramid.koplugin
 	url = https://github.com/t2ym5u/letterpyramid.koplugin.git
 	branch = main
+[submodule "jigsawsudoku.koplugin"]
+	path = jigsawsudoku.koplugin
+	url = https://github.com/t2ym5u/jigsawsudoku.koplugin.git
+	branch = main
+[submodule "oddevensudoku.koplugin"]
+	path = oddevensudoku.koplugin
+	url = https://github.com/t2ym5u/oddevensudoku.koplugin.git
+	branch = main
+[submodule "dotsudoku.koplugin"]
+	path = dotsudoku.koplugin
+	url = https://github.com/t2ym5u/dotsudoku.koplugin.git
+	branch = main
+[submodule "xvsudoku.koplugin"]
+	path = xvsudoku.koplugin
+	url = https://github.com/t2ym5u/xvsudoku.koplugin.git
+	branch = main
+[submodule "chinesecheckers.koplugin"]
+	path = chinesecheckers.koplugin
+	url = https://github.com/t2ym5u/chinesecheckers.koplugin.git
+	branch = main
+[submodule "ygame.koplugin"]
+	path = ygame.koplugin
+	url = https://github.com/t2ym5u/ygame.koplugin.git
+	branch = main
+[submodule "havannah.koplugin"]
+	path = havannah.koplugin
+	url = https://github.com/t2ym5u/havannah.koplugin.git
+	branch = main

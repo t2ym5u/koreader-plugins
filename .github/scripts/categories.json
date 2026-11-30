@@ -18,13 +18,13 @@
     "tapa": "logic", "tatami": "logic", "tents": "logic", "tracks": "logic", "balance": "logic",
 
     "sudoku": "sudoku", "sudokux": "sudoku", "sudokukiller": "sudoku", "thermosudoku": "sudoku",
-    "windoku": "sudoku", "arrowsudoku": "sudoku", "sandwichsudoku": "sudoku", "betweenlines": "sudoku",
+    "windoku": "sudoku", "jigsawsudoku": "sudoku", "oddevensudoku": "sudoku", "dotsudoku": "sudoku", "xvsudoku": "sudoku", "arrowsudoku": "sudoku", "sandwichsudoku": "sudoku", "betweenlines": "sudoku",
 
     "anagram": "words", "arrowwords": "words", "boggle": "words", "cryptogram": "words",
     "hangman": "words", "letterpyramid": "words", "numletters": "words", "spellingbee": "words", "wordladder": "words",
     "wordle": "words", "wordsearch": "words",
 
-    "awale": "board", "backgammon": "board", "battleship": "board", "checkers": "board",
+    "awale": "board", "backgammon": "board", "battleship": "board", "checkers": "board", "chinesecheckers": "board", "ygame": "board", "havannah": "board",
     "chess": "board", "chesscourse": "board", "chesspuzzles": "board", "connect4": "board", "dotsandboxes": "board",
     "go": "board", "gomoku": "board", "hex": "board", "morris": "board", "othello": "board",
     "tsumego": "board",
