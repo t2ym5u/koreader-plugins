@@ -977,3 +977,243 @@ plugins ne les exercent pas. Rien n'a été essayé sur la Kobo.
   lancer d'ouverture d'une première partie lui donne la main) ; en paysage,
   la colonne des noms de `liarsdice` s'élargit au nom le plus long, « Computer
   2 » n'est plus coupé.
+
+## Phase I — Variantes géométriques : hexagones, zones, tores (plan du 2026-11-30)
+
+**Constat (vérifié le 2026-11-30).** `GridWidgetBase` ne connaît que les cases
+carrées. Le dessin d'hexagones existe deux fois, privé : `hex.koplugin/board_widget.lua`
+(pointe en haut, losange, remplissage de polygone par lignes) et
+`spellingbee.koplugin/board_widget.lua` (à plat). `sudoku-common` raisonne sur
+des « unités » génériques et accepte `extra_regions` dans le générateur et le
+solveur, mais le widget ne trace que des blocs rectangulaires. Seuls `aquarium`
+et `magnets` ont une variante de règle ; ~50 puzzles n'ont que taille et
+difficulté. Le démineur garantit « jamais deviner » (`mine_gen.lua`).
+
+**Principe.** Une option quand seule la géométrie change (même jeu, même règle) ;
+un nouveau plugin quand la règle change (convention de la famille sudoku). Chaque
+étape est livrable seule, dans l'ordre ci-dessous ; rien n'est publié sans GO.
+Une option ajoutée change les tirages seulement quand elle est choisie. Le Défi
+du jour suit les réglages du joueur (taille, difficulté, et désormais plateau),
+comme avant : il n'est identique pour tous qu'à réglages égaux.
+
+| # | Étape | Où | Garanties à tester |
+|---|---|---|---|
+| I1 | `hex_grid.lua` : coordonnées (lignes décalées), 6 voisins, centre/sommets d'une case, case sous un point, remplissage de polygone ; voisins génériques carré/hex/tore/masque | game-common (nouveau module, version mineure) | voisinage symétrique, aller-retour point→case, bords |
+| I2 | Lights Out : options *Grille* (carrée / hexagonale) et *Bords* (normaux / reliés) | lightsout | résolubilité via GF(2) sur le graphe, solution minimale, sauvegarde ancienne relue |
+| I3 | Démineur : *Grille* (carrée / hexagonale), *Bords* (normaux / reliés) | minesweeper, mine_gen | jamais deviner sur N graines par taille, déterminisme, temps |
+| I4 | Net : *Grille* hexagonale (tuyaux à 6 directions) et *Bords* reliés | netwalk, solver | unicité, résolu sans essai, temps |
+| I5 | Hidato : grille hexagonale | hidato | unicité, sans essai, niveaux ordonnés |
+| I6 | Plateaux à forme (croix, anneau, losange…) : cases retirées | lightsout, minesweeper | idem I2/I3 sur chaque forme |
+| I7 | **Sudoku irrégulier** (nouveau plugin `jigsawsudoku`) : générateur de zones connexes, tracé de bordures irrégulières, `logic_solver` par unités | sudoku-common + nouveau plugin | zones connexes de n cases, unicité, sans essai, paliers |
+| I8 | **Sudoku pair/impair** (nouveau plugin `oddevensudoku`) : cases grisées = pair | sudoku-common + nouveau plugin | contrainte lue par le solveur, sans essai |
+| I9 | **Sudoku Kropki** (nouveau plugin `kropkisudoku`, devenu `dotsudoku`) : points blanc (consécutifs) / noir (double) | sudoku-common + nouveau plugin | idem |
+| I10 | **Dames chinoises** (nouveau plugin `chinesecheckers`) : étoile hexagonale, 2-6 joueurs, IA | nouveau plugin, catégorie board | coups légaux, sauts en chaîne, IA dans son budget |
+| I11 | **Jeu « Y »** (nouveau plugin `ygame`) : connecter les trois côtés d'un plateau triangulaire, IA reprise de `hex` | nouveau plugin, catégorie board | détection de victoire, IA bloque/gagne |
+
+**Livraison.** game-common d'abord (I1), puis chaque plugin modifié (bump +
+CHANGELOG), puis les nouveaux plugins (création des dépôts, topics, protection,
+`categories.json`) selon `docs/dev/RELEASE.md`, chacun après GO.
+
+**Suivi.** (mis à jour au fil des étapes ; rien n'est commité ni publié)
+
+- I1 ✅ local (2026-11-30) : game-common 1.21.0, modules `grid_topology`,
+  `hex_grid`, `hex_widget_base` ; 14 tests (symétrie du voisinage pour chaque
+  type, bord relié et forme ; aller-retour point→case ; arêtes ; remplissage).
+- I2 + I6 ✅ local : lightsout 1.1.0, menu Plateau à 8 variantes (carré,
+  carré bords reliés, croix, anneau, losange, hexagones, hexagones bords
+  reliés, hexagone). Solveur GF(2) généralisé à un graphe ; noyau ≤ 8 pour
+  les tailles 5-9 (16 sur un tore 10×10, taille non proposée). Grilles
+  classiques identiques à avant (0 écart sur 300 graines). Premier calcul le
+  plus lourd : hexagone de côté 7, ~15 ms sur le Mac (~0,4 s sur la Kobo).
+- I3 + I6 ✅ local : minesweeper 1.5.0, mêmes 8 variantes ; `mine_gen` prend
+  une topologie (voisins, « nombres proches », zone sûre, cases absentes).
+  Disposition classique identique (0 écart sur 100 graines). Toutes variantes
+  × préréglages : 0 échec de « jamais deviner » sur 10 graines, pire cas
+  32 ms (expert carré, inchangé), variantes ≤ 18 ms.
+- I4 ✅ local : netwalk 1.2.0, menu Plateau à 3 variantes (carré, carré bords
+  reliés, hexagones). Solveur construit pour K = 4 ou 6 directions, voisins
+  fournis par la topologie ; notes de difficulté identiques à l'ancien
+  solveur (540 comparaisons, 0 écart), réseaux classiques identiques (72/72).
+  Niveaux distincts dans chaque variante (moyennes L0 / L1 / L2), pire
+  génération 39 ms (11×11 difficile carré, inchangé).
+  **Hexagones à bords reliés écartés** (mesuré) : 85-97 % des arbres tirés
+  ne se résolvent pas par déduction, aucun n'est « facile », génération
+  jusqu'à 341 ms sur le Mac (~8 s sur la Kobo). Le code du plateau les
+  accepte encore, le menu ne les propose pas.
+- I5 ✅ local : hidato 1.7.0, menu Plateau (carré / hexagones). Solveur
+  logique et compteur exhaustif généralisés (voisins et distance par
+  grille) ; grilles carrées identiques (48/48). Hexagones : 48/48 uniques au
+  compteur indépendant, indices moyens 17 / 10,5 / 9,4 en 6×6, génération
+  ≤ 17 ms. Un défaut de conversion de coordonnées trouvé et corrigé en
+  route (noté dans PITFALLS).
+- I7 ✅ local : nouveau plugin `jigsawsudoku` 1.0.0 (« Sudoku irrégulier »,
+  catégorie sudoku, dossier simple : **pas de dépôt créé**). sudoku-common
+  1.13.0 : `tryFillBoard` (remplissage borné ; `generateSolvedBoard`
+  cherchait jusqu'au bout et ne finissait jamais sur une disposition sans
+  grille). Banque de 150 dispositions (`tools/build_layouts.lua`, 679
+  candidates, chacune remplie en ≤ 2 essais sur 6 graines) × 8 symétries.
+  Les « blocs » du moteur sont 1×9 (les lignes) et les zones irrégulières
+  sont des régions supplémentaires. Génération sous LuaJIT : pire cas
+  14 / 26 / 37 / 95 ms de Facile à Expert (Windoku : 9 / 23 / 38 / 44 ms).
+  Spec de difficulté de la famille sudoku verte ; indices vérifiés dans
+  l'émulateur (« région entourée »).
+- I8 + I9 ✅ local, **option 2 choisie par le propriétaire** (vraies
+  contraintes, pas de simples aides) : sudoku-common 1.13.0 apprend des
+  « contraintes de case » au solveur (`cons` : chiffres permis par case,
+  points Kropki blanc / noir / aucun). Masques au départ, propagation à
+  chaque placement, technique `kropki` (palier des singletons),
+  `otherSolution` qui les respecte, `createPuzzle(..., cons)` avec des taux de
+  creusement plus profonds (0,55 / 0,66 / 0,74). Sans `cons`, sorties
+  identiques à 1.12.0 (60 grilles comparées : 9×9, 6×6, Windoku, 4 niveaux,
+  avec leur notation). Nouvelle spec `test_constraints_spec.lua` : chaque
+  déduction conforme à la solution, unicité par un compteur indépendant,
+  moins d'indices qu'en classique.
+  * `oddevensudoku` 1.0.0 (« Sudoku pair-impair ») : 30 cases marquées ;
+    indices moyens 37 / 28 / 22 / 16, génération ≤ 57 ms sous LuaJIT.
+  * `dotsudoku` 1.0.0 (« Sudoku Kropki ») : tous les points vrais, **sans
+    contrainte négative** (mesuré : avec elle, Moyen et Difficile tombent à
+    10 / 9,5 indices, indistincts et lents). Même ainsi, Moyen creusé comme
+    tel rejoignait Difficile (18,8 / 17,2 indices) : le plugin a **trois
+    niveaux** creusés comme Facile / Difficile / Expert, soit ~37 / 17 / 3
+    indices (Expert : unicité confirmée au compteur indépendant). Génération
+    sous LuaJIT : pire cas mesuré 117 ms (≈ 3 s sur la Kobo, avec barre de
+    progression) ; mesures bruitées ce jour-là (même travail, 117 puis
+    498 ms), à refaire sur machine calme ou sur la Kobo.
+  * Correctif en route : le test de plancher « les singletons suffisent-ils ? »
+    ignorait la règle Kropki (Moyen passait à tort) ; il passe par `deduce`
+    au palier des singletons, identique sans contraintes.
+  * Les deux nouveaux plugins : dossiers simples, **pas de dépôt créé**.
+- I10 ✅ local : nouveau plugin `chinesecheckers` 1.0.0 (« Dames chinoises »,
+  catégorie board, **pas de dépôt créé**) : étoile de 121 trous, 2/3/4/6
+  joueurs, chacun humain ou ordinateur, règle anti-blocage. IA : poids d²
+  de la distance à l'apex visé (fait remonter les retardataires), jamais le
+  dernier coup joué à l'envers ; Moyen et Difficile regardent deux coups à
+  l'avance (4 / 12 candidats). Mesuré sur 30 parties à ouverture aléatoire :
+  Moyen bat Facile 30/30, Difficile bat Moyen 22/30 ; aucune partie bloquée
+  (max 328 demi-coups à 6 joueurs) ; un coup Difficile < 40 ms sous Lua 5.5.
+  Deux défauts trouvés en mesurant et corrigés : le glouton à un coup perdait
+  contre Facile (pions traînards), et deux pions faisaient des allers-retours
+  sans fin en fin de partie.
+- I11 ✅ local : nouveau plugin `ygame` 1.0.0 (« Y », catégorie board,
+  **pas de dépôt créé**) : triangle de 9, 11 ou 13 rangées, deux joueurs ou
+  contre l'ordinateur. IA : la méthode de `hex` (MCTS + RAVE, gain en un
+  coup pris, perte en un coup parée), réécrite pour le triangle ; un nœud
+  n'est créé qu'après 4 passages (mémoire : < 0,4 Mo pour 3 000 parties
+  simulées). Niveaux 60 / 2 500 / 10 000 simulations, plafonnés à
+  1 / 2 / 2,3 s. Mesuré sur 20 parties (9 rangées, ouvertures aléatoires) :
+  Moyen bat Facile 19/20, Difficile bat Moyen 14/20. Vérifié : un plateau
+  plein a toujours exactement un gagnant (200 plateaux aléatoires).
+
+**Bilan Phase I (2026-11-30).** Tout est en local, rien de commité ni publié.
+Lots à livrer après GO, dans l'ordre de `docs/dev/RELEASE.md` :
+1. game-common 1.21.0 et sudoku-common 1.13.0 ;
+2. plugins modifiés : lightsout 1.1.0, minesweeper 1.5.0, netwalk 1.2.0,
+   hidato 1.7.0 ;
+3. nouveaux plugins (création de dépôt, topics, protection, manifeste) :
+   jigsawsudoku, oddevensudoku, dotsudoku, chinesecheckers, ygame.
+Reste à faire : essais sur la Kobo (temps de génération Kropki et Sudoku
+irrégulier Expert, ~3 s estimés ; coups de l'IA du Y en Difficile),
+`realinstall_test.sh`. Identifiants des nouveaux plugins vérifiés libres sur
+GitHub le 2026-11-30 (`kropkisudoku` était pris par un plugin communautaire :
+renommé `dotsudoku`, puis nom affiché « Dot Sudoku » / « Sudoku à points »
+pour ne pas doublonner son entrée de menu ; option « Points complets »
+ajoutée : l'absence de point devient un indice, ~37 / 11,5 / 1,9 chiffres
+donnés sur 8 graines, niveaux toujours distincts et résolus par déduction).
+
+## Phase J — Suites de la phase I : contraintes, hexagones, plateaux (plan du 2026-11-30)
+
+**Origine.** Propositions faites après la phase I, toutes acceptées par le
+propriétaire le 2026-11-30 (« GO pour tout » : réalisation locale ; la
+publication garde son GO par lot). Elles réutilisent les briques de la phase I :
+contraintes de cases de `sudoku-common` 1.13.0, `grid_topology` / `hex_grid` de
+`game-common` 1.21.0, solveur GF(2) de Lights Out, IA de `ygame`.
+
+| # | Étape | Où | Garanties à tester |
+|---|---|---|---|
+| J1 | Relations de paires `x` (somme 10), `v` (somme 5), `xv_none`, `nonconsec`, `diff` | sudoku-common 1.14.0 | masques, unicité au compteur indépendant, sans essai |
+| J2 | Option « Consécutifs » : seuls les points blancs, un point absent = pas consécutifs | dotsudoku | idem difficulté, Vérifier |
+| J3 | **Sudoku XV** (nouveau plugin `xvsudoku`) : X = somme 10, V = somme 5, toutes les marques montrées | nouveau plugin | idem |
+| J4 | Options « anti-cavalier » / « anti-roi » | sudoku | sans essai, niveaux ordonnés, classique inchangé |
+| J5 | Lights Out à 3 états (calcul modulo 3), sur tous les plateaux | lightsout | résolubilité, solution minimale, sauvegarde ancienne relue |
+| J6 | Hashi en hexagones (6 directions) | bridges | unicité, sans essai |
+| J7 | Mosaïque en hexagones (case + 6 voisines) | mosaic | unicité, sans essai |
+| J8 | Halma 16×16 (2 ou 4 joueurs) en option | chinesecheckers | coups légaux, IA terminante |
+| J9 | **Havannah** (nouveau plugin `havannah`) : anneau, pont, fourche ; IA MCTS de `ygame` | nouveau plugin | détection des trois victoires, IA gagne/bloque |
+| J10 | Défi du jour : plateau imposé selon le jour pour les jeux à variantes | game-common `daily_seed` + plugins | même défi pour tous à date égale |
+
+**Suivi.**
+- J1 ✅ local (2026-11-30) : sudoku-common 1.14.0. Relations `nonconsec`,
+  `x`, `v`, `xv_none`, `diff` ; `fillWithDiffPairs` (anti-cavalier : la
+  règle lie la solution, il faut la remplir avec elle ; les unités de moins
+  de n cases ne font que séparer leurs chiffres) ; `BaseScreen:techniqueLabel`
+  pour nommer l'étape « paires » selon le jeu. Spec : Consécutifs, XV et
+  anti-cavalier en Facile et Difficile, unicité au compteur indépendant.
+- J2 ✅ local : dotsudoku, menu Règle (Points / Points complets / Consécutifs)
+  qui remplace l'interrupteur « Points complets » (pas encore publié).
+  Consécutifs : ~37 / 18 / 4,5 chiffres donnés ; Difficile est la grille la
+  plus lente du jeu, 0,26 s au pire sous LuaJIT sur le Mac (~6 s sur la
+  Kobo, avec barre de progression). 34 tests.
+- J3 ✅ local : nouveau plugin `xvsudoku` 1.0.0 (« XV Sudoku » / « Sudoku XV »,
+  catégorie sudoku, dossier simple, identifiant libre sur GitHub). Tous les X
+  et V montrés (règle classique : sans lettre, ni 10 ni 5). Comme pour les
+  points, Moyen creusé tel quel rejoignait Difficile (18,3 / 16,6) : trois
+  niveaux creusés Facile / Difficile / Expert, ~37 / 17 / 3 chiffres donnés,
+  pire génération 0,15 s sous LuaJIT. 16 tests.
+- J4 ✅ local : sudoku 2.9.0, menu Règle sur 9×9 hors Défi du jour
+  (Classique / Anti-cavalier / Anti-roi). Grilles classiques identiques
+  (80 grilles, 4 tailles × 4 niveaux, 0 case différente). Avec règle :
+  ~37 / 28 / 22 / 16-20 chiffres donnés, pire génération 0,14 s sous LuaJIT.
+  82 tests (difficulté par règle, règle tenue par la solution, conflits).
+- J5 ✅ local : lightsout 1.1.0 (même version non publiée), menu Lumières
+  (allumées ou éteintes / trois états). Solveur mod 3 dans `gf2.lua`
+  (`solveGraph3`, plus court chemin sur 3^k combinaisons ; k ≤ 8 mesuré sur
+  tous les plateaux, 5×5 bords reliés), pire génération + plan 11 ms sous
+  LuaJIT. Plateaux à deux états identiques à la version publiée (300
+  grilles). 39 tests, dont une recherche exhaustive du plus court chemin.
+- J6 ✅ local : bridges 1.6.0, menu Plateau (carrés / hexagones). Arêtes le
+  long des trois axes ; deux ponts se croisent quand ils partagent une case.
+  Avec les réglages carrés, 3-4 % seulement des réseaux tirés en 11×11 ont
+  une réponse trouvée par logique : niveaux propres aux hexagones (pas de
+  boucles ajoutées, part de ponts doubles 60 / 30 / 30 %). 9 tailles ×
+  niveaux × 8 graines dans leur plage, réponse unique au compteur exact ;
+  pire génération 0,25 s sous LuaJIT (~6 s sur la Kobo, barre de
+  progression). Grilles carrées identiques (90). 33 tests.
+- J7 ✅ local : mosaic 1.1.0, menu Plateau (carrés / hexagones). Solveur et
+  générateur paramétrés par la topologie ; 4 tailles × 3 niveaux dans leur
+  niveau logique, réponse unique, pire génération 0,08 s sous LuaJIT.
+  Grilles carrées identiques (60). 34 tests, rendu regardé.
+- J8 ✅ local : chinesecheckers 1.0.0 (non publié), menu Plateau (Étoile /
+  Halma 16×16, 2 ou 4 joueurs, camps de 19 ou 13 pions, 8 directions).
+  Géométrie choisie par le plateau (`board:geo()`). Pour l'IA, distance
+  « lignes + colonnes » : avec la distance du roi, aucune partie Moyen à
+  2 joueurs ne finissait en 3000 coups (va-et-vient au bord du camp).
+  Parties ordinateur toutes finies, Moyen bat Facile 10/10, Difficile bat
+  Moyen 10/10, coup le plus long 12 ms sous LuaJIT. 20 tests.
+- J9 ✅ local : nouveau plugin `havannah` 1.0.0 (catégorie board, dossier
+  simple, identifiant libre). Côtés 5 / 6 / 8 ; anneau détecté à la pierre
+  qui le ferme (règle locale des « arcs »), conforme à un remplissage par
+  inondation sur 600 parties aléatoires (123 anneaux, 0 écart). IA MCTS+RAVE
+  de `ygame`, simulations arrêtées à la première figure ; Moyen ramené à
+  500 simulations (à 1500, Difficile ne gagnait que 6/10) : à vitesse Kobo,
+  Moyen bat Facile 10/10, Difficile bat Moyen 8/10. 11 tests.
+- J10 ✅ local : game-common 1.22.0, `DailySeed.pick` (rotation par jour,
+  même résultat partout, aucun tirage de `math.random`) et
+  `ScreenBase:dailyPick`. Le Défi du jour de lightsout, netwalk, hidato,
+  bridges et mosaic impose le plateau du jour (taille et difficulté restent
+  celles du joueur) ; les jours « plateau classique », la grille est celle
+  d'avant. Sudoku garde un Défi classique. 3 tests ajoutés.
+
+**Bilan (2026-11-30).** J1 à J10 faits en local. Vérification d'ensemble :
+24 dossiers verts, 0 conflit i18n, `check_globals` OK (130 dossiers), coût
+au démarrage 3378 Ko pour 128 extensions (nouveaux plugins 15 à 25 Ko ;
+seul dépassement : pluginmanager 305 Ko > 300, non touché, déjà vu en
+phase I). Rien n'est commité. Livraison, chacune après GO, dans l'ordre de
+`docs/dev/RELEASE.md` :
+1. game-common 1.22.0, sudoku-common 1.14.0 ;
+2. plugins modifiés : sudoku 2.9.0, lightsout 1.1.0, minesweeper 1.5.0,
+   netwalk 1.2.0, hidato 1.7.0, bridges 1.6.0, mosaic 1.1.0 (+ hausse des
+   autres consommateurs des bibliothèques) ;
+3. nouveaux plugins : jigsawsudoku, oddevensudoku, dotsudoku, xvsudoku,
+   chinesecheckers, ygame, havannah.
+Reste : essais sur la Kobo (générations les plus lentes estimées à ~6 s :
+Consécutifs Difficile, Ponts hexagonaux 11×11), `realinstall_test.sh`.

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-26",
+  "updated": "2026-11-30",
   "repo": "t2ym5u/koreader-plugins",
   "common": {
-    "version": "1.20.0",
+    "version": "1.22.0",
     "dir": "game-common",
     "files": [
       "daily_seed.lua",
@@ -12,8 +12,11 @@
       "game_common_version.lua",
       "games_menu.lua",
       "gen_progress.lua",
+      "grid_topology.lua",
       "grid_utils.lua",
       "grid_widget_base.lua",
+      "hex_grid.lua",
+      "hex_widget_base.lua",
       "hint.lua",
       "i18n.lua",
       "keyboard_widget.lua",
@@ -31,14 +34,17 @@
     ],
     "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/game-common/main/",
     "sha256": {
-      "daily_seed.lua": "e8d1af4abc69e1ce26481f93fb3071703bc801d4fd416be5c7d9b0fc0e89e8c6",
+      "daily_seed.lua": "f4ca784169f0523c53a742c543938f81590d1f6e705841d376048f28ec018f53",
       "duo.lua": "b4e3fb0f6ac4548714d6eec34547ccb5d74a828befb9a289e1e84353abbae3d6",
       "game_categories.lua": "855e2b98fbe5f5efe23b71c5fb4d284fb700dc721270497ffa5bf0d1d761d3eb",
-      "game_common_version.lua": "5747364e67dc4e0cd30c80713fc4c38930652923891a11e3fdab2e384723496a",
+      "game_common_version.lua": "0e39f96d114e22ba0de1c228c64703cfad5a53cbed2dcaf394e01fc814828334",
       "games_menu.lua": "46b35496d17063dd06711920aba107499e25ad04f05d2ce70a4a038d89873040",
       "gen_progress.lua": "6f11379404a7a8596469cb6d4edafec2076f3103da12c9d9134ddac75f347feb",
+      "grid_topology.lua": "5cdf25ce554c8888bd69b2007b8d58d3544be1287bec10d9a98f5ebc00d2b598",
       "grid_utils.lua": "0ad7b19da43cdf91829fd06a897bb6f76dd6997856a7db95f703e85974731d2c",
       "grid_widget_base.lua": "c8ca443ed61793dcfffc4aab24491553ad30ad7699c2ed1761fffcfd5740ff40",
+      "hex_grid.lua": "1a6fc2db1b19f751bb7bf7a58a22a88f6b9d9d72c7be03c7f2baf0fec9e18166",
+      "hex_widget_base.lua": "5eae1092c250ee5f590960744736869bee98ffeb6ae94f973b825e60842a230e",
       "hint.lua": "ffc88d122d812cf29437813e761ec9598dfa1ffbcdf30b866434f84e22cc2d24",
       "i18n.lua": "94f7738ef1cce5d8239ca4f00a192b7aca30402b0b2c28bdd7871720d7f255aa",
       "keyboard_widget.lua": "0d899575f3423ade43239380c94200e0590a8036a84793a45c32252fd3e7cdda",
@@ -47,7 +53,7 @@
       "party.lua": "4cef70b8576df0187243e37bc32d1511c785e204a983c832294fbf4e7eb13d5c",
       "plugin_base.lua": "2bda47a0879b62d2483d983f2d1792654559359416ec2ef53155d151abf648c1",
       "score_tracker.lua": "43930349ae8338c052a9cdf77f34b8d9f6e824644e818f668da83d98a2a7eebe",
-      "screen_base.lua": "e079d89e4e4288907a838db863a351f339ed12e3c286abc2a7351ed5be784c52",
+      "screen_base.lua": "9fca69884790b30c90a5497bb367d234513a98e8ec1b115f2840c135e074a8e3",
       "seen_history.lua": "40c43beba59735ccce8083890ec7503421af99232f4d88a9d12a7edaf9f668d9",
       "settings_dialog.lua": "c09b596409be4a802e3248152f9aed3f212c09003d9c25349ca61f41c103cced",
       "stats_exporter.lua": "41f646f94720136d65ae118e86aa7f04d144f10a871d6a346a759c62437cc622",
@@ -56,7 +62,7 @@
     }
   },
   "sudoku_common": {
-    "version": "1.12.0",
+    "version": "1.14.0",
     "dir": "sudoku-common",
     "files": [
       "base_board.lua",
@@ -71,14 +77,14 @@
     ],
     "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/sudoku-common/master/",
     "sha256": {
-      "base_board.lua": "ab57d18c5a593c755d48845c8c556549854a24a1a780503671ac525d528e9e93",
+      "base_board.lua": "f635084b4e046ed3c635bd64b49d784f57065aaedb52f9fc39d8820123bd79f7",
       "base_board_widget.lua": "a1d185206a0eeefff6dfaa60d35255b8886fbb3561f9605524908f498b187c3e",
-      "base_screen.lua": "f80f60dcf114324a14b33b77f6362bc1bb7c5a3884fe60156f48977432006201",
-      "logic_solver.lua": "21a98cb1770c341aa9a9c02482bfa14aa32d2e7ee63be4be10eb1d6fcea339c3",
+      "base_screen.lua": "4436094d3aeb9ffa80d8e15ccdb79967ee4228b96a3c738837dc8357e6ad6003",
+      "logic_solver.lua": "066a046965ec82bb934a8628a8103be00a2ff6d81f1e118b72b1f7f4412d88b5",
       "module_guard.lua": "36977178870176d124749137829b322e7bf7ad91e512dad0e6aaa71d85100aac",
-      "puzzle_generator.lua": "f89c3c796ff099e8cbb44a60c81b01eeb510aba96fa657c173f1065f8e8cecc5",
+      "puzzle_generator.lua": "a65ed2cf58e2ccfa210ba1444277b7f73d9c1b627ad75eea2b101347bccd8dd0",
       "stats_exporter.lua": "574fc3e415a4a2abe15a93af34be17f4d777962e8ad5a68036115cf03223469c",
-      "sudoku_common_version.lua": "eb06e1c87e3540de884ac2d1fc596834e0967a76d2c8be5a8a2572b0ec3b17ac",
+      "sudoku_common_version.lua": "8046afa6057329685f24be73f671b83abab86be2b6b300fb417681d01028387d",
       "sudoku_grid_utils.lua": "312b48cb98184b003378579302f5b2d84551a78a43437f7197eaad029ce0129b"
     }
   },
@@ -105,7 +111,7 @@
         "de": "Schiebe die Kacheln, um sie zu verschmelzen. Erreiche die 2048-Kachel!"
       },
       "category": "classic",
-      "version": "1.3.5",
+      "version": "1.3.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -116,7 +122,7 @@
         "images/2048.png"
       ],
       "sha256": {
-        "_meta.lua": "deaa654a8a20f46a369657707764de2bf3dd965f1274cdf78583dd67dfb53e99",
+        "_meta.lua": "8eb5068090687ee5710bdf2dcf5ece92913dfc8ac7b5125bad4339f3e45c2b6b",
         "board.lua": "38c86a99257d60baea9fe4dc6f3cda4871de95581d66db347e2ddda7fc77e7c2",
         "board_widget.lua": "33dd5e4ffa0e2919651276d928a790d144718b0c53e2d817561220c874a55d75",
         "i18n_fr.lua": "e9710adb5212629babd82e65f507cd2ab4128a324e58540116cca85adabab530",
@@ -128,8 +134,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/2048.koplugin/main/",
       "zip": {
         "path": "dist/2048.zip",
-        "sha256": "da86bb7e2d7b4c1d9b9ae51c254fa6cb4b298cac7d743df3d9cda658ea1f5cd8",
-        "size": 137028
+        "sha256": "5bc7711b545dce9cc2638dbd8fe786c989a7f4f6590f4fd33f26533e63d1b710",
+        "size": 152680
       }
     },
     {
@@ -143,7 +149,7 @@
         "de": "Monatskalender mit Kalenderwochen, Feiertagen, Mondphasen und Datumsrechner."
       },
       "category": "tools",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "files": [
         "_meta.lua",
         "calc.lua",
@@ -158,7 +164,7 @@
         "images/almanac.png"
       ],
       "sha256": {
-        "_meta.lua": "0e8b5930b8e05a0735655de912a9b3c3c5f5fa092c5300ccd05df078e13b99a3",
+        "_meta.lua": "f10f82ca737bdebfa84fda8062e10c4cb8e445620d3c820a3296860b57969336",
         "calc.lua": "5b7723aadb946eff994437b54acdab937854f14a8d8c5d52500e7df054488f5b",
         "dates.lua": "fea0a00996c512f9dfad8707f7cddae391f64a923e80f356f49252ff07121c2d",
         "holidays.lua": "b91263e022e84f70d0999df15b469bb1e33fafe6e0d95f57c21017850b1b728b",
@@ -174,8 +180,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/almanac.koplugin/main/",
       "zip": {
         "path": "dist/almanac.zip",
-        "sha256": "1cf55680a162b672765d41177b7dbd6e42bf7dc43239296fc667018925b8359b",
-        "size": 181503
+        "sha256": "4a2eef956908bc57352962387940912ef26dd14dc1fca8f2d78cc2d30a235b73",
+        "size": 197173
       }
     },
     {
@@ -189,7 +195,7 @@
         "de": "Ordne die Buchstaben neu, um Wörter zu finden"
       },
       "category": "words",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "files": [
         "_meta.lua",
         "answers_en.lua",
@@ -209,7 +215,7 @@
         "images/anagram.png"
       ],
       "sha256": {
-        "_meta.lua": "0872967e1836ee837ed1aa44c3fd7062db6bf0dd3ba01ee28155827763511416",
+        "_meta.lua": "33416f92e1604c054800b21dfc9ade4fcfbd633a4d8526ecc09c08ffad365232",
         "answers_en.lua": "005af296c5eb38a76cb06108221497e726febbf76ad24b7739df34c2e32275a5",
         "answers_fr.lua": "a659ae6cdfb5b15c0a89c5c4eeea16a23fc6f69ae031569ad56e88608d311b70",
         "board.lua": "eb88586cba1b1892cee43536b83e905b517994eb2b7390b58577b7a0ae8846e5",
@@ -230,8 +236,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/anagram.koplugin/main/",
       "zip": {
         "path": "dist/anagram.zip",
-        "sha256": "df369a27c11b8d0af42c1d41fd38d082c732c02607491519652a1ce4f57f0a71",
-        "size": 252371
+        "sha256": "ea739673fe94eb498b4daae4dddc91f63ca6535b826d5c0f4b4164d12c76ff0e",
+        "size": 268041
       }
     },
     {
@@ -245,7 +251,7 @@
         "de": "Logikrätsel: Fülle die Becken mit Wasser passend zu den Zeilen- und Spaltenzahlen; in jedem Becken steht das Wasser waagerecht."
       },
       "category": "logic",
-      "version": "1.2.6",
+      "version": "1.2.7",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -257,7 +263,7 @@
         "images/aquarium.png"
       ],
       "sha256": {
-        "_meta.lua": "5cc3c72811eb4d77195baab09e1517c0feef3f20055c361ced5cf5ac34f0f123",
+        "_meta.lua": "d23f5669eb8d07ffb6777efd8b6779b6a852f579a3d08124626b75a696d2238f",
         "board.lua": "39a7e6f02bab33856a2ae58af4361cc34ed1b46cccad265bf3e39ce344e76696",
         "board_widget.lua": "12b85710068fc86cf831d7a895e1437948c8e69de9e5c2b85c828876efa2978c",
         "i18n_fr.lua": "66f77f3279adea324b26dd22f734bbcc22adfc192dc90733a17564e5ed71f752",
@@ -270,8 +276,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/aquarium.koplugin/main/",
       "zip": {
         "path": "dist/aquarium.zip",
-        "sha256": "de23fe4dc941c7e468d40585b5790f017e7a0837a98403ce2b1de60de34debd0",
-        "size": 161150
+        "sha256": "5b49ab5ffd329590560f9d37d86ca2f8cc977836deb68f8e261989936d586b1d",
+        "size": 176825
       }
     },
     {
@@ -285,7 +291,7 @@
         "de": "Sudoku mit Pfeilsummen-Beschränkungen"
       },
       "category": "sudoku",
-      "version": "1.8.5",
+      "version": "1.8.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -297,7 +303,7 @@
         "images/arrow-sudoku.png"
       ],
       "sha256": {
-        "_meta.lua": "e06e96457e0b1aa52b00ef2c2965e64e33f79348c1eb49eaca2b5482a258ac6d",
+        "_meta.lua": "c735defcaa9d8301266d66d601b285072b839fe226d5eaaf796227abd1ca2171",
         "board.lua": "bbefd061b4392c99d7c3e033331a2118773f32642704090a3838b8ec8c2b31c0",
         "board_widget.lua": "08ab4d581f08d004f34ddffe4329e6f80535f35fd7b5f08178596958d7ae896a",
         "i18n.lua": "60b0a583e37dad43557e2c532b467601cadf6852af6aed3c19bc0054caf49d1d",
@@ -310,8 +316,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/arrowsudoku.koplugin/main/",
       "zip": {
         "path": "dist/arrowsudoku.zip",
-        "sha256": "8b0fdae4fbadf05a7eefe9216bd4a4a80d721427eac585d911925736363bdf0d",
-        "size": 157278
+        "sha256": "95af9e54458696e9196ea72d3a1b67f5d71118d0b9460dcbbb6367166d36fa17",
+        "size": 163458
       }
     },
     {
@@ -325,7 +331,7 @@
         "de": "Awalé (Oware) — Samen säen und schlagen, gegen die KI oder zu zweit."
       },
       "category": "board",
-      "version": "1.0.10",
+      "version": "1.0.11",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -336,7 +342,7 @@
         "images/awale.png"
       ],
       "sha256": {
-        "_meta.lua": "e309a01a5a09abb098737d6e9914637bb545b8f08b21a8ead15bf055cc44fdbe",
+        "_meta.lua": "50957a2841acbed22a89024d2a27c8414b5e5329a66201eba95c87c4c221e5ce",
         "board.lua": "14f46f2cb044f416cb5d8f17acfc619ede8717c0a26537307e0c5f7a1344de7b",
         "board_widget.lua": "6cb294919f8f53b14463976d8b92569e8fd24439f59d143dba441d8c28adce66",
         "i18n_fr.lua": "1c3fd8a6d5032ac41ad04f08706a556fa36da0df6fa1a63b90d0d9482b3f39a9",
@@ -348,8 +354,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/awale.koplugin/main/",
       "zip": {
         "path": "dist/awale.zip",
-        "sha256": "ea32b799ac3f314513bef40c5754c0e050da6f29de8975181bbca17375949287",
-        "size": 148203
+        "sha256": "78d90abd9c1e00bfda73c8d7b00eae2074f40651020b2f536a53520840600399",
+        "size": 163861
       }
     },
     {
@@ -363,7 +369,7 @@
         "de": "Klassisches Würfel- und Steine-Wettlaufspiel für 2 Spieler."
       },
       "category": "board",
-      "version": "1.4.8",
+      "version": "1.4.9",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -374,7 +380,7 @@
         "images/backgammon.png"
       ],
       "sha256": {
-        "_meta.lua": "f421fde2386894b8d8b4d4a42aa9992f8bd83f7aa2eddef51e555864bcdc3b0b",
+        "_meta.lua": "db7c163b02c5a0ce0a1468195c1cdc4260150064a5280856a4f0015d9131a2ad",
         "board.lua": "3ed79d6d83eed853488ed4cb4129ff8633e6d63ae08b220c9d5f6efd0859e8d5",
         "board_widget.lua": "f78dd1d4065ce5b1dff9e4aac4a1dd4fcea876c94e52e6380be28fc0983fca44",
         "i18n_fr.lua": "d20ea0771d3012bf2dd9ad087aebc66efd7e85d0e613e2c201567bf13ba346b9",
@@ -386,8 +392,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/backgammon.koplugin/main/",
       "zip": {
         "path": "dist/backgammon.zip",
-        "sha256": "f2715fc9a498700e1e9bad0e3961451c31e5e1b47c4cc9e6fba6c8b1b0ea25b9",
-        "size": 153994
+        "sha256": "ffa2432e93c2fe39ceae974f074d341a293eafe5ec7587a57885ed98e7c3e05e",
+        "size": 169682
       }
     },
     {
@@ -401,7 +407,7 @@
         "de": "Logisches Wiege-Rätsel"
       },
       "category": "logic",
-      "version": "1.3.11",
+      "version": "1.3.12",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -412,7 +418,7 @@
         "images/balance.png"
       ],
       "sha256": {
-        "_meta.lua": "b1e045510cda3b85fea82df419d3582fc7d5dce8b5acc0a953c130a06ab39b45",
+        "_meta.lua": "930a3d50a85285f3b37cad39b0ccdf33be13ba3c7d8254a1c45b98dbff7c8fb9",
         "board.lua": "0957ae3e1bb3271d924301ef8bd5fb782cea2470eb2d08a54c0f29d781080a23",
         "board_widget.lua": "c86607cfca0680d0b8abeeb499cf96b5466292357f08443c2e6ea90cf878a99c",
         "i18n_fr.lua": "925d62324989c318cbaf2e31be01e644fb99328b06dd1800d82351bd41972827",
@@ -424,8 +430,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/balance.koplugin/main/",
       "zip": {
         "path": "dist/balance.zip",
-        "sha256": "d2ac8291e543e5bceaa427b59af044bb5ee9112306509c58bb3426170d5c40c9",
-        "size": 154957
+        "sha256": "1a2f8431b8df35a389dad759c285ce3551818ba5d7761bbad8f40e8ade1ab5ed",
+        "size": 170627
       }
     },
     {
@@ -439,7 +445,7 @@
         "de": "Solitär-Bimaru: Leite die Flotte aus den Zeilen- und Spaltenhinweisen ab."
       },
       "category": "board",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -451,7 +457,7 @@
         "images/battleship.png"
       ],
       "sha256": {
-        "_meta.lua": "fbf66c99e2b7b9f80ece917f807bad932d9901b78fbbbbf216d22d6a513e178f",
+        "_meta.lua": "11bc83987cf34ac37bb61877b721e4fbe37002bf05bee86cd64098fb108a5f2c",
         "board.lua": "af8ce669cfc39a0702b74f432a4a36147062ef32c81da444cbfe0ea1aa2f8d47",
         "board_widget.lua": "310e248c31ff40364713513212e50c58f58ae469b015bdb1fc5c0f64c6134def",
         "i18n_fr.lua": "6dde56d8d6f33195e210a3a6f33c4c133da878c310a34909490702fa9727bfa6",
@@ -464,8 +470,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/battleship.koplugin/main/",
       "zip": {
         "path": "dist/battleship.zip",
-        "sha256": "84207ff5043f8e96296826d6c1f489f92dd561c14f2bb13ca9fc9287dfcb4edf",
-        "size": 155814
+        "sha256": "21b0fe7fe3f1749da3b26ee5276673bd4572beb63b1be902052ffdd4858f452f",
+        "size": 171502
       }
     },
     {
@@ -479,7 +485,7 @@
         "de": "Sudoku mit Zwischen-Linien-Beschränkungen"
       },
       "category": "sudoku",
-      "version": "1.7.5",
+      "version": "1.7.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -491,7 +497,7 @@
         "images/between-lines-sudoku.png"
       ],
       "sha256": {
-        "_meta.lua": "9c6549c1a5d2f1333cd61e02b3d440a89591b572e7a815aaac2e295b10a9f6c4",
+        "_meta.lua": "aca5b1a2eb0109e9c3c5f33d8ea43c7e0d4cd2701a0ff6f0881d462733634928",
         "board.lua": "db37f2c9615b1691827cd0153a13b9595c0b248234d6079eeff42ad60f8b9d88",
         "board_widget.lua": "85643006b0af1accd4b21e200b08edd34f8ca5e030247dabd09978072cee559a",
         "i18n.lua": "60b0a583e37dad43557e2c532b467601cadf6852af6aed3c19bc0054caf49d1d",
@@ -504,8 +510,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/betweenlines.koplugin/main/",
       "zip": {
         "path": "dist/betweenlines.zip",
-        "sha256": "4ae47d7ed41e26989436cbd146b1e1e8fac0f704b2d3eaa135e46a0da18350f9",
-        "size": 156700
+        "sha256": "01954e480457975bd5ed9ed4d239d1a0143249365cce23b583385819eeea8744",
+        "size": 162879
       }
     },
     {
@@ -519,7 +525,7 @@
         "de": "Binäres Gitterrätsel — fülle jede Zeile und Spalte mit gleich vielen 0en und 1en, keine drei in Folge."
       },
       "category": "logic",
-      "version": "1.5.6",
+      "version": "1.5.7",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -530,7 +536,7 @@
         "images/binairo.png"
       ],
       "sha256": {
-        "_meta.lua": "7476695bba09d72d3f094de6a69fb8de9fa5e485434362a483110aefa96a1286",
+        "_meta.lua": "09af66d3a39ac5fdd85fb2370e1fdf8e2b5b7d288f50e0aae80517316bb22e47",
         "board.lua": "c8880f9eae4f3b4a43a89d72dfdb21db4a2409c14a446003cf77378041980449",
         "board_widget.lua": "88a346a2ba6818cf9f078803f71349f65f0b94c30b9f71c8f26946f4195dad2d",
         "i18n_fr.lua": "b131879c94476cdc281e453b417b7b9c55b0e59000b0b2d141c2fee18fe6ac6a",
@@ -542,8 +548,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/binairo.koplugin/main/",
       "zip": {
         "path": "dist/binairo.zip",
-        "sha256": "319701b9c57af2f1bdc8809ede4e01320a2aada61e36dcf135cf2542f07993ae",
-        "size": 159933
+        "sha256": "668f1edc19ccd3c7df5a8acee8ae15f64d8d96dc9a0ae15dbf48f1b86d79e252",
+        "size": 175603
       }
     },
     {
@@ -557,7 +563,7 @@
         "de": "Finde Wörter, indem du benachbarte Buchstaben im Gitter verbindest — allein oder mit Freunden am Tisch."
       },
       "category": "words",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "files": [
         "_meta.lua",
         "blocklist.lua",
@@ -574,7 +580,7 @@
         "images/boggle.png"
       ],
       "sha256": {
-        "_meta.lua": "5cedc24e2ca3505bae76ed254c732d699934b4ba5f4f47c70648e5aebfc82f62",
+        "_meta.lua": "8c61ac2e4df0dc14b688b9c0e8dc8e8700d52da061e2cb10c6da149e33749e3b",
         "blocklist.lua": "fe132de974c8190cf34abb647b6538fc13f5a35ed233da70fa246ad9a50b323b",
         "board.lua": "c3c2d835ba6544f205da3e9a5c03c31382b85e6d01ce0113287ddae02ddbdf10",
         "board_widget.lua": "2307c8235d77dd8ee2d873cf98ec5d3b4d784c2e157a3384a5be9c24106a80fe",
@@ -592,8 +598,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/boggle.koplugin/main/",
       "zip": {
         "path": "dist/boggle.zip",
-        "sha256": "a8882cb4c5d9e0b214afb1cfc2a364c19599b140623c6c408fffc4c88efdae61",
-        "size": 836729
+        "sha256": "13e70eb291cc538d20e8b7f17c821e0d012c867fe954b72d9dc894d50d132e9a",
+        "size": 852393
       }
     },
     {
@@ -629,7 +635,7 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/bookdrop.koplugin/main/",
       "zip": {
         "path": "dist/bookdrop.zip",
-        "sha256": "9212cfdae7ee820175bf8d1e5fc9b33897e0c6b4ec8e23cde8fedc8435780bae",
+        "sha256": "4c94632a811ca7b7fa71f51d66c5f429367e98b68a1bd9e77986dbacb9e19c70",
         "size": 67857
       }
     },
@@ -644,7 +650,7 @@
         "de": "Verbinde die Inseln mit der richtigen Anzahl Brücken"
       },
       "category": "logic",
-      "version": "1.5.5",
+      "version": "1.6.0",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -655,20 +661,20 @@
         "images/bridges.png"
       ],
       "sha256": {
-        "_meta.lua": "d968fb010b8dcd8e9dc138ec0df67cf7ec73bb27b249dedc8f596ec6c86ea9ee",
-        "board.lua": "4b588b7528c926dc16d08c2039fa96aa86772c9e7ea45615caa63fb0dc57d48f",
-        "board_widget.lua": "5c41ae1f7658db3ab9f2e18fd5b0de313b396c3228d29074a75540e85af3a299",
-        "i18n_fr.lua": "9c96e80bc0d8ab38805e0cf374699bd566c2020dd4c3e8916c56b34baa34d940",
+        "_meta.lua": "50e7284b14fc838fd00d1009050aa5dbecc43ac0dcf65881c44f755c08b16d1e",
+        "board.lua": "7af58c5952131fa85235a5b0d1b2d9c1b7c94c046b02ee123c9f7f73385d41a4",
+        "board_widget.lua": "bdc2a165d338a1d61a538841d76855bc18441a2f02ed1d3b0c25d039d95db688",
+        "i18n_fr.lua": "8d6ff2d301620adc464174b19655b849c0f8fb31be3eadfcc6392a2214a6dd47",
         "main.lua": "33477d947cabeeb5c7cbad0844907167b6b656975b4fc5d562d8a4409ca779fb",
-        "screen.lua": "a951d53a438d7bbe2f5c44d76778cd3fa3ca652c882a3c965101de49429cc0c2",
+        "screen.lua": "e44694e3ee1cef9d1798947b41cd282d361c82b9a86793cb6e023ac7440af3d9",
         "images/bridges.png": "f012825c324064c985ddeedcdcc84ab8ea3f37963238a27d8d4b4f1e35335c46"
       },
       "common_lib": "common",
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/bridges.koplugin/main/",
       "zip": {
         "path": "dist/bridges.zip",
-        "sha256": "89561f2e5a2040c16395e499a56ecf21678f9d5302b0be7c5dd2b41645eabca2",
-        "size": 155418
+        "sha256": "245f2210f9a5e9dca130426c8f3bdc1c41eb984b532cdc37393fb07b3479f5c3",
+        "size": 173588
       }
     },
     {
@@ -682,7 +688,7 @@
         "de": "Zieht einen Buchstaben und eine Liste von Kategorien, schreibt vor Ablauf der Zeit zu jeder eine Antwort und wertet einmalige und doppelte Antworten — der Papier-und-Stift-Klassiker."
       },
       "category": "party",
-      "version": "1.2.5",
+      "version": "1.2.6",
       "files": [
         "_meta.lua",
         "content_en.lua",
@@ -695,7 +701,7 @@
         "images/categories.png"
       ],
       "sha256": {
-        "_meta.lua": "08bd86bd6ce07eee8149270f6096932d22d023d55ebbbfb2d8ecabdea2c737ed",
+        "_meta.lua": "c9498e12091ca3fc39068c779f0a85f08412acb2ff0e052f81d0e2da1cbe067f",
         "content_en.lua": "3420a62eaeff4361f0e60b1a34dd95e2bb69d88313299501e93eb1926b6d60e3",
         "content_fr.lua": "f1422a8c1fd6facaf24a8b87c7a4409c8f76c6a90250b8c6d95bd0cdf6e16570",
         "game.lua": "5a26a5029a3b8270c82b208eeed4a86af49029819488a8a89bfb45354796270a",
@@ -709,8 +715,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/categories.koplugin/main/",
       "zip": {
         "path": "dist/categories.zip",
-        "sha256": "141d27be009ab5d1b9e9fb2adf00ebfb7c7a31e15be1d230e8b6a487f95ee089",
-        "size": 232120
+        "sha256": "23008b54c1f4abe8a4e1eee4178cfa3f554c8448558db21884995460fcad88ef",
+        "size": 247808
       }
     },
     {
@@ -724,7 +730,7 @@
         "de": "Finde die versteckte Höhle im Gitter"
       },
       "category": "logic",
-      "version": "1.6.7",
+      "version": "1.6.8",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -735,7 +741,7 @@
         "images/cave.png"
       ],
       "sha256": {
-        "_meta.lua": "4d0a12da83b5fb4414983b6e0ea7ecbbb8004108cc948a855e6d6b2317509b3d",
+        "_meta.lua": "1a5804cc04a6a668e3e53d3c69dafdb0973ab88ddcc4484c4695852fc5a401cf",
         "board.lua": "5f3c50b775420ac1edd87004741bf68a29394c42db20b1eeaf0371915963aacc",
         "board_widget.lua": "46f6ca555a01a9900834e3f5f595d37228dbc43c24842139166f9cffc317120f",
         "i18n_fr.lua": "67cd91efeb14d20c3ec0faa97028b234bc535a71a6b1e840d162783abc2bf709",
@@ -747,8 +753,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/cave.koplugin/main/",
       "zip": {
         "path": "dist/cave.zip",
-        "sha256": "8c3dd118c41a679c34ff5ede80d8adb661314a5f8e4a324b5cc2ce84adf715b2",
-        "size": 151355
+        "sha256": "f3633048526057a8da33cddf5b054bac17a2bd9444f34044e2b18d9cd86b78ac",
+        "size": 167008
       }
     },
     {
@@ -762,7 +768,7 @@
         "de": "Englisches Damespiel, gegen die KI oder zu zweit."
       },
       "category": "board",
-      "version": "1.4.5",
+      "version": "1.4.6",
       "files": [
         "_meta.lua",
         "board_widget.lua",
@@ -775,7 +781,7 @@
         "images/checkers.png"
       ],
       "sha256": {
-        "_meta.lua": "bc67752ea7f0f180ad92c48e15c5c6df85cf94155beac52ff685d8020791cef9",
+        "_meta.lua": "6cfc35d0987a131acadb08095eb7036565b329ae274ff4cedbd69aac61e9dbc9",
         "board_widget.lua": "2fff5defb72fd3a9a7f53472fbc508ef7cd8630c4d2702da64f97108891cad3a",
         "checkersai.lua": "eeaa76d507c6a496aba167268a9600c14a1f5b80e15ba68f23ba75aeb40c53e0",
         "checkersgame.lua": "d449c2d961d49f8027ead25b9acb9fe5cb0c5b39be4f2c0b8f141ccf86d3ba9a",
@@ -789,8 +795,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/checkers.koplugin/main/",
       "zip": {
         "path": "dist/checkers.zip",
-        "sha256": "a3b1c8d718243ac163f13dc94b31451cda6b0000fdbccda460c4863a42ba447f",
-        "size": 161248
+        "sha256": "a2f2abd39bb9cc1f80efbb1999c9aefd13c70b6af254b21312ba64a1de3996eb",
+        "size": 176924
       }
     },
     {
@@ -804,7 +810,7 @@
         "de": "Schachspiel mit KI"
       },
       "category": "board",
-      "version": "1.4.6",
+      "version": "1.4.7",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -833,7 +839,7 @@
         "images/chess.png"
       ],
       "sha256": {
-        "_meta.lua": "6c9ec90ea4ad1408528fa5d6b83ad7021844afb828cd156f642000da8462e3cb",
+        "_meta.lua": "8ee30115316d4cf3940383241495c1cc1638f818b2a3ccf0c7b0fdceb535f4f9",
         "board.lua": "c68b68526832c539fd08147db2be911debf6799ba3fde4018cbb5bb3cec69508",
         "board_widget.lua": "ca92e9801b255cb0467acbeac33f82058e4a3ceffc50c76679dc7a4fc35eeb36",
         "chess_clock.lua": "f3c01f942787dfb15d326aa27166ca77b5b2c76b194b5208a49b1b8838433f91",
@@ -863,8 +869,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/chess.koplugin/main/",
       "zip": {
         "path": "dist/chess.zip",
-        "sha256": "036afc0598258dac02c04511cf79ab9889dc04a19f00dc8c668b1359a1930b5b",
-        "size": 249207
+        "sha256": "a1dd48fe6607fbc1a0414f5f2c11021fef6296cba660913ed3ecce7e188c64b3",
+        "size": 264865
       }
     },
     {
@@ -878,7 +884,7 @@
         "de": "Schachtaktik mit Wertung: Finde den Gewinnzug in 10.000 Aufgaben aus echten Partien (Lichess-Datenbank, CC0), dazu 58 geführte Lektionen. Adaptive Schwierigkeit nach deiner Wertung, Themen, Tipps und Tägliche Herausforderung."
       },
       "category": "board",
-      "version": "1.2.3",
+      "version": "1.2.4",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -912,7 +918,7 @@
         "images/chesspuzzles.png"
       ],
       "sha256": {
-        "_meta.lua": "0655e2662ade51914b66a99a514eb9abcd3c3ea91e66d7c5a95d3f54d38dd621",
+        "_meta.lua": "6b92cced9a91eee49211ba12bec811aba26a090e44f6c4775462a6c0b827ad7d",
         "board.lua": "18edc8ab463d58f65ec075e2b514bfdbdc1a3fda77843d7efdd3852a6e7c07f4",
         "board_widget.lua": "f8cb77f4dd7659b0fe863ed8e5a381ecf3c60b62529c662550a2cf0f68bfe54b",
         "chess_pieces.lua": "cce1000d71155377ba02418dd89f4ff4bdbef5df8be40b966e4a9f21ab7f68bd",
@@ -947,8 +953,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/chesspuzzles.koplugin/main/",
       "zip": {
         "path": "dist/chesspuzzles.zip",
-        "sha256": "030c69be15b9e45c9240cc12f6f2edfcf1fca4a2193838b0e70f8aa4ea8ce6f4",
-        "size": 663279
+        "sha256": "b79177d1bdf3000c89e363248bcc953a9c46612997e29a6e4a8736e757e7189d",
+        "size": 678979
       }
     },
     {
@@ -962,7 +968,7 @@
         "de": "Zwei Teams, ein Raster aus 25 Wörtern: Die Geheimdienstchefs geben Ein-Wort-Hinweise, die Agenten finden ihre Leute und meiden den Attentäter."
       },
       "category": "party",
-      "version": "1.3.4",
+      "version": "1.3.5",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -989,7 +995,7 @@
         "words/fr/science.lua"
       ],
       "sha256": {
-        "_meta.lua": "9c4fa2aa4a36df26d80581137d00e91ca6ca7b11d31ceda2cb6fdbb6f7d440af",
+        "_meta.lua": "f1c98d7e138bf5bafab4ad99499da2b70584ef0a7f30d26e0ce4bb597e4aa002",
         "board.lua": "e03b166abfb441d8463ee6e0183410db45b9c16d5696424b45022d7f805b64b8",
         "duo_board.lua": "6a15db73b73fab297e2382f4245f1478acd240895cf6ec44ac3959a24c3bdafc",
         "duo_screen.lua": "e80f4b162d7755b82c7ac127efd0ca6ed7daef5acc5e806aa72112cce4e50311",
@@ -1017,8 +1023,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/codewords.koplugin/main/",
       "zip": {
         "path": "dist/codewords.zip",
-        "sha256": "cd2c28c84e7de2baf1a329e4d0ac89f9953763cfde7de272b0ec8a57e188ff40",
-        "size": 223719
+        "sha256": "ee1dcde14f3f3cfa6b39808b2355606a5f0368ed1d550e355ce15f9efbdae39c",
+        "size": 239401
       }
     },
     {
@@ -1032,7 +1038,7 @@
         "de": "Farbiges Picross / Nonogramm"
       },
       "category": "logic",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -1043,7 +1049,7 @@
         "images/colornonogram.png"
       ],
       "sha256": {
-        "_meta.lua": "889179ac5035326b95163a38069cea5279dd619abb3c5f7d67b7c83626a457fa",
+        "_meta.lua": "bfadc299d1d5a40999dd492b9e38c6adeb59dd653c4ef126709098aa23e1042e",
         "board.lua": "bceaec7d306553f35518402df48bca822174cf5be671352269cb91637e8ffccc",
         "board_widget.lua": "7a0c971a7d29c5d453a68274bd4ee00c0197c3b2302b7f6c8d26611d055536a8",
         "i18n_fr.lua": "280aee236e5807ebaf5ec1c451c93bd9cf3f74bf70b704066ad3c2c3aa5be9b5",
@@ -1055,8 +1061,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/colornonogram.koplugin/main/",
       "zip": {
         "path": "dist/colornonogram.zip",
-        "sha256": "0d2eb680e0f9a28ae88c9206ebd22894492548a2dc1206146bf4508c5bfe3790",
-        "size": 152291
+        "sha256": "1ea6204a1fab94cae81d4dd0dbde4468c58e696fac56a2068527377812773aa5",
+        "size": 167997
       }
     },
     {
@@ -1070,7 +1076,7 @@
         "de": "Vier gewinnt — richte 4 Steine gegen die KI aus."
       },
       "category": "board",
-      "version": "1.4.5",
+      "version": "1.4.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -1081,7 +1087,7 @@
         "images/connect4.png"
       ],
       "sha256": {
-        "_meta.lua": "52a9aac46851242f372a3786b753be9231dfba7c300a7332eab888483d60e327",
+        "_meta.lua": "cac5953c16f7f47b609e66a3fd17c2f23b7ae74934e878ec32b5bcc8833bc5fe",
         "board.lua": "dd8132857cf2453fe3947df8e997309937b06c4dfd714dad406bd6f14115cedc",
         "board_widget.lua": "f1743e232b10df72219706dc49ecd771bc652bb9f87e57763ef9d290a679f1d2",
         "i18n_fr.lua": "f6540bde40a02daff3bca8ffd4e6902ed55bbd7be5f14ff7a7969b9a3cd3eb64",
@@ -1093,8 +1099,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/connect4.koplugin/main/",
       "zip": {
         "path": "dist/connect4.zip",
-        "sha256": "c2b115b6fa1614c9e5e00f972c180b9a248e48f1adb1691277c864dcf2b72bba",
-        "size": 141475
+        "sha256": "86fa817d52cc076de1103cc1baec5c9dc95bfa993b60792f28706ba44d7b9ad6",
+        "size": 157152
       }
     },
     {
@@ -1108,7 +1114,7 @@
         "de": "Rechnet Einheiten, Küchenmaße, Ofentemperaturen, Währungen (EZB-Kurse), Zeitzonen, römische Zahlen und Zahlensysteme um."
       },
       "category": "tools",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "files": [
         "_meta.lua",
         "catalog.lua",
@@ -1124,7 +1130,7 @@
         "images/converter.png"
       ],
       "sha256": {
-        "_meta.lua": "b75b085accbc7b92db5a7ff4ab5e582ac2e124a516fd440d63399947aee96bf2",
+        "_meta.lua": "926e30f3d68c1c18d717a13fd5e158851322e63a29705109929422cfe3e1b0ce",
         "catalog.lua": "b517c24f3cafcf1cdcfd72eca02c7fbcf2da1f4547b97c474e1e8ea3931d13d1",
         "cooking.lua": "469082cf281bac041aaa650e20beab73152626f6131414ae2794f9eb6978e340",
         "currency.lua": "6fe0771e78029939172fa25ca102838615cca43fda03747d827c69ef13db1ca5",
@@ -1141,8 +1147,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/converter.koplugin/main/",
       "zip": {
         "path": "dist/converter.zip",
-        "sha256": "090a467eb2076fd6f00c53ca85cfa7db2bb2276a5c1c22ea114432241b389e2b",
-        "size": 204414
+        "sha256": "a0aa57689bc01703ea733b30c1dd7d9821970e529e3271643808d8470e5ab871",
+        "size": 220096
       }
     },
     {
@@ -1156,7 +1162,7 @@
         "de": "Worträtsel mit Substitutionschiffre"
       },
       "category": "words",
-      "version": "1.5.5",
+      "version": "1.5.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -1169,7 +1175,7 @@
         "images/cryptogram.png"
       ],
       "sha256": {
-        "_meta.lua": "30f2a2d0085291d91a3536198ed384fc184273d723e94234efc21a5b1e0cda70",
+        "_meta.lua": "63a80a1139bc9426f9103547a1a6b1eaafdf51956f7df833db8f5c3b912fcc6f",
         "board.lua": "756950dc537a0bea1659e7beb3f879af275c86f0aae5c665888712e0a6391f8d",
         "board_widget.lua": "30f5b836d8e8d83044231e10571c3a2d9ac0653257b7a19a2832cc1dfc6ce722",
         "i18n_fr.lua": "25033277bfa48a4da55f9d92a8e9025e8a10439bf094fb2c154b7beb572ac0e2",
@@ -1183,8 +1189,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/cryptogram.koplugin/main/",
       "zip": {
         "path": "dist/cryptogram.zip",
-        "sha256": "1c9dd4484e836ba287dc4225ad807d4ac50462de3217fdf817e06c486692e244",
-        "size": 181159
+        "sha256": "f7e338185b1bbeeb74b1f0d1823791dd3d9e99a2a8c380e944d1fe5c7f351cfd",
+        "size": 196848
       }
     },
     {
@@ -1198,7 +1204,7 @@
         "de": "Startbildschirm: weiterlesen, ein Spiel fortsetzen, Tagesaufgabe, deine Spiele und Statistiken."
       },
       "category": "tools",
-      "version": "1.8.2",
+      "version": "1.8.3",
       "files": [
         "_meta.lua",
         "all_games_screen.lua",
@@ -1216,7 +1222,7 @@
         "images/dashboard.png"
       ],
       "sha256": {
-        "_meta.lua": "5086c810ec283564446d4fcc4592ddc708fdb9ccaa7f7da2f9e311ef34679d40",
+        "_meta.lua": "f3221e59efcefca6674ca3dc9a8728858dd7be090dc56d6dc0ff726085d44baf",
         "all_games_screen.lua": "997c7ec909c8a13ccd333f169a40e48dc78902fe244213f16877bb156126a75e",
         "books.lua": "2fdb11402b83a357b4cdc7c8990894df77d26bc442ac8ce99a6616fba167fa1e",
         "daily.lua": "5e959133a62ac9ed71c150592fd69700dcac532ff7b24199b94d372e0f91bc4c",
@@ -1235,8 +1241,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/dashboard.koplugin/main/",
       "zip": {
         "path": "dist/dashboard.zip",
-        "sha256": "4a20d275c40fc890662f6cda457fd7f747b8d52ccfe5e81cce057dc0b3daa150",
-        "size": 212709
+        "sha256": "c3fa217f812d79a1b785ef45d9102360607abf385e48267b2a0b6895be681f6a",
+        "size": 228391
       }
     },
     {
@@ -1250,7 +1256,7 @@
         "de": "Zwei Reader: Der Bediener hat eine Alarmmaschine, der Experte ihr Handbuch. Sprecht euch ab und stoppt jedes Modul."
       },
       "category": "duo",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -1262,7 +1268,7 @@
         "images/defuser.png"
       ],
       "sha256": {
-        "_meta.lua": "5c6e73ae4edda9a759da557a4b0dd590269ee626d9a7099d0849d236dbd1cb2e",
+        "_meta.lua": "e4e6112345c2fd6086530c0c586c0451bcb7ceaf88caeccfa16775025e6f47d7",
         "board.lua": "29096b33f9505d81d29efc2e60c8a3e1b39838b62dd7c74b06f2f17e85139611",
         "board_widget.lua": "b5c6648b53291858256bce21b031cbd33e3bd4b71b1eb9a740b8dce84c7a6c8b",
         "i18n_fr.lua": "b4446a986a34eaf1ca7ff1d173d7c2528ca4fa1092cf3706ffe88b265f4db232",
@@ -1275,8 +1281,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/defuser.koplugin/main/",
       "zip": {
         "path": "dist/defuser.zip",
-        "sha256": "a6e4a377400f6df5f7643d18910145dfbdfc965f9769cd399a615b0ad48211fa",
-        "size": 156121
+        "sha256": "82127af0f869708a6df19baa745580243feb170161036bfa57433fe18dbe1bc0",
+        "size": 171791
       }
     },
     {
@@ -1290,7 +1296,7 @@
         "de": "Logik-Kriminalfälle: Hinweise lesen, Raster füllen, herausfinden wer, wo und womit."
       },
       "category": "logic",
-      "version": "1.4.4",
+      "version": "1.4.5",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -1307,7 +1313,7 @@
         "images/detective.png"
       ],
       "sha256": {
-        "_meta.lua": "96236672439af6149f8fc07e2ef21c29e3fc4144b1d1092d5048c6033b88693d",
+        "_meta.lua": "870dc8150776c65a79544ef6762bf53f135ba9c4465b2b02c6827c9fa7ac294d",
         "board.lua": "865e5c043d37606d839081686e6fac6252b62097c731bedc09d4c7cc87a3dc50",
         "clues.lua": "5e2a44a1840afd8d1859a9c0780fdc607a15eaf0dfcaec6339acad1e9753f2c8",
         "content.lua": "9cb83083950d1505e9f587ea5f191aedc144b5b9398de44a7904f63476ae9b82",
@@ -1325,8 +1331,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/detective.koplugin/main/",
       "zip": {
         "path": "dist/detective.zip",
-        "sha256": "961d68cd3ec06e5a485ee5913359cc677e45fd1e9d5645b4c1cb71f25aa1eafb",
-        "size": 217889
+        "sha256": "bde0253dd10f825f49e92faa622c3be6d9a0fb75d5ac9b7c1f94b4536dda5730",
+        "size": 233571
       }
     },
     {
@@ -1340,7 +1346,7 @@
         "de": "Wirf virtuelle Würfel mit einer einstellbaren Anzahl von Seiten und Würfeln."
       },
       "category": "cards",
-      "version": "1.1.10",
+      "version": "1.1.11",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -1351,7 +1357,7 @@
         "images/dice.png"
       ],
       "sha256": {
-        "_meta.lua": "6f970ca02556f981afd1f981e4c4b5427b4f3e8ee28add20e00fce7459480038",
+        "_meta.lua": "6a5553667434524cd1de81d3d49f863cd2eac39b2b5cad10a1c91a61b48d61be",
         "board.lua": "39d5c7b8ea09805b7dc487d10e99df29e878c0ab2c9a494e532bc219629b048f",
         "board_widget.lua": "f3c5e5e71e06fa0f2a5dfbada783dd6f27078c2dab7fc122e888b8717f16ab37",
         "i18n_fr.lua": "8ab5a93c606cf81c8ccdb425fff60fab5736e3556e801a179eb97ad8ff2944d8",
@@ -1363,8 +1369,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/dice.koplugin/main/",
       "zip": {
         "path": "dist/dice.zip",
-        "sha256": "e0d67870915b250c69e9f7a3b522599c12118688c3f8c8753b8a695cb86ea730",
-        "size": 135535
+        "sha256": "8749e9c5542b7bdf6b623016f7bf8d8ab54bcc59dc610fe4d97724735b1e6d6f",
+        "size": 151186
       }
     },
     {
@@ -1378,7 +1384,7 @@
         "de": "Finde einen vollständigen Satz Dominosteine im Zahlenraster"
       },
       "category": "logic",
-      "version": "1.2.6",
+      "version": "1.2.7",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -1390,7 +1396,7 @@
         "images/dominosa.png"
       ],
       "sha256": {
-        "_meta.lua": "e4501f5c6bb521ccc693fbec39d42822e9ae0197f2a062bdb2b2fa636e843359",
+        "_meta.lua": "6521489ce266b9c5eca27cdbad3886123cbe45428cfb0a207f4fd455203c9daa",
         "board.lua": "c509e6e9f3651a3d01a0d7c0efa342bd7c971a55249bc53b6e5afab6041088b3",
         "board_widget.lua": "89c895a6e0f23f8836e9fa15ef2c9ec70b8a5293001484e7ef7e0082a9a4a45a",
         "i18n_fr.lua": "4063c3a836c845372a0452419a6436365d526c518590dc41a8b99f7dacbdeb8e",
@@ -1403,8 +1409,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/dominosa.koplugin/main/",
       "zip": {
         "path": "dist/dominosa.zip",
-        "sha256": "dc2d81b94c900b5c76ca37a1c6ba4cbda3b4eb024221cd302c0bc1f8664469d9",
-        "size": 177240
+        "sha256": "3da9b2ad619addaa2fd2131576ef153aaf7012993d7f018308a2615eb47e2fc2",
+        "size": 192916
       }
     },
     {
@@ -1418,7 +1424,7 @@
         "de": "Käsekästchen — Linien ziehen, Kästchen schließen, die Kontrolle behalten."
       },
       "category": "board",
-      "version": "1.1.7",
+      "version": "1.1.8",
       "files": [
         "_meta.lua",
         "ai.lua",
@@ -1430,7 +1436,7 @@
         "images/dotsandboxes.png"
       ],
       "sha256": {
-        "_meta.lua": "29ba8ac2ff77d3bc4251e867ff479d8d6cc52bdb73a1efc736f5a99382625133",
+        "_meta.lua": "68944abbb405f608f77724650a3618cfdd9dc829b09212dd4456cf21d0781c9e",
         "ai.lua": "46541c0abd0bae5e464412b8815b7677dce721eb9b69e1a93fdda001c078823d",
         "board.lua": "c7cb99d0b4730d2b6ad65d48114521765debd1f10db4489b4bb5b031a64779fe",
         "board_widget.lua": "f6da47b5fdb73a2be5bc7f11aa64fe5eae75c9ac6e3cfb79d97ca26f19f80b58",
@@ -1443,8 +1449,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/dotsandboxes.koplugin/main/",
       "zip": {
         "path": "dist/dotsandboxes.zip",
-        "sha256": "a13ffbbf89577037b20e3a33d3d70f0e8d434da05de4e13755abdf5626363820",
-        "size": 146609
+        "sha256": "c932cfee8475ad475a73c160f713646f176417348f215d721ed0baa479cfe114",
+        "size": 162309
       }
     },
     {
@@ -1458,7 +1464,7 @@
         "de": "Zahlen-Quiz für 2 bis 8 Spieler: Jahr, Höhe, Anzahl schätzen — wer am nächsten liegt, gewinnt, oder auf die beste Schätzung wetten."
       },
       "category": "party",
-      "version": "1.0.11",
+      "version": "1.0.12",
       "files": [
         "_meta.lua",
         "game.lua",
@@ -1486,7 +1492,7 @@
         "images/estimation.png"
       ],
       "sha256": {
-        "_meta.lua": "4087e8772f561203d92498d4bfee4fc086da9a82cc618d6bd6ec5488ab7160ef",
+        "_meta.lua": "d2ebdf1e6c082ff53521519702c766d1ec318a53ed2bed9e74bbe7712e1b81fb",
         "game.lua": "ba6a88e2e5438b3559187a763bcba05b68c40a5f0c785d3db7730f0b9f299ec4",
         "i18n_fr.lua": "c750d42fe439905941094252ac32fc0ea2e8986dba53298d1a8ed1a584bab051",
         "main.lua": "6991e633307aa0fe61949b8dcc6ef91ad33f7d09df1defbbe6eab8a48ebd7d8f",
@@ -1515,8 +1521,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/estimation.koplugin/main/",
       "zip": {
         "path": "dist/estimation.zip",
-        "sha256": "83b10978759f4da5df35926d7d472ce53e9af4420d3a275b0ea1421333464bf8",
-        "size": 273905
+        "sha256": "d42c14e974b7b30437b5d2ae7fb0eadcf070e5b52b6f52b08cdfee5bcadf8e1c",
+        "size": 289593
       }
     },
     {
@@ -1530,7 +1536,7 @@
         "de": "Würfelspiel mit Risiko bis 10.000 Punkte (Farkle). 2-4 Spieler an einem Gerät, mit Computergegnern."
       },
       "category": "cards",
-      "version": "1.0.10",
+      "version": "1.0.11",
       "files": [
         "_meta.lua",
         "ai.lua",
@@ -1542,7 +1548,7 @@
         "images/farkle.png"
       ],
       "sha256": {
-        "_meta.lua": "263f755512e1b0f8393cbcc3dbcf19554dc6c449334f0f7de703a172afe29ccd",
+        "_meta.lua": "0addbba77e1d6ac1e70de3f3b7f86d6da0577d6b9718e7d0275e1c43ce4f1add",
         "ai.lua": "388172841efc62239cd805bee544fc9bcfb4c97b7dad1100147e41e04d263e1b",
         "board.lua": "e80a1b51e77186e881f2d16807953c8bb181ad7d8e53ac9f1f7469171ce5662e",
         "board_widget.lua": "505641a4eacfe63c9fbea6433c6e5d2bfcf3afee86f8d71ec16685fe946a6bf6",
@@ -1555,8 +1561,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/farkle.koplugin/main/",
       "zip": {
         "path": "dist/farkle.zip",
-        "sha256": "358979de25cb8ab0887ab18b4912731ea3bd163be02c63ea347cd91afe62efc4",
-        "size": 161979
+        "sha256": "15561d23795c87fc023c6d147728ae672368486c674a2d368863601eb0e96b98",
+        "size": 177643
       }
     },
     {
@@ -1570,7 +1576,7 @@
         "de": "Schiebepuzzle. Setze das durcheinandergebrachte Bild wieder zusammen."
       },
       "category": "classic",
-      "version": "1.2.10",
+      "version": "1.2.11",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -1601,7 +1607,7 @@
         "images/windmill.png"
       ],
       "sha256": {
-        "_meta.lua": "7b5d0d27ef74612e9ccbf9040bf053145410e021e6d3901fb4b13b1ed74b7bd1",
+        "_meta.lua": "d6fb1fd75104f90e8f6fb20486f6fdbe0ae33d3fb840aca3958f15a10999f8e4",
         "board.lua": "c51888ab8991c1d0206446cfea72137d26fb133a081f88f386eeae7532c761d0",
         "board_widget.lua": "eb67c1629219b1dba2270ba638284cec56a2ed56ed4e400552fc40480ad3579a",
         "i18n_fr.lua": "b9e1e120d19a36c9a84bb46eb6ddefda0472ca7810b4c038c9d969a738c6438a",
@@ -1633,8 +1639,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/fifteen.koplugin/main/",
       "zip": {
         "path": "dist/fifteen.zip",
-        "sha256": "c543e59c06e3a9cd68f356f2097ab6a6080ba373b65a6a0c72279239594f9fe1",
-        "size": 2260994
+        "sha256": "89292ea331283026fea6f499731522a24b04cb4285a23321fe825f540ccec341",
+        "size": 2276663
       }
     },
     {
@@ -1648,7 +1654,7 @@
         "de": "Fülle die Bereiche mit passenden Zahlen"
       },
       "category": "logic",
-      "version": "1.5.5",
+      "version": "1.5.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -1660,7 +1666,7 @@
         "images/fillomino.png"
       ],
       "sha256": {
-        "_meta.lua": "f46d8f04fb7c6b14eef7f4cff51a0a7dd3c7a104db1d88e40ac81d2ed346cdef",
+        "_meta.lua": "9dbb2ff4f5f9f578f63cf98467e01ca03e16260d325353c6925a99b18ccb6b5b",
         "board.lua": "0b1760315f8e202bdd550ed056ba2751478aef634a6568c68a6fa00313ecac8e",
         "board_widget.lua": "e9878c7752234c097c6a542a6b4adef15f4fbe9b215176a6a319b1b9be9873e5",
         "i18n_fr.lua": "d5e88a39447c2813836ddbbc6423b20967e820da12b6dbd240c34ce7c0984a70",
@@ -1673,8 +1679,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/fillomino.koplugin/main/",
       "zip": {
         "path": "dist/fillomino.zip",
-        "sha256": "5741e555f130ba1946a1d58a0e5ea4a6daedd92a2fe428727260e8215bab1a26",
-        "size": 177016
+        "sha256": "9c5ea4b8cbe7bf6513290f42d7239916799cceaea5450164e17e75a4ba1db386",
+        "size": 192698
       }
     },
     {
@@ -1688,7 +1694,7 @@
         "de": "Kooperatives Kartenspiel mit verdeckter Hand: Baut gemeinsam fünf Feuerwerke und seht alle Hände außer der eigenen. Reader weiterreichen für 2–5 Spieler, oder solo mit KI-Mitspielern."
       },
       "category": "cards",
-      "version": "1.0.10",
+      "version": "1.0.11",
       "files": [
         "_meta.lua",
         "ai.lua",
@@ -1702,7 +1708,7 @@
         "images/fireworks.png"
       ],
       "sha256": {
-        "_meta.lua": "d09dcabda830b639b513d57a9eb3a4d3fcee54208095b00a466e4bb9e3091cc0",
+        "_meta.lua": "e3c829f0f84463e0cea9ca77cf0850543681503fd3de926bfb9fa2b47cdea493",
         "ai.lua": "25b65627371491ad62d7ec0ce9445709ec6cc6b39af1009f47023a0f9cb0f19f",
         "board_widget.lua": "a82613ca435d394c173291d261fef2156e066d3c232ed0483cbc77df783d9280",
         "game.lua": "b869f6eae4f724c243381e2f3769531fbe31f128f29c71ef76685e81d8f689b4",
@@ -1717,8 +1723,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/fireworks.koplugin/main/",
       "zip": {
         "path": "dist/fireworks.zip",
-        "sha256": "022236fa5b2a87e2fac32639b8a111a3cd5937e1b4a334d91294a81446e0835e",
-        "size": 195664
+        "sha256": "2d9729d122ec3253df99e1e4a8e1d115ebf2ec0b9b7d47587bb2d55acddb452a",
+        "size": 211346
       }
     },
     {
@@ -1732,7 +1738,7 @@
         "de": "Fülle das Raster mit Ziffern, die die Zeilen-, Spalten- und Ungleichheitsbedingungen erfüllen."
       },
       "category": "logic",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -1743,7 +1749,7 @@
         "images/futoshiki.png"
       ],
       "sha256": {
-        "_meta.lua": "660e2dc6bdee5dfa9691a119343261e21d79ddae0402e666659188f894252bf2",
+        "_meta.lua": "d8e4f4e3572548fe9d849c099c1f835edd0d04e1b298500709006695c59fd1b4",
         "board.lua": "ea03c844ffcde91d749a870fc8a59c8c0557df8fbea9d1ea4f0a8c6eb6f506ca",
         "board_widget.lua": "1f40d8d4da7cd38d16454c330c1c99fd5c9d8279e0bb93bae4ac301d81a665a7",
         "i18n_fr.lua": "5d44b96d332846f2cc93ef3f0bbbf69f0ab55c6f223a3e4d4b26c64152573624",
@@ -1755,8 +1761,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/futoshiki.koplugin/main/",
       "zip": {
         "path": "dist/futoshiki.zip",
-        "sha256": "ea2e84b811061a47087e2692320bb5f9c2c1d43219130d103e63ce1108a6167c",
-        "size": 161369
+        "sha256": "b9cbe152c6c1dc586cec966c02986884141491ad18c0d9773a4316414f891be8",
+        "size": 177050
       }
     },
     {
@@ -1768,7 +1774,7 @@
         "fr": "Divisez la grille en galaxies à symétrie de rotation"
       },
       "category": "logic",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -1779,7 +1785,7 @@
         "images/galaxies.png"
       ],
       "sha256": {
-        "_meta.lua": "4771028c5a8f774dbd66cec0e8936a33e08d3e4c4e78331cdf3999cf7e2c462d",
+        "_meta.lua": "80289d6b97655d271a31fccd060fe42fb570080a100e99f029773d63870b065a",
         "board.lua": "4d417f9e305049b6e84bc7dc8b10003b2a6ee1c2bc53ec36b65a003eb668bdaf",
         "board_widget.lua": "f35330bf14de90cec301e092b7c5d48b2a7062c07fc11e04d7a5025178975103",
         "i18n_fr.lua": "3ecaf22b6b849bea2c6c159074820f5b82e42bddd3efb943d4b08bd12ce3eff6",
@@ -1791,8 +1797,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/galaxies.koplugin/main/",
       "zip": {
         "path": "dist/galaxies.zip",
-        "sha256": "d5ab2c40c76527718f68b9808125216dde493d57d2903d0e13ac51e7e430063c",
-        "size": 151608
+        "sha256": "1016dfd7a382bc2615628053f609b5a16e163131c77857fb0365e2de8a841365",
+        "size": 167284
       }
     },
     {
@@ -1806,7 +1812,7 @@
         "de": "Spielbücher zum Selbst-Entscheiden: Weg wählen, kämpfen, das Glück versuchen. Auch eigene Geschichten möglich."
       },
       "category": "words",
-      "version": "1.1.9",
+      "version": "1.1.10",
       "files": [
         "_meta.lua",
         "game.lua",
@@ -1832,7 +1838,7 @@
         "stories/viking_en.lua"
       ],
       "sha256": {
-        "_meta.lua": "0aef0f4f35fa13b2a576d7e54b769cd0faa9e43ec9aeee83c8f126f7abf6532c",
+        "_meta.lua": "d0f1e44a86e9da99687687f364d218bb693fe43b93bece0703ca20d832bbb43d",
         "game.lua": "f13f6472a5d37625d18f2676ba07da4f3a662766314d5b9ec815f170a354c063",
         "i18n_fr.lua": "e07967a3f78dd67b466eace25dc454c7149276997882ea14d8f42ba47f2797f3",
         "main.lua": "859729f4556cd5d57ecc2b7c76252d6e17317f4ff59a37455d383de719ec10c8",
@@ -1859,8 +1865,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/gamebook.koplugin/main/",
       "zip": {
         "path": "dist/gamebook.zip",
-        "sha256": "1a4b9aec9ebf1f74a2658aa662fa862b826fda6469e7633fcc34d7e8c050b6f3",
-        "size": 404606
+        "sha256": "0b065d94b053808dee96380feb0cefa3740d5787ab5a8070b59d90a307c55d97",
+        "size": 420280
       }
     },
     {
@@ -1874,7 +1880,7 @@
         "de": "Klassisches Brettspiel um Gebiet und Gefangene."
       },
       "category": "board",
-      "version": "1.2.10",
+      "version": "1.2.11",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -1885,7 +1891,7 @@
         "images/go.png"
       ],
       "sha256": {
-        "_meta.lua": "dfbcba74d27281b32307ea9efcc6f4b1ad4b5b0631a6bffe7908a2548406c4b2",
+        "_meta.lua": "632219cd1ca47d4536476aa1bdd6b61224c0fc4e2e77883f9d7a0cc5e544accb",
         "board.lua": "d5287dd60d72a2ee609c346ad9c586461a62b7d25d8d2b701ce246ffe6bc1709",
         "board_widget.lua": "d5ad5c3949a37500cea3888361bd9ab9124296dcd8b685eb5a86b0b30d58718e",
         "i18n_fr.lua": "07a5b965f37cda5a46152f67969f7929be8aa45966f57288b2d155c1a3e2c658",
@@ -1897,8 +1903,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/go.koplugin/main/",
       "zip": {
         "path": "dist/go.zip",
-        "sha256": "6d64cb6311e906a24f98eab7f0b098f1a6332a6f29cfa2f950e7d31d892795d3",
-        "size": 138255
+        "sha256": "012180982a2ca2b68170df439fdd3bf00e4d7c3d9e523dcc92662926ab46c074",
+        "size": 153895
       }
     },
     {
@@ -1912,7 +1918,7 @@
         "de": "Gomoku — 5 in einer Reihe auf einem 15×15-Brett."
       },
       "category": "board",
-      "version": "1.5.5",
+      "version": "1.5.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -1923,7 +1929,7 @@
         "images/gomoku.png"
       ],
       "sha256": {
-        "_meta.lua": "4fdbdbbda9255236691f36a3254a208d0e2e1f80e5893689d0c0a0fbccb7049c",
+        "_meta.lua": "3d22281df084be8a6b484dc8af1d9d669bf81e29981628a30abfaaec7198a046",
         "board.lua": "67f4764536fea6005838e873ac5b6a9733b95fafea3bb566df21a728caa155cc",
         "board_widget.lua": "b367f221ae0ce11948813d6908c2cb7e5bc85264bf743d15488e081e6246f474",
         "i18n_fr.lua": "ecb4ad71081aa3eade9e5c7380ea38bb19346751da955cde52ee4e5bdb3b946a",
@@ -1935,8 +1941,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/gomoku.koplugin/main/",
       "zip": {
         "path": "dist/gomoku.zip",
-        "sha256": "426d8ce38c37375ea31ce504692cc857ec8a059ce6a2b2702bce40d9926329fa",
-        "size": 139417
+        "sha256": "0abcc700d5beb4c38ba02a9509d2545a2f2e7567ef368e99f1b2d933588b5a78",
+        "size": 155081
       }
     },
     {
@@ -1950,7 +1956,7 @@
         "de": "Klassisches Wortratespiel. Errate das Wort, bevor das Galgenmännchen fertig gezeichnet ist."
       },
       "category": "words",
-      "version": "1.5.8",
+      "version": "1.5.9",
       "files": [
         "_meta.lua",
         "blocklist.lua",
@@ -1965,7 +1971,7 @@
         "images/hangman.png"
       ],
       "sha256": {
-        "_meta.lua": "1839c9a6a13d2140f5e60f09ff065ed6102f98df91a1cec3766036ecec8f76d5",
+        "_meta.lua": "2c46726450a8b6762ad9a77ac783f2db956efabc0643d74e19ab47ac18ee4c70",
         "blocklist.lua": "bfe694d2c4eeaba3e6b65d6fe128cee5a703cc20d7161db2b1fc871fb66f2beb",
         "board.lua": "a2d1b6d130495a26b4e3e0812e662675047bff8c6c8e912f23072f8ece098f8e",
         "board_widget.lua": "1711b2e6f43eec1de796205938df5f0ee22e87894d5d263c41ec9cbc98feae6b",
@@ -1981,8 +1987,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/hangman.koplugin/main/",
       "zip": {
         "path": "dist/hangman.zip",
-        "sha256": "92c6cdbbf03751c1537885e5a7186244ca3f2cd2ab7e2c3e5f7c1c5c0039fed9",
-        "size": 203495
+        "sha256": "4dc1f39cf131d41601a346f555ad51cf3e63908b2e5982726dd93f60726fc022",
+        "size": 219165
       }
     },
     {
@@ -1996,7 +2002,7 @@
         "de": "Bewege die Scheiben zwischen den Stäben"
       },
       "category": "classic",
-      "version": "1.3.5",
+      "version": "1.3.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2007,7 +2013,7 @@
         "images/hanoi.png"
       ],
       "sha256": {
-        "_meta.lua": "080b200525cc261c6dc7327c7bebda96d8cf779983cb634f9989db7993ba02a1",
+        "_meta.lua": "e23c1a0bad4b0859a605f63f7f7071dae0699ea850d070be26b58d27cbb262da",
         "board.lua": "7c6c19ca5d09e92b66489e52d75238ef84fa8431ca8ee88f195e317d93c0c3c9",
         "board_widget.lua": "7a02ee6565e9210cc7232d9039f8fe4ecf65cd02e0c854e067c192978c22aa94",
         "i18n_fr.lua": "74a496f5d9dc7f841d41c371ff5dee9b422f34262d4576681bbe73cccbcb4f52",
@@ -2019,8 +2025,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/hanoi.koplugin/main/",
       "zip": {
         "path": "dist/hanoi.zip",
-        "sha256": "72d0eb06f5de09c1f78ad1f5ffc0b459ca56c0e6dce84957ef327c9563a5f60d",
-        "size": 136624
+        "sha256": "058043b989be67184d40835840486c072a0e2838ee1b937513d9135b1df341cd",
+        "size": 152283
       }
     },
     {
@@ -2034,7 +2040,7 @@
         "de": "Hex — verbinde deine zwei Seiten des Bretts, gegen die KI oder einen Freund."
       },
       "category": "board",
-      "version": "1.1.7",
+      "version": "1.1.8",
       "files": [
         "_meta.lua",
         "ai.lua",
@@ -2046,7 +2052,7 @@
         "images/hex.png"
       ],
       "sha256": {
-        "_meta.lua": "8408bb32425c9760ece084b57e2cd7b3b6c9864990dddd3821ec19da53660531",
+        "_meta.lua": "933d203db7e4edb2bb1362e020a25856e3c3a06953b1c21ce4f06e049c935e34",
         "ai.lua": "5fcf06933d82939fbf53ea31ad68988f5930f20cea89e8ee26e57b016f9911fe",
         "board.lua": "c51f933a04405a062dc8d54eff372b8d5efdb2152c420b998b32ad9f1ed330a2",
         "board_widget.lua": "922eec6df428c8f752c2d46c1bf5b6482e5abc5b0ee4dd70cfd0ff7ffe3962e5",
@@ -2059,8 +2065,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/hex.koplugin/main/",
       "zip": {
         "path": "dist/hex.zip",
-        "sha256": "30a3e4cd039c165198ffb8efc9afe92b3a65d5baeba3e30e0fcd6bfdff4820a5",
-        "size": 151001
+        "sha256": "e8ada3f3735eda26de2e7724c132af67cbdf8f7c81fec954a72fd708ab8b12ae",
+        "size": 166647
       }
     },
     {
@@ -2074,7 +2080,7 @@
         "de": "Schattiere Zellen in ummauerten Räumen: Zahlen zählen die schattierten Zellen, weiße Zellen bleiben verbunden."
       },
       "category": "logic",
-      "version": "1.1.5",
+      "version": "1.1.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2087,7 +2093,7 @@
         "images/heyawake.png"
       ],
       "sha256": {
-        "_meta.lua": "ad19bc1d9f3ff6342d5c0b73a04640c5cada932bad5ef3735afc78e78b9e0a26",
+        "_meta.lua": "7658fe9234a13d43366d8c26698a9c3d7128ceafe01703230bd8734928298dc3",
         "board.lua": "10352b6976470ce0a175e00f9f810b524be9c4479fb534a40cb8dfbc63bc9cda",
         "board_widget.lua": "a3606b7f7d272b3d472f49ac79b84b69fd5044bc225b4770593168eb705c7eb6",
         "gen_progress.lua": "3bab3b609a65e34a861cbfd8478c56515793fdfc3fd15c3e5a76dc2bb084856e",
@@ -2101,8 +2107,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/heyawake.koplugin/main/",
       "zip": {
         "path": "dist/heyawake.zip",
-        "sha256": "6f9a48ca908650a9be874237c5a89bf97ae1e9e9f113abe5fb59a420bad1476b",
-        "size": 158108
+        "sha256": "0465d74d9a33c177381c754ea4c68e2c5ab5c1386048f384049bba2fd55695fb",
+        "size": 173784
       }
     },
     {
@@ -2116,7 +2122,7 @@
         "de": "Verbinde die Zahlen 1-N auf einem Raster"
       },
       "category": "logic",
-      "version": "1.6.5",
+      "version": "1.7.0",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2128,21 +2134,21 @@
         "images/hidato.png"
       ],
       "sha256": {
-        "_meta.lua": "def5efef5dcbb50c0ebd26fc8456a539d719f3ea2a8516961d5bc91619f012b3",
-        "board.lua": "80f9eeb0694bfea02aad9282b4509d8a04869ef89f0ee2a9ea3ea5d022aa075e",
-        "board_widget.lua": "8871f4298f66b3ec1f5a1f0888caec1dd1e10ebc91a74b64483eb86fbd97ee98",
-        "i18n_fr.lua": "7253e78ea85a6128022b6c7ac04bf865527b3956c45580bdde50b5197838c926",
-        "logic.lua": "4e9b51117b262d6ba85cead3510f5dbf88e9b5149ef39e24b6df44ce01bd67c2",
+        "_meta.lua": "04b1c95adc07d0f22e45cdf1bb6cf42876cff7c86d40505ad7a75b8a81530b2f",
+        "board.lua": "90ebfa68413ded94fe4adc73cd47d52fba2825e4f9a13b9c580747f7cfbedd54",
+        "board_widget.lua": "c112ce0f0161a6289a8b4ce4d7b1f274b1085123017a9119bac370cdfc281fa4",
+        "i18n_fr.lua": "0a9d249920f61ea5ac1fa597f56a1543e14aa53f2a9eb022d6a5b7464e88aaa1",
+        "logic.lua": "a8c7e96feaa7a96fb4b931f6dc34773e26f12580bc65a0fa3b09d77231f60685",
         "main.lua": "f74ab4eda5c29505972dbc1fc705344c953151334d14d678eca48fe64ade6bf7",
-        "screen.lua": "ac6a4ccaec9a156841a8a2cf77d632c4bb6fe3ce49a0857f61c21d624f56f2de",
+        "screen.lua": "4b15e0e45a856a5e083509ec61a17c169020eea9eafaf0746921560a321eef2c",
         "images/hidato.png": "655cb71163e8eb93e91aeedf0ab6090b8a8781ca458df1586294c8a58ceb8d9c"
       },
       "common_lib": "common",
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/hidato.koplugin/main/",
       "zip": {
         "path": "dist/hidato.zip",
-        "sha256": "ad31fce1ab7ac52b554c988aec988c6e7c6d7cbdc31453016192b697a1788a39",
-        "size": 161987
+        "sha256": "7eabee1a37170958d9fa50a7fcb26dfd3a217184364d0d5554087e7ccc4e5cfb",
+        "size": 179890
       }
     },
     {
@@ -2156,7 +2162,7 @@
         "de": "Schwärze Zellen, sodass sich keine Zahl in einer Zeile oder Spalte wiederholt."
       },
       "category": "logic",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2167,7 +2173,7 @@
         "images/hitori.png"
       ],
       "sha256": {
-        "_meta.lua": "04089c2ed4583860ab5c9f26176452b3a15dba74b59171dae3d8240431d90d6d",
+        "_meta.lua": "1aa9b335ddb6bfd38d6ff91ffefe8548076596c19e845aba9f386fbe59bccab9",
         "board.lua": "39b2a1e99dd7dd4dc84b36a9cd43a161e8c069cd5f1618aceef62364afc34af5",
         "board_widget.lua": "46d145f8d5a69e9ccd0d7f19ff8f45598f25e86e54f46701e16e31d6f6d57470",
         "i18n_fr.lua": "a8778f9b6201172d5df27411809bab1b12380c128a156703bf4edb68295656b3",
@@ -2179,8 +2185,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/hitori.koplugin/main/",
       "zip": {
         "path": "dist/hitori.zip",
-        "sha256": "24e09d24792677ff6e2bc2e6361ef79d4ff47b2656c0833936787cc3368837a1",
-        "size": 170262
+        "sha256": "cdd84e453e3e8f9c0e284df19da13fb5cad8a0b18481b7b35d85330b62bd1395",
+        "size": 185926
       }
     },
     {
@@ -2194,7 +2200,7 @@
         "de": "Fülle das Raster mit Ziffern, die die arithmetischen Bedingungen von Zeile, Spalte und Käfig erfüllen."
       },
       "category": "logic",
-      "version": "1.5.6",
+      "version": "1.5.7",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2205,7 +2211,7 @@
         "images/kenken.png"
       ],
       "sha256": {
-        "_meta.lua": "043fdce4224f78ff449bfd31836d5fe16ac7217a7ac120d1800a6a66a61f4cee",
+        "_meta.lua": "286838e65e0890de6270380624d03696db024fe9d25d2f8362114c502b1c6fbb",
         "board.lua": "cf60c7aca66a6f3b81daf8cb4b9805fdbb6dac1791378dd7068aaf61c5c08800",
         "board_widget.lua": "85171e9d8c45cd6e0a41dc3c224b6854b0b2a93f9ff557821458b7f19758df1b",
         "i18n_fr.lua": "6670e68f8ea8189c196edc69b9abf7f4bcfa417381142fc29612e7d5d74d5b7f",
@@ -2217,8 +2223,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/kenken.koplugin/main/",
       "zip": {
         "path": "dist/kenken.zip",
-        "sha256": "ae6b188c7f0236458752338c615492ea2160953e972d87948de6faec0796ef34",
-        "size": 158736
+        "sha256": "f23f94c87395cb922e4fd2219ef1974aee9406c06e619d8878f257a1352f5eff",
+        "size": 174400
       }
     },
     {
@@ -2232,7 +2238,7 @@
         "de": "Schiebepuzzle: Schiebe die Blöcke durch das Feld, bis der große Block an der Öffnung unten steht. Der klassische Rote Esel und 1600 weitere Level in vier Schwierigkeitsstufen, Tipps und Tägliche Herausforderung."
       },
       "category": "classic",
-      "version": "1.3.6",
+      "version": "1.3.7",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2247,7 +2253,7 @@
         "images/klotski.png"
       ],
       "sha256": {
-        "_meta.lua": "d6187d890d263e43f2131be9f8726de44dd78f765a1d278748a718e663b1a171",
+        "_meta.lua": "8929053ff54974eff6306087a926ca90430f1fe80148127945d3c815f0ea5bd6",
         "board.lua": "30f667909b5c098f67c2189c8de4d1c8fd572477b12ad5c1d61e6fe4a51dd87a",
         "board_widget.lua": "64c0f469020810842a6548f08e0952206cc44c5c421a3636e80b296c458558bb",
         "i18n_fr.lua": "3077312175f029ad9ae3912381bf6f795b1312aebd3863dbf46a6955806153db",
@@ -2263,8 +2269,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/klotski.koplugin/main/",
       "zip": {
         "path": "dist/klotski.zip",
-        "sha256": "6436eecb45767839132aa41c07352309799c8475683ae96e45b5b6dcd5d5caf6",
-        "size": 182557
+        "sha256": "704e79e4e97c74e22b501844850e17c26437a604c49ae08352842874e8d5f09e",
+        "size": 198228
       }
     },
     {
@@ -2278,7 +2284,7 @@
         "de": "Baue eine Wörterpyramide, in jeder Reihe ein Buchstabe mehr."
       },
       "category": "words",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "files": [
         "_meta.lua",
         "blocklist.lua",
@@ -2292,7 +2298,7 @@
         "images/letterpyramid.png"
       ],
       "sha256": {
-        "_meta.lua": "b42a0270dacfee8f246f1ef95b8cd957991c19b34249e087a4338e20624ae202",
+        "_meta.lua": "c3f90b9ba17a6b5670ece1a83b183042f1c0b431581578cf12c63114fc2fbcc7",
         "blocklist.lua": "bfe694d2c4eeaba3e6b65d6fe128cee5a703cc20d7161db2b1fc871fb66f2beb",
         "board.lua": "c8a55bc9331e43be909c8096cedb067c2d7ddac0ea1e7d9d67b085470ee8d26a",
         "board_widget.lua": "2915ee3e17e3c12d04f5fe2f900b51effa5a36a04134b613a52d1c2e0e0c9f1c",
@@ -2307,8 +2313,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/letterpyramid.koplugin/main/",
       "zip": {
         "path": "dist/letterpyramid.zip",
-        "sha256": "5a429019cab337f79e3d75d27ef030fdda85d33e938e80ef4fa5c3e5701db494",
-        "size": 338878
+        "sha256": "f507dcdfbf6300f0cf3ad617e018175108d37a03ff6fea0bd80c386ca8011759",
+        "size": 354583
       }
     },
     {
@@ -2322,7 +2328,7 @@
         "de": "Bluff-Würfelspiel für 2 bis 6 Spieler: Biete auf alle Würfel unter den Bechern oder rufe Lügner! Mit Freunden an einem Reader oder gegen den Computer."
       },
       "category": "cards",
-      "version": "1.0.10",
+      "version": "1.0.11",
       "files": [
         "_meta.lua",
         "ai.lua",
@@ -2335,7 +2341,7 @@
         "images/liarsdice.png"
       ],
       "sha256": {
-        "_meta.lua": "656ed14d2b1d18f1d0b9bfc19b0f0cba65dcf5cebadccea6b2d31638db5a8700",
+        "_meta.lua": "4d165ca198f7eb107d01d351e2ade22b8ce02438883abf19f500688a3a519689",
         "ai.lua": "521cbac9c05dbc16668c7e86ac11be71964040950dee11ad59b2a6441bb8d63e",
         "board.lua": "9699328f9f757c3546af7ad9fab67d18c48b5878bc5c4753e039d40ab886191f",
         "dice_widget.lua": "992226958db1280ef1b71dd4dc9aa7bb22cad1fbcca9e11988f042589922538e",
@@ -2349,8 +2355,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/liarsdice.koplugin/main/",
       "zip": {
         "path": "dist/liarsdice.zip",
-        "sha256": "bec4bbf2b43c6dc338f2607678401617faf2c4532ac92cad6f63024915913688",
-        "size": 179344
+        "sha256": "83da49f7036f08ac4018768732c6955ef998e907152938476fc206ac5829f9ce",
+        "size": 195026
       }
     },
     {
@@ -2362,7 +2368,7 @@
         "fr": "Éteignez toutes les lumières : chaque appui inverse une case et ses voisines."
       },
       "category": "classic",
-      "version": "1.0.11",
+      "version": "1.1.0",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2374,21 +2380,21 @@
         "images/lightsout.png"
       ],
       "sha256": {
-        "_meta.lua": "e5ba7ce712a549ec32a5c8dc871f39117ff3f35dfd1d33c8b6475adb971a933d",
-        "board.lua": "26a85bcd04d1b0dd6ec158a5115c485da9c935fa80c355eb93269c5cc68fc3a0",
-        "board_widget.lua": "642adc6e3d64f40b86113c5d8815d8d8d5ae94c277162b2b2038d50e801e705c",
-        "gf2.lua": "bab875aa3935c69a4bc850870323ba20479b595f7cb207af12350258a579ca1a",
-        "i18n_fr.lua": "48243bb66d994ca3078dee0b1d25932b1fd53744dcb2a0a2d1d07e656f9a69a5",
+        "_meta.lua": "bc3bcfcd02cd197ed823ac309bb678e381bfeb459e00ba5e312c0e68f3ec9e91",
+        "board.lua": "8947d335542f1d7149ee3dde98a5c2765eabbe4be3e0fad44c99130da9dfaa72",
+        "board_widget.lua": "c8fa8d7a69a47f0f1fd816ff42c8ef89b0132ba563c23447a70de46768a06595",
+        "gf2.lua": "cb4dda6044cf12d21919da887669cd9e92163c9119b917582cc7f3817be77940",
+        "i18n_fr.lua": "ae59beed9653d45c9f5fae41bdeface18e6df12faa77109cd87abfc52bb8f6a3",
         "main.lua": "1076a3385f99be08ca79c6d66bbcfc04f90810776f53da0711d28fb71391bdee",
-        "screen.lua": "7ff94249eb31dcfd8189a329551cd859c800ab648248b9b629cd56659e387ccc",
+        "screen.lua": "fe60a2098e2e0b1600262900a71fe1717492887e9818e77ba27273d75971a437",
         "images/lightsout.png": "04aa82f024d434124a0d0e1d1a9d5af8bfc6a9afa65bc6f7f5295c68b237894e"
       },
       "common_lib": "common",
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/lightsout.koplugin/main/",
       "zip": {
         "path": "dist/lightsout.zip",
-        "sha256": "365eb326cf89ac57594994a29536d4d5d3dc6a4bf2e5436f564d034224a26add",
-        "size": 139830
+        "sha256": "cf64649f6e90e43c3301bf6ab5c89087bbbdd34e2fd1b3c1557cab7cdb241b91",
+        "size": 161496
       }
     },
     {
@@ -2402,7 +2408,7 @@
         "de": "Akari: Platziere Glühbirnen, um alle weißen Felder ohne Konflikte zu beleuchten."
       },
       "category": "logic",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2413,7 +2419,7 @@
         "images/lightup.png"
       ],
       "sha256": {
-        "_meta.lua": "2d002a4fbb77d846e395224540fcefd357c1f0b0ad5ae8250abcd2c7b6507e61",
+        "_meta.lua": "ce97c7adf6eef2c66f355f77e1d744a62eaf6b88f480ddecbab564b740806531",
         "board.lua": "e26f2b03f027c28c761c5c4e1abd39f8917264091e7f312f3c9e7b8cbe03f37d",
         "board_widget.lua": "061488f1633cde4fbe1d95591f9efb4677f8e21395948408f2bb0aaf3cc4fe82",
         "i18n_fr.lua": "4b0245b848dcfab156428d490916cf269da82cac9b69412a6a09c6a44cdf3d1c",
@@ -2425,8 +2431,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/lightup.koplugin/main/",
       "zip": {
         "path": "dist/lightup.zip",
-        "sha256": "a50356dffd80789ca315fdc451896e99e929433744d1743480ad9e10a7a10b18",
-        "size": 158910
+        "sha256": "c821bb5bcb273cc1bb3ad5501ad73a359e42dabeb595998c63bd0e5dbe3446e4",
+        "size": 174579
       }
     },
     {
@@ -2440,7 +2446,7 @@
         "de": "Schattiere in jeder Region ein L-, I-, T- oder S-Tetromino: eine zusammenhängende Gruppe, kein 2×2-Block."
       },
       "category": "logic",
-      "version": "1.1.5",
+      "version": "1.1.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2452,7 +2458,7 @@
         "images/lits.png"
       ],
       "sha256": {
-        "_meta.lua": "221b236a5743dc03b2aa82403c175d5d9f4fd04623dd04bec7f494083e03e271",
+        "_meta.lua": "301d3e761c265b54c5e68972accc2dc1476878f81b40e9f64943991e3f98e0e6",
         "board.lua": "30a3c4ed88a9458e844e985dc361c00201c615b7e1ad5eda3ab074f69a333c5f",
         "board_widget.lua": "f843c49511912761b85e2a07140430de0c8d984c9d34327a0defa5aa91b2c189",
         "i18n_fr.lua": "c3f36fd238e377310be48aa7adde7a097cefa40b64beca8c082fbc24bb586e05",
@@ -2465,8 +2471,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/lits.koplugin/main/",
       "zip": {
         "path": "dist/lits.zip",
-        "sha256": "7261b48a9c538253df1db61e441636be3dccc06e6a0b9a18902a98b7f34a51fe",
-        "size": 151813
+        "sha256": "0a957dbb0c97c408d7c9f7d99faf2fea488ac7cd5054fe4c3db8df35c8628111",
+        "size": 167466
       }
     },
     {
@@ -2480,7 +2486,7 @@
         "de": "Logikrätsel: Lege Magnete auf die Dominosteine passend zu den Plus- und Minus-Zahlen; gleiche Pole berühren sich nie."
       },
       "category": "logic",
-      "version": "1.3.5",
+      "version": "1.3.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2492,7 +2498,7 @@
         "images/magnets.png"
       ],
       "sha256": {
-        "_meta.lua": "bc0108ca265aca46e5ee190810f28559774db855830f80770097f4db3ad31a85",
+        "_meta.lua": "5d21b3afd0858696793cdd643843add2498dd0d68322ceefa61beef66fae8de0",
         "board.lua": "3c85c4b8317feeffca46489979dcabceb388f3de13cc1665458cb5538855510b",
         "board_widget.lua": "0b21ba55d9a9e157007c50a307abea9a0b6a2eb8f6641ec35fcbd79d69627afb",
         "i18n_fr.lua": "bf3d637933e2d62b36ea1e0d465b71e3b58698da521e445dbbcb5a264982547d",
@@ -2505,8 +2511,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/magnets.koplugin/main/",
       "zip": {
         "path": "dist/magnets.zip",
-        "sha256": "91a95b94333a59990e990d967fb0aaf70af710cb55b4f7feeea8e7b199444879",
-        "size": 171804
+        "sha256": "5fac52eedaa37f302c4cfa3fd8b1985c238a2656de34e2388aa5228e88cbc243",
+        "size": 187474
       }
     },
     {
@@ -2520,7 +2526,7 @@
         "de": "Steine-Solitär: Nimm gleiche Paare freier Steine vom Tisch, bis er leer ist. Sechs Aufstellungen mit 56 bis 144 Steinen, jedes Spiel lösbar, geprüfte Tipps, Mischen, Rückgängig und Tägliche Herausforderung."
       },
       "category": "classic",
-      "version": "1.0.10",
+      "version": "1.0.11",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2534,7 +2540,7 @@
         "images/mahjong.png"
       ],
       "sha256": {
-        "_meta.lua": "13eb8583af4f0a1e758594bacea92b1e205260d61876dbc25bb2c28728c8b1bc",
+        "_meta.lua": "fea4c3a0d92377ee96dbd82397aef17eedfab969e6200341006c33f60fef6a22",
         "board.lua": "21cfd23fce370da2b08b78625b5ef435b77a9db5a633941abe9f5dc86367def2",
         "board_widget.lua": "cc47c07801d4cba2e45c6960c2c19d955362c22874510827b093f9d7bb21f5c5",
         "deal.lua": "f37b686c52f4194d108b9767e18afc7ddda8be868b4d36813966adb88127b080",
@@ -2549,8 +2555,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/mahjong.koplugin/main/",
       "zip": {
         "path": "dist/mahjong.zip",
-        "sha256": "dfff20d90ade7c98288825baed721f8f55f0ef808d0cb8e422083d76c04b1e69",
-        "size": 203770
+        "sha256": "e4017ea3b600f700ab2a636e1215b7482b055a167ab9795586c470856677d35d",
+        "size": 219440
       }
     },
     {
@@ -2564,7 +2570,7 @@
         "de": "Errate den geheimen Code anhand der schwarzen und weißen Stifte."
       },
       "category": "classic",
-      "version": "1.2.10",
+      "version": "1.2.11",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2575,7 +2581,7 @@
         "images/mastermind.png"
       ],
       "sha256": {
-        "_meta.lua": "138ae214b3948c459c0660d76d12a9f723b000b1c8719d132dd4b90d36f17873",
+        "_meta.lua": "c7fd56c57d99e36d8a01e5a32def0cc604bdc8c2a45e87089c88f495c076d78c",
         "board.lua": "d7a295636bc7701446fea63bff40f7e037ade8605050ea2ab3efd932ba1933af",
         "board_widget.lua": "56b41c60e4b13c78d93119e43ac31fa5aa60413863333cef683251a46c4a160d",
         "i18n_fr.lua": "74b338cc18b86d892c94570a674a72b116d99e00d0f95bfc2b23f7c86b29f244",
@@ -2587,8 +2593,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/mastermind.koplugin/main/",
       "zip": {
         "path": "dist/mastermind.zip",
-        "sha256": "e8fd55ee11472d5726316ea3e9c19eda541a61b68d8a25bbd66b92dd600681e5",
-        "size": 142070
+        "sha256": "c69718928a7685d1d914c28d3a8662300ec7d753ab4f50c5ca438bf758ffada6",
+        "size": 157758
       }
     },
     {
@@ -2602,7 +2608,7 @@
         "de": "Zeichne eine Schleife durch schwarze und weiße Perlen"
       },
       "category": "logic",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2613,7 +2619,7 @@
         "images/masyu.png"
       ],
       "sha256": {
-        "_meta.lua": "6b2f7e19edd4f59fc851eddb39a52a9e4ee59b291fc7c01b30cdce2f7fa84f93",
+        "_meta.lua": "10e2a2138df2cded727b9ea4c51b9d49e218c40c75afd26d593b583d7433e2f0",
         "board.lua": "8fc83ed3551ae347959ef4d2e268888472201c2a4b69cbd33122e31b1c8fc894",
         "board_widget.lua": "3f55a75b3112f9c19e88637532cb1c7908115cddfbc81b2ddbd0edb242d38282",
         "i18n_fr.lua": "e1c27b3cfe0eaa82665a857c20e582e4e6bfee19c45d8ff88d3a8a867c64dd49",
@@ -2625,8 +2631,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/masyu.koplugin/main/",
       "zip": {
         "path": "dist/masyu.zip",
-        "sha256": "773e25ec5952ee0ba5e85dc956a12b691f17239956622a8ed1a26fbfe1aea62d",
-        "size": 149904
+        "sha256": "a8a3c8754fd31d986aaab1ba224b11be0148b29474f4dc1e4025544c9a715cc5",
+        "size": 165561
       }
     },
     {
@@ -2640,7 +2646,7 @@
         "de": "Zwei Reader, ein Labyrinth: Der Lotse hat den Plan, der Entdecker ist darin verloren. Findet den Ausgang im Gespräch."
       },
       "category": "duo",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2652,7 +2658,7 @@
         "images/mazeguide.png"
       ],
       "sha256": {
-        "_meta.lua": "fb9d79dceb98807864bfbf2af38ffb9d2e05f79c561a47d5b1c9b75e57435f25",
+        "_meta.lua": "db867e4e53a7bc7711510ecf0d7806e003c6d70765f511fb088f187ceed0f123",
         "board.lua": "4451d9e6f7699ade419405816b54e3814bcd4ea45ab5598d339e8f65fa1033a2",
         "board_widget.lua": "207a48ef348344792a01f50785fdb8d99a59c3cb6108d36229b4f4edc33fce49",
         "i18n_fr.lua": "5832f2e5ab0cc0412e7deedd787ff1cf865fe8a79ed07d51513abdf9b5fe3c0a",
@@ -2665,8 +2671,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/mazeguide.koplugin/main/",
       "zip": {
         "path": "dist/mazeguide.zip",
-        "sha256": "3621b96787638fd9110454d0ab203fa04951e2f4303bf739fbc49b983e2cd800",
-        "size": 146320
+        "sha256": "9a22142d8b671ad1b54754f003e8c81a2cf559161c3bfb6365367db62ba6f7eb",
+        "size": 162002
       }
     },
     {
@@ -2680,7 +2686,7 @@
         "de": "Memory-Spiel — finde die passenden Kartenpaare."
       },
       "category": "classic",
-      "version": "1.2.10",
+      "version": "1.2.11",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2691,7 +2697,7 @@
         "images/memory.png"
       ],
       "sha256": {
-        "_meta.lua": "fcc751fb2b7b5f073e695d4021478744b6b9f0204a0b92ffced7488c7a43f4c1",
+        "_meta.lua": "8fa7bb26fa6978e94a762994e0f8566efda0d673edea17a69d39e75eff7e3ce9",
         "board.lua": "717b1ebdb415037cbf8624f3eb1c56c4c07b806c69b5144f0b7886430340a378",
         "board_widget.lua": "8f462e442780d78a24c8cee7e91aab95477626ac9c4e95a25017fbb1e6212274",
         "i18n_fr.lua": "0ab8febca1ed832ebe66e6710bd6b0fd5dd9fb4ced2e485c7b2c4c1009db0c78",
@@ -2703,8 +2709,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/memory.koplugin/main/",
       "zip": {
         "path": "dist/memory.zip",
-        "sha256": "ddab2c4e03c0f0c73654741f3f26d780386136d45aefc0d0f4e454d7c0e7015e",
-        "size": 135272
+        "sha256": "6539a9603066bc3e2bcc39361f5fc5010b33ba8548ebf6ee82a1ba4496826eae",
+        "size": 150935
       }
     },
     {
@@ -2718,7 +2724,7 @@
         "de": "Trainiere deine Rechenreflexe."
       },
       "category": "classic",
-      "version": "1.4.5",
+      "version": "1.4.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2729,7 +2735,7 @@
         "images/mentalmath.png"
       ],
       "sha256": {
-        "_meta.lua": "a2ba1664bff85a4978d496f464226f0842f5a35c771e5c011c8f14cdb6b7c64a",
+        "_meta.lua": "261e83a7bf91ab9559146da7d790d10c04c7cef0f67205b4d449043432bd3445",
         "board.lua": "32ddadc6facf128601a78acb7241d924f4e94d9d947a35efb8037cce46fc1cce",
         "i18n_fr.lua": "3508fb8131062cffa836cc2b7c2db7ad39accb7ae4cc805ca33643307b4ef1ff",
         "main.lua": "0e91c0d3ef119192f3c5677ed8675f0a63510f743e3c1dc6ffbea4e761c7f681",
@@ -2741,8 +2747,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/mentalmath.koplugin/main/",
       "zip": {
         "path": "dist/mentalmath.zip",
-        "sha256": "9ab5af2ae3f7e8c2161c3f8b8324e39ceb5a90b02dffe99880f3064c864d5ae8",
-        "size": 144878
+        "sha256": "c280b961222c9b909143f4dc89a742f80e224da5d1394def423167e48063669a",
+        "size": 160566
       }
     },
     {
@@ -2756,7 +2762,7 @@
         "de": "Klassisches Minensuchspiel. Decke alle sicheren Felder auf, ohne eine Mine auszulösen."
       },
       "category": "classic",
-      "version": "1.4.5",
+      "version": "1.5.0",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2768,21 +2774,21 @@
         "images/minesweeper.png"
       ],
       "sha256": {
-        "_meta.lua": "c9c4c03ea3d7bd9468e997d146ea6a97b83648602cadc4995793f47b676c89c2",
-        "board.lua": "1c43c0f23b5f4a2c95877ca1a1041fc1635415e5d524b4aea80ae4ea0bc57ff5",
-        "board_widget.lua": "250f5a7bda8b92bfabb4e74839f8b46709c7994510b9bd539184b80ca1dbe08b",
-        "i18n_fr.lua": "5b0b48664fd0248a07f7116492b1d9a63bd764efd6e4116cc39f3a5e7c389ca0",
+        "_meta.lua": "b60f2d0224e282210f7b7d36031734e58a799bfd2f763d35f38c66299c394e5f",
+        "board.lua": "0235a6922fdec9a12af4a9dd633c5e49ae9c66dc9b49953fbbbf98ea44cf0a42",
+        "board_widget.lua": "09387796fa105ba23b3e25952076c4c8b6691503c90dd8ab5de49383dd45fded",
+        "i18n_fr.lua": "674a72c2218bb24a664bdb6f4c5d0a155a82caf1eb4be727d925ba030cedb7da",
         "main.lua": "682cd22e7807aa5438539c9c17b1a108d432d296fdbddea1eee8201ad246e1ee",
-        "mine_gen.lua": "3beae53b4406d0d597e42a82dc45085e64fbd1b055048c7b98f1aa491fa6870b",
-        "screen.lua": "d0919d62d6ff320012c4d4b5247a9630de220da23df56b20ae5bc61ffb060439",
+        "mine_gen.lua": "7d2e06d1c9dc3c0390894002ac03fcac0fa5af7c058938f064510425f7aaecca",
+        "screen.lua": "9b280b52c0109e635056725b74ab552255aff1a2a2ed0ccff04cd672008087b9",
         "images/minesweeper.png": "9e5e9d6c2ea98140f3520c93161245926663dff854bea59ed09378035ee7f0e3"
       },
       "common_lib": "common",
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/minesweeper.koplugin/main/",
       "zip": {
         "path": "dist/minesweeper.zip",
-        "sha256": "964b76f117deb0990cbb7bc79661287ea55aaad90e321b8a366bb48a3dd1f874",
-        "size": 143814
+        "sha256": "adfbf8a531c624197a6486944a61f35cff13ea2330f6f8c276ec55f75875bfb0",
+        "size": 163064
       }
     },
     {
@@ -2796,7 +2802,7 @@
         "de": "Mühle — Mühlen bilden und Steine schlagen, gegen die KI oder zu zweit."
       },
       "category": "board",
-      "version": "1.0.10",
+      "version": "1.0.11",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2807,7 +2813,7 @@
         "images/morris.png"
       ],
       "sha256": {
-        "_meta.lua": "030a26110910dcb23a0c20f0dc72e0896e2e2427787757579d48ca898b52ffee",
+        "_meta.lua": "f3e5714aa98538a95ccae70412308563325302885f6d0d6aee640a1b14147266",
         "board.lua": "b4aa4b3e0996396f0d10ddd12df29942c45b6b2d624cc092e4df7924a9d4ceef",
         "board_widget.lua": "95eea8ca7eaea38c8544f595d820ae8a14cd24c0b69ad7b0ce62fc92903a61e2",
         "i18n_fr.lua": "fc15959a6d397d9df5a527600053bcc86126d42c8a1902f9015a556b11da55c1",
@@ -2819,8 +2825,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/morris.koplugin/main/",
       "zip": {
         "path": "dist/morris.zip",
-        "sha256": "d8be56135b455a4db0ba2f2d82452297ea82a4bcc7a6d8af360c4ca993a7ca88",
-        "size": 151846
+        "sha256": "4bb778717639f37f72390de3093948363bff0395a864a6851588ab8fffb42a00",
+        "size": 167510
       }
     },
     {
@@ -2834,7 +2840,7 @@
         "de": "Schattiere Felder passend zu den Nachbarzahlen"
       },
       "category": "logic",
-      "version": "1.0.10",
+      "version": "1.1.0",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2847,22 +2853,22 @@
         "images/mosaic.png"
       ],
       "sha256": {
-        "_meta.lua": "57886ee72cbcdf0ca99f97474a919223340f5d6f0e15ab2b29954c47ff3623b6",
-        "board.lua": "49d68993d1f759b0f5d0bac72dab11863478c5c226dcfd8cae64d276139fdf94",
-        "board_widget.lua": "7954d1a01437de10627716062fe576e1b7f7f62b5d0026a6fadc08ad6436e78d",
+        "_meta.lua": "7bb0cffe80147020318da9ace18125e924a4bc889527566a79ae09ed53a26a7e",
+        "board.lua": "eab99e6a846e25a3e5b4e90d31659d869de5f81d53594b694c00174072b4f2d5",
+        "board_widget.lua": "17dd1e056069660fb38272f1fc4b90d79597d980f1cabd078e8a4e701b9d0b70",
         "gen_progress.lua": "3bab3b609a65e34a861cbfd8478c56515793fdfc3fd15c3e5a76dc2bb084856e",
-        "i18n_fr.lua": "78a292aec6b6af73af7562d6c9c5e754ed34ed49e545ff460ae9f827a59bbf61",
+        "i18n_fr.lua": "56163d05180037ead2e3e65aecbcedf45b2a138d11e5a5d5f8f9ab6769bef5bc",
         "main.lua": "e3d86a376d055cf76c9be7cab652ad8d33d0aaf9bbfb8d6975c81207dbb2450f",
-        "screen.lua": "e5f4dd65371b896bdad901aad5050f4fa7ae5185b2f2083fd2eadfd9471f9f56",
-        "solver.lua": "214cf744d59b1c0873b2c9e2b15ce5757b8eeede44ab1dab85c48cbf1622f9c8",
+        "screen.lua": "9e7b5b9dc5909eb82e5362d991813e39ee92de8c017da904eebebfd54526f6bd",
+        "solver.lua": "c9067a81a939baf053beabbd0dfb545de587c45b5831404c5f5e8c504b1c9199",
         "images/mosaic.png": "0d38c437e7331c2a2748c6f257b8b8b7209cf2828ff3b2e6978fd186e0eb94a7"
       },
       "common_lib": "common",
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/mosaic.koplugin/main/",
       "zip": {
         "path": "dist/mosaic.zip",
-        "sha256": "26116b1dadf7cd9cbbf223e388ccdb1f663e55c15ed36f80dcf6fb224554461e",
-        "size": 171759
+        "sha256": "de14f47812cd39da68ebf09bac90790613cdf5b2ffbf3fe52095b0b9e40f2131",
+        "size": 189279
       }
     },
     {
@@ -2876,7 +2882,7 @@
         "de": "Zwei Reader, zwei geheime Figuren: Stellt Ja-Nein-Fragen und findet als Erster die des anderen."
       },
       "category": "duo",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2887,7 +2893,7 @@
         "images/mysteryface.png"
       ],
       "sha256": {
-        "_meta.lua": "2747ab4e3ebe49d37332940c7a816286df575eab9654ff03490919b3d394fdaf",
+        "_meta.lua": "3be3edcddb51d8c24d509a9578f2b89a28c8d96f80ef09a2d287308a0ba0b011",
         "board.lua": "548db6a3f97cffb53eb529dfb5612d15813970835e15840e25fcb2862613397a",
         "face_widget.lua": "698c8ee0fa03cf2101445202fe8abaa07ac906f057e9e51f96cd4654ab1e8314",
         "i18n_fr.lua": "5627a32b6106e58a6bd5fdfef75aa8678d7213979b8a51f47ba3bafec5d5b058",
@@ -2899,8 +2905,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/mysteryface.koplugin/main/",
       "zip": {
         "path": "dist/mysteryface.zip",
-        "sha256": "7017d14d0870f9e6f9f20b1db2f68dfb762aadfb19fbff35cdc561ca6b37022f",
-        "size": 185239
+        "sha256": "6387a4305279bf443264bf402aaee2c1a6484a1ddd5f4edc2ec00baffe5f2771",
+        "size": 200934
       }
     },
     {
@@ -2914,7 +2920,7 @@
         "de": "Zwei Spieler, zwei Reader: Versteck deine Flotte, sag deine Schüsse laut an, dein Reader antwortet für dich."
       },
       "category": "duo",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2925,7 +2931,7 @@
         "images/navalduel.png"
       ],
       "sha256": {
-        "_meta.lua": "898a0d25055c2472a742ab294d69ba15110578acb26b7948c8143b36f3df6e6c",
+        "_meta.lua": "8b5c476f72c3167e4e338f732aaf51cf374f90eb98c7359e504f02365e656076",
         "board.lua": "7e01f1d79c92d60831aeadec039036a2789db307528307146790ea83999ece66",
         "board_widget.lua": "3e984312fe14b90f396c818e9cab4458196957d3884c6cbb69c793dd88f73f6f",
         "i18n_fr.lua": "9416e9d05a793ca0b75e7a09ce61fda6bb58c0562df8d2bda524442f4a325832",
@@ -2937,8 +2943,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/navalduel.koplugin/main/",
       "zip": {
         "path": "dist/navalduel.zip",
-        "sha256": "e33edb932624a1cd607ee2498a061b5aa6bb446b9f8c44451803563b8f4503a1",
-        "size": 153098
+        "sha256": "eca4a4e12bb30e6d7874fbd3e534c00f2a8dc8efc940d4c9ac85e0b9ea519724",
+        "size": 168780
       }
     },
     {
@@ -2950,7 +2956,7 @@
         "fr": "Tournez les tuiles de tuyaux jusqu'à ce que tout le réseau soit relié à la source."
       },
       "category": "logic",
-      "version": "1.1.7",
+      "version": "1.2.0",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -2962,21 +2968,21 @@
         "images/netwalk.png"
       ],
       "sha256": {
-        "_meta.lua": "4befe45a4c93bd5228b36c1981ae3674dd0b2eab7463919d6c57df10e6b4f643",
-        "board.lua": "0c409d4dfcbed9308ee7d47c56a56f601e5b9865809f118d8ce4b7a46a9abd8c",
-        "board_widget.lua": "044dc33c65b2931cb7f35bbbecd1a9840e9a68aa2c5da1d3120095d1ee0c2df4",
-        "i18n_fr.lua": "9d51a5f467e807920753f5fc73788dba989a5e3cc306fe309b8e576d666fa893",
+        "_meta.lua": "950159f87a6a0310db2528f40a1dbbf266c750f2c8d7fa5ef1daae24f5c26496",
+        "board.lua": "d2bc791f189f3f20f507cb1d5c82365c3f59e5182b6df5ea7f7609db57d25560",
+        "board_widget.lua": "b78908c3eb7f1c0958176095a875e72aeaed953ffa4e2379d2cfb82383e212e1",
+        "i18n_fr.lua": "4487a8ad634389a67982987dcbdf2ff02bf73e4a6e81db9eb8e474a05506e4b8",
         "main.lua": "b0953b37dc644cfd07f614643eac66fc5589d8053c213b3aedc46b141ae46954",
-        "screen.lua": "3fad36306a8541b71a05e77dc3565d8ec61bd6db6ec92b187ddac74487629a94",
-        "solver.lua": "fb4551876c8b8f1337bc1a634411f604c7b3450146dc5e4a814fda2b0d60ac22",
+        "screen.lua": "9c26c840fb93b25e3d3121492de61c0d122cfa4b497c9121042a002ae0d849dd",
+        "solver.lua": "f88e048f819cb32abcb7f1551a85b0f791e5668d7ded2dbb197bfbdd71c7cb76",
         "images/netwalk.png": "bf1901161f671c5e99a01d39b08a7a1680c902d7507a28ce2ac2070cee50a26a"
       },
       "common_lib": "common",
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/netwalk.koplugin/main/",
       "zip": {
         "path": "dist/netwalk.zip",
-        "sha256": "b297d6c18c8f9795844de4aac7b9c13adbb6d7f9fb17f29cedb09c0efce32ed2",
-        "size": 146716
+        "sha256": "1d50bd035ede4697002f3c196d7dee4a036fc8c19a5b5a70baf6654589d172b8",
+        "size": 165890
       }
     },
     {
@@ -2990,7 +2996,7 @@
         "de": "Fülle die Felder anhand der Zeilen- und Spaltenhinweise, um das verborgene Bild aufzudecken."
       },
       "category": "logic",
-      "version": "1.6.6",
+      "version": "1.6.7",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -3001,7 +3007,7 @@
         "images/nonogram.png"
       ],
       "sha256": {
-        "_meta.lua": "b94a6a77e3ca9a5b0b89d75b64fe1af13a42bcf2149ba518fe00f4e220c61132",
+        "_meta.lua": "e4d7974949ea3521f6ed2a5dafc42d4e959d35686663cce458e654a9a08021ea",
         "board.lua": "cf6780318e4d85d52528afb74b55fc8e7b222c8aed1c2731301a1cef93e1c630",
         "board_widget.lua": "cfda0655c36bb06ac1a02ea8781947a618105b85f0ebd2b6900880fc576e3b6b",
         "i18n_fr.lua": "d1504d07181913c8f94bc70d605efe49690280ef1c15bbc85bfdf9e36741f04c",
@@ -3013,8 +3019,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/nonogram.koplugin/main/",
       "zip": {
         "path": "dist/nonogram.zip",
-        "sha256": "e4a9276e280f7045d81074653ce660698887c3d8a492ab86640901a88b4dd294",
-        "size": 156808
+        "sha256": "14d07ef4b3982787832306946b1c789f3165840b097e689b05dcd06e7b468d2d",
+        "size": 172484
       }
     },
     {
@@ -3028,7 +3034,7 @@
         "de": "Schattiere zwei Felder pro Region, sodass jedes schattierte Feld einen Dominostein bildet."
       },
       "category": "logic",
-      "version": "1.1.5",
+      "version": "1.1.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -3040,7 +3046,7 @@
         "images/norinori.png"
       ],
       "sha256": {
-        "_meta.lua": "377bac3b28ee2d34fc307b8ef0e24f0fa7d1b1aa34c222cdaa5b483a034801df",
+        "_meta.lua": "5d2bb48efaf495fbab9e31ac761e541f883776b7c5d99187d59ee7f549c3cb5f",
         "board.lua": "729f0af9f4bfa3ec87c7992627afff011a1010a712a25b8749433a1acaa43f5a",
         "board_widget.lua": "e6ae2600dd1cf512f53b2d51d32b7540146c1abcd942a61047493f4ff49f0f13",
         "i18n_fr.lua": "5810537f7fdb4dd03f6204647dd0198eee8658686276434440d63a2125eab577",
@@ -3053,8 +3059,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/norinori.koplugin/main/",
       "zip": {
         "path": "dist/norinori.zip",
-        "sha256": "37d05c60259856b35cc4a42e94eece8d28cbcb91097277b9126ec8b478d3247e",
-        "size": 149995
+        "sha256": "bdd24a7110e78001ead90d994aaced4188c174992a9f35b316798f070b716c06",
+        "size": 165671
       }
     },
     {
@@ -3068,7 +3074,7 @@
         "de": "Verbinde jedes Zahlenpaar mit einem Pfad, der jedes Feld abdeckt."
       },
       "category": "logic",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -3079,7 +3085,7 @@
         "images/numberlink.png"
       ],
       "sha256": {
-        "_meta.lua": "3c8cd66e87a687eca4463c395d9c0fb9f60073155004e90e06905dcc337e54f0",
+        "_meta.lua": "33c6fb800b4e454c023055b95d22322bd1da3a65d5c65ccf292bd2f48449e6d8",
         "board.lua": "70b31d22d2bc1fcdb111cb6b60f43cd7930eef269e0b71b023c6e2145206fec0",
         "board_widget.lua": "3dfc46b50ba4970bd39861646fb7a1a8752479ab0cadc01735a4b86d3eeee710",
         "i18n_fr.lua": "ab9e8c3bec7c3952d23f491a5a48e75e16ea08a76ea62514de3983628ae360e0",
@@ -3091,8 +3097,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/numberlink.koplugin/main/",
       "zip": {
         "path": "dist/numberlink.zip",
-        "sha256": "eb74e47d6e79e78a51eebeb951eba1ebd01b093fd858153b5c971f803299172b",
-        "size": 164816
+        "sha256": "426dbae898020d623064956ab39772ce706c2bf9f7876fc75fa430761fd1c369",
+        "size": 180503
       }
     },
     {
@@ -3106,7 +3112,7 @@
         "de": "Zahlenpfad-Rätsel im Schlangenstil"
       },
       "category": "logic",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -3118,7 +3124,7 @@
         "images/numbrix.png"
       ],
       "sha256": {
-        "_meta.lua": "3f80edcc0fbaa75d33101984dbd6d996101c814a2da642821017a681f056143b",
+        "_meta.lua": "3a7dfd9b13a4ae371b8a9915a700a77364e9d1dc4c7cdab408f416a82a228684",
         "board.lua": "81938ec6750f05988915d269edda9d9d2fe4edb9021e87a4d36edaa0ec2d3f27",
         "board_widget.lua": "e669a25d4e3469005d1adcdb758bd6406e5e558a50e5bc0ce66ef00f9616c4bb",
         "i18n_fr.lua": "78a527a4e2ade110fa3a84dccff29d10f877015ed2ba2eb44898ab92879b1570",
@@ -3131,8 +3137,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/numbrix.koplugin/main/",
       "zip": {
         "path": "dist/numbrix.zip",
-        "sha256": "bbd66a26b955ce8256b92c17d28a53cda24b2ee326e5f616938a71b7c4a72a7f",
-        "size": 158883
+        "sha256": "bae96dc3f7f802eab1a8164ceffeabdd551af85055b4961dbe47ce2b6a367331",
+        "size": 174553
       }
     },
     {
@@ -3146,7 +3152,7 @@
         "de": "Zieht Buchstaben und findet das längste Wort; zieht Zahlen und trefft das Ziel."
       },
       "category": "words",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "files": [
         "_meta.lua",
         "blocklist.lua",
@@ -3160,7 +3166,7 @@
         "images/numletters.png"
       ],
       "sha256": {
-        "_meta.lua": "df70c7ca139fe134c9cb766a3a7f3de2e99189ee011ee79a50f903766c3b6d51",
+        "_meta.lua": "22296e8208039957ebec06d2f02d58ebd96fd3f72c7902589936ecf9334fb7af",
         "blocklist.lua": "fe132de974c8190cf34abb647b6538fc13f5a35ed233da70fa246ad9a50b323b",
         "board.lua": "e0b206b52bc8233cfe0a470b28a72d302cd653a5eb6514a57d4fec98d96757cc",
         "i18n_fr.lua": "3b41702f20609d88e09ebcb2ccb398bc49b2f08e2a624af5082bddc620c3866b",
@@ -3175,8 +3181,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/numletters.koplugin/master/",
       "zip": {
         "path": "dist/numletters.zip",
-        "sha256": "751c69fa6a2401af615d7f0df575dfa87835d45510b83adff0bc8dcbc986d721",
-        "size": 819436
+        "sha256": "54af5551e6789679b72a59d4251c04829a24278156d73f288be3bb0c3092d2d7",
+        "size": 835123
       }
     },
     {
@@ -3190,7 +3196,7 @@
         "de": "Male den Fluss: Verbinde die Inseln nummerierter weißer Zellen."
       },
       "category": "logic",
-      "version": "1.7.6",
+      "version": "1.7.7",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -3201,7 +3207,7 @@
         "images/nurikabe.png"
       ],
       "sha256": {
-        "_meta.lua": "bfe0b10ea59fe97b470202f051324dfa82e111ee61be277116c273482cb75809",
+        "_meta.lua": "39b59c56a47a7d852382ee7ca8edb9bc9661da75a79a8c940621c49cb7f671b2",
         "board.lua": "9adf8ae3b44f4e41d018b75148a6c575a91ff9074232fc7133a9b690723cc56d",
         "board_widget.lua": "945b862f9552f7f21a00fc0753652c4d7e0af93005113acb87a655986c858c23",
         "i18n_fr.lua": "803ec9b0662f2f06592a5b20d965385cf2211713e19887d7de1c8c2421ad9641",
@@ -3213,8 +3219,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/nurikabe.koplugin/main/",
       "zip": {
         "path": "dist/nurikabe.zip",
-        "sha256": "1ef21150169b2d1caea8f5dedb7cd01715bc2cff877b1f939c534a9bd5514299",
-        "size": 154775
+        "sha256": "33c1944fa6ae0d691381fb92c16842acb5f7f65e2bda2ffb23d47312e8b4c794",
+        "size": 170451
       }
     },
     {
@@ -3248,7 +3254,7 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/opdsdir.koplugin/main/",
       "zip": {
         "path": "dist/opdsdir.zip",
-        "sha256": "95038c6d5ca495d7bb6c80a90b748f6b74a87394b039b1e4380ee059310a1414",
+        "sha256": "35141e3aa1ca6fdce7254cf3e82afc4e0d59ae5ac31955b0bfa23b7008f9aa2b",
         "size": 11717
       }
     },
@@ -3263,7 +3269,7 @@
         "de": "Othello/Reversi 8x8 mit KI."
       },
       "category": "board",
-      "version": "1.5.5",
+      "version": "1.5.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -3274,7 +3280,7 @@
         "images/othello.png"
       ],
       "sha256": {
-        "_meta.lua": "70bd7d9e439deabfe70da67bf735818252ee5fd19d8f188ae396b880c12e5068",
+        "_meta.lua": "dd64c3c10bf688bb345c41a972c0a41df1f1cfeafbaa9a4a07cc8ff659034595",
         "board.lua": "b8cf2a2848927d4d823ff7e79bf157d4e67a5e1dd0c805b168c3e00871f1365d",
         "board_widget.lua": "0552125cdc4055137146779772086163682665e0a68a781fab0518c5a3124b58",
         "i18n_fr.lua": "353ca5b2e10ad9a180f5dc8f7da898945916a6824b0130d28052c20e844594e5",
@@ -3286,8 +3292,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/othello.koplugin/main/",
       "zip": {
         "path": "dist/othello.zip",
-        "sha256": "57fd125333fd49c53a30a8083a6f2ccdc939cf15680b45a12324551c8029ec1c",
-        "size": 142242
+        "sha256": "8457da4819e034e4d2c28bdd90762d619a84e5a91e792d3ff9a1ac1d515c8eed",
+        "size": 157912
       }
     },
     {
@@ -3301,7 +3307,7 @@
         "de": "Kartenstapel zum Vorlesen: Würdest du eher, Ich hab noch nie, Wer würde am ehesten, Heißer Stuhl und mehr."
       },
       "category": "party",
-      "version": "1.0.11",
+      "version": "1.0.12",
       "files": [
         "_meta.lua",
         "deck.lua",
@@ -3336,7 +3342,7 @@
         "images/partyquestions.png"
       ],
       "sha256": {
-        "_meta.lua": "4f719c43796bf9f3b64b943f0b77709eb382a1f0e2ee1db08589c4e2b688f46f",
+        "_meta.lua": "559f6c0b24585abc5b056b874be29652b5425cf00e29acd677656280a7235058",
         "deck.lua": "af7fdfac031bff0f96e41e29dbe33899dd371d7fcf8b28dd33765a59266dcbdc",
         "i18n_fr.lua": "ee9338a07a450217556018898c08b3ce43f711747d38396d388060528e784a92",
         "main.lua": "9537d8f9b5a4717352cba9486b530c96853bd30c046c05fd37df15e5d55973de",
@@ -3372,8 +3378,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/partyquestions.koplugin/main/",
       "zip": {
         "path": "dist/partyquestions.zip",
-        "sha256": "c5fd174723685b111e1bc165a8165890bfd65272d44845a294fd49e39856a08b",
-        "size": 348241
+        "sha256": "7a421a4abd449b4e79c1a69eb17ec8b38eb7ab8920586fa36aa48ded650d5787",
+        "size": 363954
       }
     },
     {
@@ -3387,7 +3393,7 @@
         "de": "Worträtsel-Partyspiel für vier, zwei Zweierteams, nach dem Vorbild der klassischen TV-Rateshow: Hinweise aus einem Wort, eine Qualifikation in 4 Runden, dann ein Finale über 5 Stufen mit Gewinnpyramide."
       },
       "category": "party",
-      "version": "1.2.5",
+      "version": "1.2.6",
       "files": [
         "_meta.lua",
         "game.lua",
@@ -3400,7 +3406,7 @@
         "words/fr.lua"
       ],
       "sha256": {
-        "_meta.lua": "481e8564830114af5d79717c01c9bf08c6fd2d00f662ea362e239cea2eb8b378",
+        "_meta.lua": "80b4218eff06d818c15443c256d3a1692bb619e5d6e5deff65cde1500483f220",
         "game.lua": "2b15cbe579f80f190c5d1a26c36aeccd3dc4ca4c062c66a69b71e1ac29c3239d",
         "i18n_fr.lua": "c4a43871abab074d2d065aa4b79da7ad9649e06d4d853051d1bcee29836d163d",
         "main.lua": "d842cc111f86a9622863343bd8f2c4f64151d8d0e4ae4cb65e52ce095d643864",
@@ -3414,8 +3420,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/passeword.koplugin/main/",
       "zip": {
         "path": "dist/passeword.zip",
-        "sha256": "b79f57bbea4e70bf4260c43bb62838ff9d3728b9138f933a2010d4c71cc66557",
-        "size": 223420
+        "sha256": "6ec448ef36dd637bbf867694a0ec84963359fd07fc09af4f9e26b4b1da3e6999",
+        "size": 239103
       }
     },
     {
@@ -3429,7 +3435,7 @@
         "de": "Das klassische Solitär: Springe mit den Steinen übereinander, bis nur einer übrig ist, im Zielloch. Englisches, französisches, dreieckige und quadratisches Brett, 35 Aufgaben, Tipps, die die Aufgabe lösbar halten, und eine Tägliche Herausforderung."
       },
       "category": "classic",
-      "version": "1.1.7",
+      "version": "1.1.8",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -3445,7 +3451,7 @@
         "images/pegsolitaire.png"
       ],
       "sha256": {
-        "_meta.lua": "bd7fa07e4946f97b75dd2dc81d7769fa371ffc8956df6c9eb0e5acb75d09ad7d",
+        "_meta.lua": "93e8f04cab751fa0ac49393b1456281d8950b8a83891ad7ad2586a9a20b5ffec",
         "board.lua": "5d601d04dc3ae269a9c06c9757ab6864914e2238368e5c1bed116b1b7adf8640",
         "board_widget.lua": "e5a0fb86ed2fc5da87bba83057c36212124025f9134604b4023c434f5ed28293",
         "geometry.lua": "8217b27f93108d672739b68cadad9e3b5dcc764f20f2bf09555ca5006d1a2bf3",
@@ -3462,8 +3468,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/pegsolitaire.koplugin/main/",
       "zip": {
         "path": "dist/pegsolitaire.zip",
-        "sha256": "f195987db8aff9ddb7797a1aea7946ef9cba69540043859597ca544988b4144e",
-        "size": 174973
+        "sha256": "dfc54d205289d272cf12ba0a1b13b912aa2d6a3ce9a4ac164c4ccc9ddf713531",
+        "size": 190673
       }
     },
     {
@@ -3477,7 +3483,7 @@
         "de": "Kombinatorisches Würfel- und Kachel-Logikspiel"
       },
       "category": "cards",
-      "version": "1.2.10",
+      "version": "1.2.11",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -3488,7 +3494,7 @@
         "images/pickomino.png"
       ],
       "sha256": {
-        "_meta.lua": "30c57eb664577c4dffe5458fb8ac2bcadc7bd5b6d3bea65503c3632938e80515",
+        "_meta.lua": "08abc4ebcf3a65f36c2d174109d58633ac23ddb3eaf1a0c5f532197fa87ada37",
         "board.lua": "d1a86c25dae2de659c9a099b5182ee0400ba9cfb8a6493f244df754bf1977a79",
         "board_widget.lua": "6a9e493f1296423346e84486a9244f3b6e877c643f7a8f35b913588504a30864",
         "i18n_fr.lua": "34df472d5a7c3219ffad463cf506c7bc859f535de20f73cea86d255441abf05c",
@@ -3500,8 +3506,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/pickomino.koplugin/main/",
       "zip": {
         "path": "dist/pickomino.zip",
-        "sha256": "9b8c7b6dbbd443d539d196300e126b9be752312b1c9df86bcfdcb6fd85542501",
-        "size": 144658
+        "sha256": "40b188a7af82546ea1bdbf4a0c33e19ed55d19a5de0e07a43b26ca1a9b871014",
+        "size": 160340
       }
     },
     {
@@ -3515,7 +3521,7 @@
         "de": "Zeichne Wörter gegen die Uhr — teambasiertes Partyspiel."
       },
       "category": "party",
-      "version": "1.5.5",
+      "version": "1.5.6",
       "files": [
         "_meta.lua",
         "deck.lua",
@@ -3528,7 +3534,7 @@
         "images/pictionary.png"
       ],
       "sha256": {
-        "_meta.lua": "4cddf993914350350b64e8e46f8d6157644cbc91b93e8c032b75601b2331fa5c",
+        "_meta.lua": "b616c9756d61d95c2dff0b913f2ecfb98da1672f42fe4a775a296cb44817c225",
         "deck.lua": "db1cebc3557332c98860b870fa7b641925245549e5d33c85c1411008f4ed2fa8",
         "i18n_fr.lua": "e551276fc93dd50d7490ad3947674ad2a018c836bc1a66c3b9f9096dd1dd33c8",
         "main.lua": "763ef5239e1c9a9fd9bdaf8152c8fc90e805f5a923806c92b64aa36975987450",
@@ -3542,8 +3548,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/pictionary.koplugin/master/",
       "zip": {
         "path": "dist/pictionary.zip",
-        "sha256": "a7a9ef2eeeb5500f256a3fdd4eb78018e9e65b7deb6af64b48ef0bd9fbf2d2d1",
-        "size": 199580
+        "sha256": "b495235e0b3aa3357356e5f04a0bc612cdbbadaeb91096dd214bc10e1720a0de",
+        "size": 215269
       }
     },
     {
@@ -3581,7 +3587,7 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/pluginmanager.koplugin/main/",
       "zip": {
         "path": "dist/pluginmanager.zip",
-        "sha256": "cc79b51c5421071d0de10612244bfe4eea852b5963b8c6717d64d180743f6c7f",
+        "sha256": "ebc78552c607c2e43b71db7d3dfb25763ab9bcd5257aacc5a149d24d6941a9d6",
         "size": 82819
       }
     },
@@ -3596,7 +3602,7 @@
         "de": "Rechner mit wissenschaftlichen Funktionen, Speicher und Verlauf, dazu MwSt. und Prozente, Rechnung teilen mit Trinkgeld, Kredit und Sparen."
       },
       "category": "tools",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "files": [
         "_meta.lua",
         "calc_engine.lua",
@@ -3610,7 +3616,7 @@
         "images/quickcalc.png"
       ],
       "sha256": {
-        "_meta.lua": "1f7597c247009449b2dd6d64f25af8a7249597d1bab5573772383f39d314b67a",
+        "_meta.lua": "a459065d3769fd6697290229b653f2286b2601729d750564510027b816f72b8d",
         "calc_engine.lua": "5ddefcaf1ffcebbe25ad0dec8998e0e38a80063e00c063a189810d211872f735",
         "calc_format.lua": "e1a538970f0df9b74766bea8eb6e87031d52626bebb65171ec65deea895505af",
         "calc_parser.lua": "ebc506071cdc4886a5ec0cc34c53bb7472227765e8984dd2b85f55903f4b7d08",
@@ -3625,8 +3631,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/quickcalc.koplugin/main/",
       "zip": {
         "path": "dist/quickcalc.zip",
-        "sha256": "b158df84b71b9acb7a4fa03bf4fe0b8467359f6102daf2152974ca6d5f5c093b",
-        "size": 183999
+        "sha256": "bbe4cc68ebe0098016caa138563351cac2b7f848e220ddf114293829682dd1da",
+        "size": 199681
       }
     },
     {
@@ -3640,7 +3646,7 @@
         "de": "Allgemeinwissen-Quiz — alle schreiben ihre Antwort, dann wird aufgedeckt."
       },
       "category": "party",
-      "version": "1.6.7",
+      "version": "1.6.8",
       "files": [
         "_meta.lua",
         "double_deck.lua",
@@ -3660,7 +3666,7 @@
         "images/quiz.png"
       ],
       "sha256": {
-        "_meta.lua": "f65699d655aeada7ed181dac241929e6795fcc0efbfec8994ef46d7573cbd293",
+        "_meta.lua": "170c66d908386a4e0816aa396f31d595a2d202c8c105e7779b4efca6589960eb",
         "double_deck.lua": "f5af33b79d2e5e2c9f045eb47d34095c7e3b9cb7b6e5c63cab63d9f807e1a902",
         "double_questions_en.lua": "63a0530a053d6b8f8eb5afe49a960e3ecb8257a2dbc0d7a2b17207e178281743",
         "double_questions_fr.lua": "394f101e07f9aece31a1a5865b4bfeb6bc5f909e63a740b36db84350d1d420af",
@@ -3681,8 +3687,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/quiz.koplugin/master/",
       "zip": {
         "path": "dist/quiz.zip",
-        "sha256": "a87d1988f2664abc7a09dbc7619e9f35ad2130b6a5a0972af5e249832c334dd7",
-        "size": 378864
+        "sha256": "681dfa58124bcda7882ebd75d541cfff40826c274fc92c62bf0de90cbd46e404",
+        "size": 394516
       }
     },
     {
@@ -3696,7 +3702,7 @@
         "de": "Münzwurf, Zufallszahl, Namen ziehen, Spielreihenfolge, Teams und Tombola für Spiele am Tisch."
       },
       "category": "party",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "files": [
         "_meta.lua",
         "i18n_fr.lua",
@@ -3709,7 +3715,7 @@
         "images/randomizer.png"
       ],
       "sha256": {
-        "_meta.lua": "c38fb920975a788b979af77d87c4cfd75be4beb767a7eadd349e33f88aac299a",
+        "_meta.lua": "f8cc3d5fb51fa689681025d27654494e482c88d282ac5ad209618d0901c1e77a",
         "i18n_fr.lua": "ddc13c759f1849add0e98fbeb9319cbbebe0538043087a8b516b850d680f12b6",
         "lists.lua": "053f2e9651a3a153864ae233e54e98aaaaf7a248b6591b97250971f93951b849",
         "main.lua": "a70c5411afdd95204e82e7cf1ffb26ec0c5be1487df228ef5310d09437f3497e",
@@ -3723,8 +3729,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/randomizer.koplugin/main/",
       "zip": {
         "path": "dist/randomizer.zip",
-        "sha256": "ebe0829bb487ecac846e74914860344360a53dbfba35ce1254e694efc20a01a6",
-        "size": 160606
+        "sha256": "2e5de3eb49d9d98b4068484342f150e0adb8e53aacca37042348c899bd35296b",
+        "size": 176294
       }
     },
     {
@@ -3738,7 +3744,7 @@
         "de": "Periodensystem, Funk-, griechisches und Morsealphabet, Einmaleins, SI-Präfixe und Lineal auf dem Bildschirm."
       },
       "category": "tools",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "files": [
         "_meta.lua",
         "draw.lua",
@@ -3758,7 +3764,7 @@
         "images/reference.png"
       ],
       "sha256": {
-        "_meta.lua": "c2b1b746b63ee836662597b78555caeabbb824c90baa9bc4c55d1f609a9c87db",
+        "_meta.lua": "1edf30ee6a687df32422470cde15090e8b491137f19737b1c89425e221e01730",
         "draw.lua": "8845cfa79251905a43e1c23769f207d0c0ee251f447cb4ce147bbcd12cec0816",
         "elements.lua": "0d2bcb04a175e55e25bccf6af0029d99dd8f71cfd4e54a5e8cb03ef5dbd9f307",
         "i18n_fr.lua": "91d2c4a39e7eee9fdf44cbf9fb0bede536f34f60c66fa047568106f6e4a44589",
@@ -3779,8 +3785,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/reference.koplugin/main/",
       "zip": {
         "path": "dist/reference.zip",
-        "sha256": "d5948882c63b5aa249a928dc8dc96244d699ba74e474478932b91145cc610d7a",
-        "size": 201797
+        "sha256": "eb07f465ae9b5e92bac249c288d8c20c40f47871182a209f60a87844b949603d",
+        "size": 217479
       }
     },
     {
@@ -3794,7 +3800,7 @@
         "de": "Fülle die Bereiche, sodass jede Zahl einmal pro Zeile/Spalte erscheint"
       },
       "category": "logic",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -3805,7 +3811,7 @@
         "images/rippleeffect.png"
       ],
       "sha256": {
-        "_meta.lua": "bd83078ffb58d82f73e157d1f5021d63278893b021868cd86b662e8c8e03a312",
+        "_meta.lua": "5225564e04ff1cdfe35f49099dd5f49fb0f268d7b60ecdfd658e2d5a3d8ac23b",
         "board.lua": "7fc901270ed4cc04fa2eba81be11cbca4569e666bad93e051af2cc32bf693969",
         "board_widget.lua": "03b3c1497cd09bb52e3705ddc4dc0b97c93928b12294f8d16178360d663a04ca",
         "i18n_fr.lua": "34b9fee39a714b5aaddd75f1deac27509caf3152cb9e867eecbb6edfed234812",
@@ -3817,8 +3823,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/rippleeffect.koplugin/main/",
       "zip": {
         "path": "dist/rippleeffect.zip",
-        "sha256": "4dc630d41447cc3ed7ad177455436ea7c5759b7c73f0ca99a4607cfae01d19ce",
-        "size": 164432
+        "sha256": "ba6596cbd73476eb16c75aff760edcc0613113c08d2bebecc497f2779253356f",
+        "size": 180132
       }
     },
     {
@@ -3832,7 +3838,7 @@
         "de": "Sudoku mit Sandwich-Summen-Hinweisen"
       },
       "category": "sudoku",
-      "version": "1.8.5",
+      "version": "1.8.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -3844,7 +3850,7 @@
         "images/sandwichsudoku.png"
       ],
       "sha256": {
-        "_meta.lua": "748b3f210e067332e3b7fd5bee2d3419a147ae3139c24e7ec481938d147cc254",
+        "_meta.lua": "7ba477c7e40cd9b6014a31094c82ec5177ed872cff2855dfff67afc1c305eb03",
         "board.lua": "55405c87c00b7ba9bb9a1884696a6b4136bea962083cac4069dbdde92330d4b0",
         "board_widget.lua": "a0b30d5e49163ea495dccf135811093ecc3a1ac7ca0430eea5aa8f7215a7c23d",
         "i18n.lua": "60b0a583e37dad43557e2c532b467601cadf6852af6aed3c19bc0054caf49d1d",
@@ -3857,8 +3863,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/sandwichsudoku.koplugin/main/",
       "zip": {
         "path": "dist/sandwichsudoku.zip",
-        "sha256": "943d81b68b300fe20086d1a4789e1d792890650e74955eda483551eb205e7091",
-        "size": 160254
+        "sha256": "96f15fea1632d7d40b7c44ca6bdb86ab753ce315d7e9d40767dc8290aabc1d23",
+        "size": 166434
       }
     },
     {
@@ -3872,7 +3878,7 @@
         "de": "Spielblöcke für echte Karten- und Brettspiele: Tarot, Belote / Coinche, Buchstabenspiel, Rommé und ein freier Block für jedes andere Spiel."
       },
       "category": "party",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "files": [
         "_meta.lua",
         "belote.lua",
@@ -3888,7 +3894,7 @@
         "images/scoresheet.png"
       ],
       "sha256": {
-        "_meta.lua": "e85a2647da66f9315f577122193049846218d756c36bc41298b23473c6e4cfed",
+        "_meta.lua": "98763d8026c77ed8916053a0eaa21d239558740cf344b1f0fd3be4f6b51473ea",
         "belote.lua": "222643a26936738a9a5bd00a0ea8aa5c6bde6e5f9aeffbeef04200871ade7602",
         "i18n_fr.lua": "f38b855dfe84e979368c340674468f7355b8362f2179dc8e18eb6bc30651c33c",
         "main.lua": "9f5f4f75d41f300b9f9116c7de14d703391a4c8aa4a49c5c682cf189976440b8",
@@ -3905,8 +3911,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/scoresheet.koplugin/main/",
       "zip": {
         "path": "dist/scoresheet.zip",
-        "sha256": "e51bd37ead8a745625ffa90c616caeacfc5371563c87a030384a2d33334d9214",
-        "size": 168890
+        "sha256": "18d9e3837e6f1ee6eb0e3a592155b46129aaae20fbbe95f5fc60587bb6c787d1",
+        "size": 184578
       }
     },
     {
@@ -3920,7 +3926,7 @@
         "de": "Teile das Raster in Rechtecke"
       },
       "category": "logic",
-      "version": "1.6.7",
+      "version": "1.6.8",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -3931,7 +3937,7 @@
         "images/shikaku.png"
       ],
       "sha256": {
-        "_meta.lua": "d3059361c207d9c3e37070b36419ced74d4f4ebf83be16439f81ecdea73f38d1",
+        "_meta.lua": "86af5513a34372febcd7c407c08025cc988acb702e4ace67f486d4befef0f035",
         "board.lua": "00db7af4ffd6f305075dec74cdf4ea18d25abbdbbce5ebba3f4111f2f29f4714",
         "board_widget.lua": "3b38ca1c13ab8cbb564b4ddbd7087b92561f6c56be1a48a3c2446b85be3a9d84",
         "i18n_fr.lua": "729025f631c8f213cfee55f650d342dc1939b1a8419657ad4dc393c4f4a1c596",
@@ -3943,8 +3949,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/shikaku.koplugin/main/",
       "zip": {
         "path": "dist/shikaku.zip",
-        "sha256": "ef86c356cef5385395ba71a222d60681e78e83f8cde506959d699a2961f39169",
-        "size": 156050
+        "sha256": "c5a08d46648204dd1a967abe13ff097ccd8af49904d211d4ae203a9eb6a92be2",
+        "size": 171720
       }
     },
     {
@@ -3958,7 +3964,7 @@
         "de": "Verbinde alle Felder zu einer nummerierten Kette, indem du den Pfeilen folgst"
       },
       "category": "logic",
-      "version": "1.3.5",
+      "version": "1.3.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -3970,7 +3976,7 @@
         "images/signpost.png"
       ],
       "sha256": {
-        "_meta.lua": "924953f6157b4faa0e9e869c3736c0777143afa1b8083d05af8121940199fe7d",
+        "_meta.lua": "ee1eaa368b2079afd362976b2fb59703d1c11ecabcc4740ca2a288f1cec57458",
         "board.lua": "555c54181c9abde6a68eaa2678c72b0035c51f0dbc3780b45712ec8d9bb979b3",
         "board_widget.lua": "c85f3baad7cb5c924dc915f8d27c9fdf717bee0839276647a4661c6b23f5cc3b",
         "i18n_fr.lua": "9776c15925dd46cd12777a1d5ee375fc9246d396001b39db08ebae1e64f33ad1",
@@ -3983,8 +3989,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/signpost.koplugin/main/",
       "zip": {
         "path": "dist/signpost.zip",
-        "sha256": "bfde21f52d9a6621ec188877f177bc8904271c12a3c10e10d6ba452fc23d6f92",
-        "size": 166136
+        "sha256": "e2cfb03ccb6e42e72e9b4f127f35fdccb98e56b409b1f1dd6bf4ee43b4ab6f0f",
+        "size": 181813
       }
     },
     {
@@ -3998,7 +4004,7 @@
         "de": "Platziere Gebäude nach den Skyline-Hinweisen"
       },
       "category": "logic",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -4010,7 +4016,7 @@
         "images/skyscraper.png"
       ],
       "sha256": {
-        "_meta.lua": "b594f532fd378530c8abee8c2c80223ea4f70e98a8b11d7ad545c4d2deb2c665",
+        "_meta.lua": "5d7de25ba99ab2a22b4fdc7599f365f56bd0e6b9ac74fed6a6d49ca7ec77154e",
         "board.lua": "fb80b55d03dd0d47e7096bf5b5e3101c5ba590008b303bc66afd923fb808cd8c",
         "board_widget.lua": "0a6528370f864048df03f4ade180da523c9d3022e79b4bc602c656ada8836972",
         "i18n_fr.lua": "17bfa1472218726df57e82c575de0546294de25bb64f062ea5029d82820abbbd",
@@ -4023,8 +4029,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/skyscraper.koplugin/main/",
       "zip": {
         "path": "dist/skyscraper.zip",
-        "sha256": "ed923b33a3933bbe4f0ef9a989ece95d1a8ef433d237be5ee5b861fe85f37ec7",
-        "size": 154083
+        "sha256": "28b88762b6771aa17f3e6d1993bd46d9a9ca5c23f7d378b50bc17db8fc6cd286",
+        "size": 169770
       }
     },
     {
@@ -4038,7 +4044,7 @@
         "de": "Zeichne eine einzelne geschlossene Schleife entlang der Gitterkanten passend zu den nummerierten Hinweisen."
       },
       "category": "logic",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -4049,7 +4055,7 @@
         "images/slitherlink.png"
       ],
       "sha256": {
-        "_meta.lua": "5b2108c301b0790388ecc2fbc91343814ea1ec6666452a747f207f40a930fad9",
+        "_meta.lua": "cc83346ea8be2dc02545cd9b264c4131622ee331af5601e73c3cbe75b329085c",
         "board.lua": "a74ecec7a16ee97f87f4e16c936d4a06d2018e840704359c2baac39ce770a46b",
         "board_widget.lua": "62c361566ec371dd486fd0ce62b0e96a5e56bb246370de1f041edad6f29d59f8",
         "i18n_fr.lua": "86b055752df19db9e4c0ef8cfba042b67d7252403ac20c8e502d0b38693bfa7b",
@@ -4061,8 +4067,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/slitherlink.koplugin/main/",
       "zip": {
         "path": "dist/slitherlink.zip",
-        "sha256": "1f735771b74b4dd0335a86b587def70b9038cfead2a00d822920677da6ab8763",
-        "size": 166082
+        "sha256": "2a69f114d533d79077f83cecb9d218f8a607f0c652e04d0d705fd50bdc4bda77",
+        "size": 181776
       }
     },
     {
@@ -4076,7 +4082,7 @@
         "de": "Schiebe jede Kiste auf ein Zielfeld. 372 Level in vier Schwierigkeitsstufen, alle nachweislich lösbar, mit Tipps, einer Liste gelöster Level und einer Tagesherausforderung."
       },
       "category": "classic",
-      "version": "1.4.5",
+      "version": "1.4.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -4091,7 +4097,7 @@
         "images/sokoban.png"
       ],
       "sha256": {
-        "_meta.lua": "0814564f35a5ec5f4e768f5ec7c9ccd4a125811dca2d56345905891c43f09f34",
+        "_meta.lua": "f23e558216297e29f15aae1974b44d81c2f0369e6206b507413394bf6910df00",
         "board.lua": "1604305ac4772d548002e7dba60b904e3119d3d086cd169bc37e55343f1846f9",
         "board_widget.lua": "70c29c1f216c21ecf6a040c5a9e066cd1c858a0096e02a0948227476a788297a",
         "i18n_fr.lua": "ce766292b76dd34135fba9af9190638b885600e241b492227e89670c89b07fbc",
@@ -4107,8 +4113,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/sokoban.koplugin/main/",
       "zip": {
         "path": "dist/sokoban.zip",
-        "sha256": "e2b333c1dffe98da30065ff3e28235ef79cecb0ddb912599a3011edd2e8d64e0",
-        "size": 166660
+        "sha256": "47f79dbbd195524036eb762427b35375acbe2e9513bdb1ac033c42268aa41a11",
+        "size": 182330
       }
     },
     {
@@ -4122,7 +4128,7 @@
         "de": "Patiencen: Klondike, FreeCell, Spider, Golf und Pyramide."
       },
       "category": "cards",
-      "version": "1.3.5",
+      "version": "1.3.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -4149,7 +4155,7 @@
         "images/spider.png"
       ],
       "sha256": {
-        "_meta.lua": "9cd6f4e1d9ed7046c14732add75e81b5e483ac7fe133132e9c3aaebd781e6ce5",
+        "_meta.lua": "256327906fedeaa316966e24e2e45dfb96e69d008545a597f157761e250d336d",
         "board.lua": "c1afe25257d237a6f034ac528c7ca91d2be91ae7918646d484bf5cf29ac0f25d",
         "board_widget.lua": "84ff252912a803f4cb0b0c9fe3b3fd799c3605f3216984adc5de0900c953c360",
         "card_widget.lua": "ddeee361d711722dbc77d76bf15b46d83f091f54f297d33845a653e1e471cf52",
@@ -4177,8 +4183,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/solitaire.koplugin/main/",
       "zip": {
         "path": "dist/solitaire.zip",
-        "sha256": "96f00c5760df601fd06acdf880a0c5f5cee5152d4ac531417c351c80c87e2cb2",
-        "size": 397481
+        "sha256": "fd3abc17e666ce11aadb42b0fa2618b3dc46a225e016670395d9b06e21337334",
+        "size": 413163
       }
     },
     {
@@ -4190,7 +4196,7 @@
         "fr": "Formez des mots avec sept lettres autour d'une lettre centrale"
       },
       "category": "words",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -4210,7 +4216,7 @@
         "images/spellingbee.png"
       ],
       "sha256": {
-        "_meta.lua": "68ef288efabf0a69be6157dc6bb0be9a911dde91c77466a447b63c5b01a1273c",
+        "_meta.lua": "4612d192e3c97555f515ec6e8270244d6578fecf78f350c8abcbf5fdb65a22b1",
         "board.lua": "63e1ce1846ff51c47a38e7f741adb1311d7f3d8f72ac827fbb90f56f78dc8d2a",
         "board_widget.lua": "1e699e64bac6b56e8a7eba20f5898330908a545e1c7052fb34e68e23f867530d",
         "i18n_fr.lua": "92b29be60c31dbfeacdb4d8650c4abe36d58ba431b1ddb51ab5263e34f1d4f5b",
@@ -4231,8 +4237,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/spellingbee.koplugin/main/",
       "zip": {
         "path": "dist/spellingbee.zip",
-        "sha256": "7bfa44b88a5c2596400cfa9853adf23ebcc4cf03109f862f856226b273692d66",
-        "size": 358901
+        "sha256": "0e9966ca839e628786354a6842c3de027c21ed7565f17cc5c809914dd3c04316",
+        "size": 374595
       }
     },
     {
@@ -4246,7 +4252,7 @@
         "de": "Zwei Reader, zwei Symbolgitter: Beschreibt eure Gitter laut und findet gemeinsam die Unterschiede."
       },
       "category": "duo",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -4258,7 +4264,7 @@
         "images/spotdiff.png"
       ],
       "sha256": {
-        "_meta.lua": "1fac0e58685e4dacfeaa9a65639a95072a550924358f7c563582488c8591c53e",
+        "_meta.lua": "0084633636b8a0d97145f4d5dc4bf491b236da32ff1202e85a883b0092d8ac46",
         "board.lua": "691879af02470e0ed60028d29e980b22531faf80ef1e0f3893523bc8ab6c36be",
         "board_widget.lua": "9b82c1cbcba39711fdd720d184017764bd1b531270fa91c6808217126ce5860e",
         "i18n_fr.lua": "01a6c014eeb6e64fd6a8b7b83ca199da6e97019dd1e7c611978c8cf5cbdb462c",
@@ -4271,8 +4277,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/spotdiff.koplugin/main/",
       "zip": {
         "path": "dist/spotdiff.zip",
-        "sha256": "cfae256a96587987f565041d81bf2292426ff1e9a310f52a9cd42b4b498e9513",
-        "size": 158616
+        "sha256": "272ce828f8be725ba66d48aa946d6d2d73f75633870b656b5f94bae109d1b7b5",
+        "size": 174292
       }
     },
     {
@@ -4286,7 +4292,7 @@
         "de": "Platziere Sterne, einen pro Zeile/Spalte/Region"
       },
       "category": "logic",
-      "version": "1.7.5",
+      "version": "1.7.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -4297,7 +4303,7 @@
         "images/starbattle.png"
       ],
       "sha256": {
-        "_meta.lua": "e260c3fe6532a14b6a5df118d690a8adf57827c4a0e29dcacaeb822e56cc2567",
+        "_meta.lua": "49c1a578e276385f0ea655a61c5968e50f7ddc3046cb0870117d93aa6f6c0455",
         "board.lua": "28822d49a70b7bcd7ac33c29b85fe5235c5eac0ecd454015dd69922396d68ee8",
         "board_widget.lua": "f0a3b1e933c898d1e2d2b74919b79c2d556bd65c78bb66fe4425342686bb162a",
         "i18n_fr.lua": "7d124fdce23ef90eb3e130f78542aa21cc555ada7ba693170741fb13da1cd213",
@@ -4309,8 +4315,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/starbattle.koplugin/main/",
       "zip": {
         "path": "dist/starbattle.zip",
-        "sha256": "1fdb795f670271f6406d31f923b7cbdc89a79cb955113c78c1dd25be69db7b36",
-        "size": 148552
+        "sha256": "77b80a7fb71ad21380e8ac17af11ea9acdb61a3e2dac47047cc3063d1c5a451a",
+        "size": 164240
       }
     },
     {
@@ -4324,7 +4330,7 @@
         "de": "Zwei Reader, zwei versteckte U-Boote: Sag deine Züge an, verfolge die des Gegners und torpediere ihn zuerst."
       },
       "category": "duo",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -4335,7 +4341,7 @@
         "images/stealthsubs.png"
       ],
       "sha256": {
-        "_meta.lua": "173a68cf95988193dd160f336c2c5b5042f1d419eb3f399462e251e283e79d26",
+        "_meta.lua": "b6be222754a4cc63e9591d36c0c7e9ed11db3aa8531fa2a10c0f70e0ee52b763",
         "board.lua": "9c55a941c710a60caf985b5c2b1f1c2f3fa2607e93d5287ade0c3f3bfaadb93d",
         "board_widget.lua": "534723e9e90ee5f83fe79d21ff78dfd689144f3fa1c2dddb662b676547e8210d",
         "i18n_fr.lua": "23a7432a02083a367a089e25a67bacc4de4f00c5f1f77a074455aba57885e05d",
@@ -4347,8 +4353,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/stealthsubs.koplugin/main/",
       "zip": {
         "path": "dist/stealthsubs.zip",
-        "sha256": "6b1fec1c4fecb2aa04fef8bea99de9124731edb9bfc665638f04ecfeb2068e4f",
-        "size": 161431
+        "sha256": "07d5201c9e6755134f6c65941f5017a0d06e7c8c9ac545503215f30055da5824",
+        "size": 177125
       }
     },
     {
@@ -4362,7 +4368,7 @@
         "de": "Stoppuhr mit Runden, mehrere Timer gleichzeitig und Intervall-Timer. Der Bildschirm blinkt, wenn die Zeit um ist."
       },
       "category": "tools",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "files": [
         "_meta.lua",
         "alert.lua",
@@ -4378,7 +4384,7 @@
         "images/stopwatch.png"
       ],
       "sha256": {
-        "_meta.lua": "a1c4545e31e944c69e83151fef1083a09adc5f558e5746047a99f4a3e103fbeb",
+        "_meta.lua": "d2bf18fdc17aed07ad6bbd9be2b449e85f18428ea8a11adcb5f3e8bc6ac3ed97",
         "alert.lua": "c3b54ec262f59cb8568df4c5b12f8508be47a29d18f65fa46eb2c3927ef61f3d",
         "awake.lua": "1abbba2e8b281f601da540853d46c31362c3cad3f7a6577bd96d06d05031391d",
         "clock.lua": "e8b4bb8b3ad598f9b36739d1e3190927ccc597b6f4c5bc4d9d939f4490a10231",
@@ -4395,8 +4401,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/stopwatch.koplugin/main/",
       "zip": {
         "path": "dist/stopwatch.zip",
-        "sha256": "2c4200e9f190bfd0b11c350befb99bedd60e3b3cac94e596622dde5b7b2b54c8",
-        "size": 172965
+        "sha256": "ccfbabcf3cd8586d9b02f0b17bd0ad2cfcb4474726a6d2e3c44c31d579ed513a",
+        "size": 188647
       }
     },
     {
@@ -4410,7 +4416,7 @@
         "de": "Sudoku per Touch spielen, später weitermachen und bei Bedarf die Lösung anzeigen."
       },
       "category": "sudoku",
-      "version": "2.8.6",
+      "version": "2.9.0",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -4423,22 +4429,22 @@
         "images/sudoku.png"
       ],
       "sha256": {
-        "_meta.lua": "27820590589735582d4b0b396879a37645e05455f4f587a96c079e1fa6e18c9d",
-        "board.lua": "1163640709da912990a3a856ae772f52d1c4044943a1916d059ceb1921ff4a6b",
+        "_meta.lua": "ee90747179e0ada8cc02faf08575e7af896863db008c71f4df00377b8dfff942",
+        "board.lua": "c99327956e00eb4e094ac987226bb82355c1a41a31d8439e1663352f115cd382",
         "board_widget.lua": "b94c07ccc0db7ac6b88611a19be79b98e8916b8eeb83ddb4a3d539678c137aa5",
         "daily_seed.lua": "a99dc79ab5335c9ac1e414d5e3fefaff88640fe8bb2c0300a064c89734bbbe5e",
         "i18n.lua": "60b0a583e37dad43557e2c532b467601cadf6852af6aed3c19bc0054caf49d1d",
-        "i18n_fr.lua": "86dbba7c3406762d6816ead5651f762d9c0c24ab7fa01c6bc8289cde3db07803",
+        "i18n_fr.lua": "88ad01d6711920341fe7af1bddaad14307e210f5241fb291f61bb3a9167cf9cf",
         "main.lua": "d30b7deb21673c44f7109be7a1eb170c89f7e321aa63e47f23af928af67687a8",
-        "screen.lua": "e938aa10eec0feef0fdfe852b036e3071c7fc9b26ef1a79c364f958c0dbae4dc",
+        "screen.lua": "dd9a067658ad2c48f8a6b3848adc5728a86af75960ec68b91e244588399168ee",
         "images/sudoku.png": "d2d1613a8eccd28b83330ec6b657bf167da626616d3fffe8946e2241017fd685"
       },
       "common_lib": "sudoku_common",
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/sudoku.koplugin/main/",
       "zip": {
         "path": "dist/sudoku.zip",
-        "sha256": "d78d36f954be8f5d55658603762c09eee71fe084f9300ddeffa111b79407457b",
-        "size": 151716
+        "sha256": "662764d4736fe2a8d92042bfd6fa30e63de65c66b180be3938ffd9d5297a0b89",
+        "size": 159794
       }
     },
     {
@@ -4452,7 +4458,7 @@
         "de": "Killer-Sudoku mit Käfigsummen per Touch spielen, später weitermachen und bei Bedarf die Lösung anzeigen."
       },
       "category": "sudoku",
-      "version": "1.10.3",
+      "version": "1.10.4",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -4464,7 +4470,7 @@
         "images/killer-sudoku.png"
       ],
       "sha256": {
-        "_meta.lua": "e6f93ac132f5e02d9567a11d49e5801d034dc92fb623fd507aec0ba649534e32",
+        "_meta.lua": "dc6419d3d9dc275487cc46be9003178a71db0ae60dfa69d9ed4b85a79c9c92c5",
         "board.lua": "c44bed647e8d539b55a831a2433374530cc8ce4be9da227925f8bfda518faa02",
         "board_widget.lua": "06be0daedde8bbf0364de0ed8c9aa36d5ae33074082068b8380edca7268565cd",
         "i18n.lua": "60b0a583e37dad43557e2c532b467601cadf6852af6aed3c19bc0054caf49d1d",
@@ -4477,8 +4483,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/sudokukiller.koplugin/master/",
       "zip": {
         "path": "dist/sudokukiller.zip",
-        "sha256": "851e63069d11e4cb6d9b8d79184e0781d3301bb743afff80ab3f5d70d6dda8cf",
-        "size": 161748
+        "sha256": "f5b8155578baa5ae02e20a82449e326aa586a5ee6121ed6a722b2cd3b69e230a",
+        "size": 167929
       }
     },
     {
@@ -4492,7 +4498,7 @@
         "de": "Sudoku mit diagonalen Beschränkungen"
       },
       "category": "sudoku",
-      "version": "1.8.5",
+      "version": "1.8.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -4504,7 +4510,7 @@
         "images/sudokux.png"
       ],
       "sha256": {
-        "_meta.lua": "1990542a5b4f77ad3f9c088a98d1db2c0101fa2d4fb43337a27ba272535f5626",
+        "_meta.lua": "757d9b91e67a3dfd55efe40cd31c22c90783ba5683e2d0d02e4000d7f3b2f1ea",
         "board.lua": "e6cc0c407f07a68585ae54f548298bc2f0f2239b15903f8d932ca0de0a2ae6df",
         "board_widget.lua": "b746f8e5458f07d68ecd2ade823c1e82c8aebc0211835641c20af0b1c772486a",
         "i18n.lua": "60b0a583e37dad43557e2c532b467601cadf6852af6aed3c19bc0054caf49d1d",
@@ -4517,8 +4523,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/sudokux.koplugin/main/",
       "zip": {
         "path": "dist/sudokux.zip",
-        "sha256": "ce0d9d7b94d3bc28555c4f68bc337df08bf2c2bbb7bce1b5386dc3c3474e3dc6",
-        "size": 151974
+        "sha256": "f5a020a86d8884f5ae78cb8fd11e4fa582b661cc9ad0cffda09478589e21a83c",
+        "size": 158154
       }
     },
     {
@@ -4532,7 +4538,7 @@
         "de": "Fülle die Regionen mit nicht wiederholenden Zahlen"
       },
       "category": "logic",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -4543,7 +4549,7 @@
         "images/suguru.png"
       ],
       "sha256": {
-        "_meta.lua": "6ead5be43eaf77523ae62877b0c534f9dc46ced4650a05c156dc20325e26b65c",
+        "_meta.lua": "8cef404ddc6595a023a34ed858a39f47a83be0b3aeec6a65bff115f5e20034b2",
         "board.lua": "67467fb2049bec0885fbc528982de4e6629968468034d496ebb4607471e9d3c8",
         "board_widget.lua": "6caf2a224101f0295d168dbb3f239889c920890a82458a07e7a3824323201c19",
         "i18n_fr.lua": "03675ee4a2627fd0b6cbcd7a445fb0e0d9d0d4f23bdae27c77111d00cf3ab8a2",
@@ -4555,8 +4561,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/suguru.koplugin/main/",
       "zip": {
         "path": "dist/suguru.zip",
-        "sha256": "8f5c1d0695cbbac40dc4f4d830d81defbd1bf55700043b4ea53d5db5c2d0da67",
-        "size": 155752
+        "sha256": "102f356ce073f099ab096d0f91f8f580daf8319361bc0a0abe628f3adb681123",
+        "size": 171416
       }
     },
     {
@@ -4570,7 +4576,7 @@
         "de": "Beschreibe Wörter, ohne die verbotenen zu nennen — Team-Partyspiel mit Buzzer."
       },
       "category": "party",
-      "version": "1.8.8",
+      "version": "1.8.9",
       "files": [
         "_meta.lua",
         "i18n_fr.lua",
@@ -4582,7 +4588,7 @@
         "images/taboo.png"
       ],
       "sha256": {
-        "_meta.lua": "a74ea0dc4dfc26f0d9df6aa7b5953ccbdb84ea6e8a736cdb2650227eee5f8872",
+        "_meta.lua": "be551d69c36a7ec1dd60adb540b1520b5f8449d3fbefcf2ed1a2e9fe79918827",
         "i18n_fr.lua": "705b505ac1787ea1fd2e70fc892934312b3a244cca912d1f3902f01f47d52621",
         "main.lua": "e60c96be4e71b6a77d103187043524f1c5c075347e39fb3617a9ee85db865cba",
         "screen.lua": "f4bae17aab953280b08894b9df192dddf55086a235c9c546bf419d4bff2b9088",
@@ -4598,8 +4604,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/taboo.koplugin/master/",
       "zip": {
         "path": "dist/taboo.zip",
-        "sha256": "e9de90e509ce7cd571a4c9f3cd6fe8f98242ebd23ed0f03df4c6443870aeada4",
-        "size": 433545
+        "sha256": "c284420a2c35083c5b824f1f1c5380555a704626aeb51d0e4b4d6b18bae05f96",
+        "size": 449203
       }
     },
     {
@@ -4613,7 +4619,7 @@
         "de": "Schattiere Zellen, um eine zusammenhängende Wand zu bilden"
       },
       "category": "logic",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -4625,7 +4631,7 @@
         "images/tapa.png"
       ],
       "sha256": {
-        "_meta.lua": "6af412242eb8a097c6d2fbad058c793fe9239f586ea8a8485e1d8381c2b587cf",
+        "_meta.lua": "549f5828f02d8e76850c619e0530af99bfce2bc925a5f28172349e3c8b8ea307",
         "board.lua": "89e358d7bb5135dff28d3a8c96562193febc40645ba639a95030ec9716bdf164",
         "board_widget.lua": "a48bcbdac48cdbd6cd17fd192db79ba023432381898adbde0e5a4cc1d6457fb1",
         "i18n_fr.lua": "57a1aa6f2ea4be9c51779a15c96bf87fae04ea0645df302e1ed844dedcc5c968",
@@ -4638,8 +4644,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/tapa.koplugin/main/",
       "zip": {
         "path": "dist/tapa.zip",
-        "sha256": "f67e0a714dd52d5c5a9020bb3b14dc9039535079f8090946dccc05ec21cd8196",
-        "size": 168045
+        "sha256": "751ba35de3d30ec060b0011ed9cc6450a9b741cb8eb64795eb272563d0ce8ee9",
+        "size": 183697
       }
     },
     {
@@ -4653,7 +4659,7 @@
         "de": "Fülle die Matten mit Ziffern: ausgeglichene Zeilen und Spalten, keine gleichen Nachbarn"
       },
       "category": "logic",
-      "version": "2.0.6",
+      "version": "2.0.7",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -4664,7 +4670,7 @@
         "images/tatami.png"
       ],
       "sha256": {
-        "_meta.lua": "bae4a4e920adf3b22ce8583c70330525dc0e48fb4e91e5ed826e60ced28d66ce",
+        "_meta.lua": "513200a5e178c99bc72635f8123fdf3c69fe6a9e6c41a869b8c50ccb99c1369d",
         "board.lua": "a9e76de5ff67e3b8a73cabe28be0ceb4371b9af4e89e60ab51b22852034709d5",
         "board_widget.lua": "caf17849183be910c6c86c669ccfcfdf1be384b66f7638a12731228a3c87a08c",
         "i18n_fr.lua": "6e57790f8f9c6b3e89ac7226060c99f881a083e3d9d967d2d6ebce24e2840147",
@@ -4676,8 +4682,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/tatami.koplugin/main/",
       "zip": {
         "path": "dist/tatami.zip",
-        "sha256": "ed809a35f6e2e5b9c3395c39bf07047471fa43026ecf973baf9be08d3b0b0cbf",
-        "size": 158790
+        "sha256": "9bf595378570f398d3af8ce410bd80f6d03c72969a5b10d906792374356a9e14",
+        "size": 174454
       }
     },
     {
@@ -4691,7 +4697,7 @@
         "de": "Logikrätsel: Ordne jedem Baum ein angrenzendes Zelt zu, ohne dass sich Zelte berühren."
       },
       "category": "logic",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -4702,7 +4708,7 @@
         "images/tents.png"
       ],
       "sha256": {
-        "_meta.lua": "80718ef9707629ba9d330cfb025e4a68cfb0c3c4758d6f627ef93c9ef9fd6d02",
+        "_meta.lua": "e9b2c9269fe50ec76359919293e26886679a4f0ccb7720f079fb47fae09489e8",
         "board.lua": "6189bb96b91ffd81394ba42a93c54fc2f339362d2406ab764640bb0965591433",
         "board_widget.lua": "ab620610fc45141b1ccdc557566227b579178a9fb3e58caffd948385b625d7a9",
         "i18n_fr.lua": "22ec6dd53df1407084c68075f02388ad31c1e698508377311e09039b4bb28808",
@@ -4714,8 +4720,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/tents.koplugin/main/",
       "zip": {
         "path": "dist/tents.zip",
-        "sha256": "257756caddafea5ce3434e8fbd9895d40c6765012f3675ac0e3873b41e14137f",
-        "size": 153633
+        "sha256": "8236b51b7857a66dc1400061ab9d7e85d043e3a99ec43484a6da8c90a883e906",
+        "size": 169291
       }
     },
     {
@@ -4729,7 +4735,7 @@
         "de": "Interaktive Fiktion spielen: ein Z-Machine-Interpreter für Infocom- und Inform-Geschichten (.z3 .z5 .z8 .zblorb), mit automatischem Speichern."
       },
       "category": "words",
-      "version": "1.1.8",
+      "version": "1.1.9",
       "files": [
         "_meta.lua",
         "i18n_fr.lua",
@@ -4742,7 +4748,7 @@
         "images/textadventure.png"
       ],
       "sha256": {
-        "_meta.lua": "d555fdcf2b2ad725adbc2796e599ac529e7b2be52e24a12778c7fe12e027da3c",
+        "_meta.lua": "49c73b4c3773db8f8865b3c404d8aed9707ec8b7d0d75b766cc7248a5a5f0a76",
         "i18n_fr.lua": "1578b516796235fbeccd839926139fa478b3b7dcc2bdc973094e16c0a0b60d99",
         "library.lua": "345f733427b368097c7982e5055488018ddbd964a33afb059c5e335574cef981",
         "main.lua": "4a4bbdd74704854d7ca539c52ccca7cd6d0e55af418188362a093c10e404cd9f",
@@ -4756,8 +4762,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/textadventure.koplugin/main/",
       "zip": {
         "path": "dist/textadventure.zip",
-        "sha256": "ee818fd48ed437d4851dd7297018bd0cc497b6008968e8626360d8f207c30994",
-        "size": 224634
+        "sha256": "da4d1dd39dbf95c63d662882d7ccca899e8ff7de4a329df19e5a042f17f8e0be",
+        "size": 240340
       }
     },
     {
@@ -4771,7 +4777,7 @@
         "de": "Sudoku mit Thermometer-Beschränkungen"
       },
       "category": "sudoku",
-      "version": "1.8.5",
+      "version": "1.8.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -4783,7 +4789,7 @@
         "images/thermosudoku.png"
       ],
       "sha256": {
-        "_meta.lua": "9ff5b76d55996ba4981ce6e2190382b5dd644aec1e6a81062aa9cfc5a18c476a",
+        "_meta.lua": "38157f912b4200eea210a97f39e982639c0c3977ab556ec861a9100d1d837d08",
         "board.lua": "4b782571def38656d27724077e5083b282affe7d29a6e953a4d98912b968603e",
         "board_widget.lua": "608516334c2808f756d73b1f0abb5c893543f504efefcc77bde57c5b41723539",
         "i18n.lua": "60b0a583e37dad43557e2c532b467601cadf6852af6aed3c19bc0054caf49d1d",
@@ -4796,8 +4802,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/thermosudoku.koplugin/main/",
       "zip": {
         "path": "dist/thermosudoku.zip",
-        "sha256": "520c36d32eb976217883cf697d8c570ac663dd8174c5d5505416ef3616ef5b41",
-        "size": 154849
+        "sha256": "ba92fb43ebf81d261db3afd5710d48e805276dd6b5d96e7ffe681076cc427dc9",
+        "size": 161029
       }
     },
     {
@@ -4811,7 +4817,7 @@
         "de": "Team-Ratespiel in drei Runden mit demselben Stapel berühmter Namen: frei beschreiben, dann ein einziges Wort, dann Pantomime."
       },
       "category": "party",
-      "version": "1.2.5",
+      "version": "1.2.6",
       "files": [
         "_meta.lua",
         "cards_en.lua",
@@ -4824,7 +4830,7 @@
         "images/threerounds.png"
       ],
       "sha256": {
-        "_meta.lua": "e28479d6c62ec83af17808853399feb572e07daead8275f95969a09dcd6f8c40",
+        "_meta.lua": "79a12e43855d39fcf14ea4687707f1111ace5ff53bbcf78c19eb341c8e91b071",
         "cards_en.lua": "d81ad2301cd38322ec866456f222640a306cb7a38a18e583bccc57a2b2d73200",
         "cards_fr.lua": "b4e995edc32491a2914e791c487d0a579105d3f38123b2b4b53566c3bfa2eb0a",
         "game.lua": "dcc1640d64499ec75996ebf6f44710033478437f5f237683a9581e156f7cff07",
@@ -4838,8 +4844,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/threerounds.koplugin/main/",
       "zip": {
         "path": "dist/threerounds.zip",
-        "sha256": "3ecd9904f7e4e21b1d62d1ddd9876c8dea232896d0783ae20036b3adf28478ac",
-        "size": 227855
+        "sha256": "f712081c2376f29599f00fa43eca2e1429bbe3225b1749bb80393208b8d6df29",
+        "size": 243550
       }
     },
     {
@@ -4853,7 +4859,7 @@
         "de": "Lege eine Bahnstrecke von A nach B passend zu den Zeilen- und Spaltenzahlen"
       },
       "category": "logic",
-      "version": "1.1.5",
+      "version": "1.1.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -4866,7 +4872,7 @@
         "images/tracks.png"
       ],
       "sha256": {
-        "_meta.lua": "9cfdfecd4639e7e3ac1aeb3214eb84bd83ae6b8e1afe768c25ca5c8cdaa71eda",
+        "_meta.lua": "15b1532d7e4212971ccafd12d3d16587809483b5bdc492a844d5822c83f5ffd8",
         "board.lua": "e27f0a049960ccbd993083dc08f1fc0c27704685063cce5a13ca51fa08e66903",
         "board_widget.lua": "78e82cccdcf3e1e49523bdd6d5f01205607b1365a72381216f1bd44a8ba2581d",
         "gen_progress.lua": "3bab3b609a65e34a861cbfd8478c56515793fdfc3fd15c3e5a76dc2bb084856e",
@@ -4880,8 +4886,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/tracks.koplugin/main/",
       "zip": {
         "path": "dist/tracks.zip",
-        "sha256": "bdc71b6b35dac2010872e19e5288e3c6cd0dd862c29cb4fe729a5ba809cf9e81",
-        "size": 161399
+        "sha256": "584fb53a636f4f60073cf9ae7843b0215fa8f770325b75dd37f2f44fd1bb0911",
+        "size": 177063
       }
     },
     {
@@ -4895,7 +4901,7 @@
         "de": "Schiebepuzzle: Schiebe Autos und Lastwagen in ihrer Spur, um das schwarze Auto aus dem Parkplatz zu holen. 2400 Level in vier Schwierigkeitsstufen, Tipps und Tägliche Herausforderung."
       },
       "category": "classic",
-      "version": "1.1.6",
+      "version": "1.1.7",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -4910,7 +4916,7 @@
         "images/trafficjam.png"
       ],
       "sha256": {
-        "_meta.lua": "db78bb5980f8ffcbbf1609c976770a804ba6989f7586b2bdbeac9ce3dd530166",
+        "_meta.lua": "bbc19a0f56bc5d5ae239fa67e9022c12ca31968551f9033b0495e6959a775cea",
         "board.lua": "7799e8c52707b99bf6769c7b7250c98f7fdd93592fbeb08488602856d510f885",
         "board_widget.lua": "d2352392c45000e62c3c28f7cc2e080f559db0f499305a3c83967017eceb34c3",
         "i18n_fr.lua": "9bcf81a73c209144c1e3c1f6c0474c45c3245ac4971ddfcf61daf5c3932721fd",
@@ -4926,8 +4932,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/trafficjam.koplugin/main/",
       "zip": {
         "path": "dist/trafficjam.zip",
-        "sha256": "0f5672159f0f083b675fb7de1e5cb06d7c4c37739bff0343d4861fbe8ac934cf",
-        "size": 181245
+        "sha256": "ff296598f897f2e3e35a174431d415d570ea979f5d04dd94ff2188c789a4cf36",
+        "size": 196934
       }
     },
     {
@@ -4941,7 +4947,7 @@
         "de": "Go-Probleme um Leben und Tod: in der Ecke töten oder leben, mit bewiesenen Lösungen."
       },
       "category": "board",
-      "version": "1.1.7",
+      "version": "1.1.8",
       "files": [
         "_meta.lua",
         "bank.lua",
@@ -4955,7 +4961,7 @@
         "images/tsumego.png"
       ],
       "sha256": {
-        "_meta.lua": "79d718016070ae31b0176f04f6e0fd0510ce2bdd9f8ccf464ca42d8839b802ce",
+        "_meta.lua": "eaa5cb1665b06077bd808bd7551a486ad46adf69a568a236e3417bcaf1815056",
         "bank.lua": "9a3ec3700172ee4ae116fc5d741be376dbc916bced47938a895bc5b501bdd844",
         "board.lua": "dc3551711ac60730a38a4426dea78f20f8b6192113b027dd92675c1f5f686890",
         "board_widget.lua": "159693f012ce2c8ad7feb5196cc9e70706205f1e9811aa34c5649ddde094d271",
@@ -4970,8 +4976,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/tsumego.koplugin/main/",
       "zip": {
         "path": "dist/tsumego.zip",
-        "sha256": "a4d7aa6cb3c60ced18893382b5df6e0014cb210e8c5578f2201f1f0f2713a645",
-        "size": 168789
+        "sha256": "e1d01a2e7059bf52e873c09865e175c04b9d592cd7422e72d4c2e089b9544390",
+        "size": 184458
       }
     },
     {
@@ -4985,7 +4991,7 @@
         "de": "Deduktionsspiel für 3–12 Spieler: entlarvt den Undercover, Mr. White oder den Spion — ein Reader, der reihum geht."
       },
       "category": "party",
-      "version": "1.1.8",
+      "version": "1.1.9",
       "files": [
         "_meta.lua",
         "game.lua",
@@ -5020,7 +5026,7 @@
         "images/undercover.png"
       ],
       "sha256": {
-        "_meta.lua": "ff5dfef11e2606101f89179bad97cb4f3e7eca1b28127c02f4e875a585fe6d03",
+        "_meta.lua": "fdcdd01947f0d239d02cb0f3dca2d785e3d836cf28177d36989df4ab7536bfa6",
         "game.lua": "a3cb7af70a8d0992fc49a0fc060c6331804e4a8096a9b0ffefbe94e8912b9e40",
         "i18n_fr.lua": "69862aba50afa8c3ca9f104eeb06c12b98c8d3eb5b30fbfbedec73e507b52e39",
         "main.lua": "6a45b468adc420d7438231d39326d552c267f67bf06dca9bfefcff282b69cd85",
@@ -5056,8 +5062,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/undercover.koplugin/main/",
       "zip": {
         "path": "dist/undercover.zip",
-        "sha256": "ba2df4c454b77cf83fbe34817f465aac30045237cfff66400837c70f563136a1",
-        "size": 235324
+        "sha256": "84f0682680b71445c330c19744e77a86864996a7008e285087e7febc68a433c6",
+        "size": 251012
       }
     },
     {
@@ -5071,7 +5077,7 @@
         "de": "Spielleiter für das klassische Werwolf-Partyspiel: 6 bis 18 Spieler, geheime Rollen, Erzählung in der Nacht und Abstimmungen am Tag."
       },
       "category": "party",
-      "version": "1.1.8",
+      "version": "1.1.9",
       "files": [
         "_meta.lua",
         "aliases_en.lua",
@@ -5094,7 +5100,7 @@
         "images/werewolf.png"
       ],
       "sha256": {
-        "_meta.lua": "0d473e4ce79b97df5ff36e5bdbb996f907a83be95f76f061ec92121d35cfec7f",
+        "_meta.lua": "94b3729355cfc988582d12486f5a738d4f50367056cd8b0f9f2561486632582e",
         "aliases_en.lua": "cd1565f17d03e9febff72d49a1f02bcfaa1d00e67b84ef32586c347f2055f47f",
         "aliases_fr.lua": "9703cb186a69cfec8506f7c68df7d9f1815379f7ad37e4fb2f0dbbf82f6bd6c5",
         "content_en.lua": "3f016ada60b43f5f441230b7ed1e6ce867b7ebf2b4939c5f2c040b338983748e",
@@ -5118,8 +5124,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/werewolf.koplugin/main/",
       "zip": {
         "path": "dist/werewolf.zip",
-        "sha256": "14ad89c1bc52785af8d92851c0a4d76f80e758ac1d015f350a5ab80f264cd8a3",
-        "size": 281264
+        "sha256": "9531a47cabd0ca1b3e06016ebc4e557e72b421fa5c674bb40fbdb5687648a430",
+        "size": 296940
       }
     },
     {
@@ -5133,7 +5139,7 @@
         "de": "Partyspiel zum Raten: Halte den Reader zu den anderen gewandt und errate die berühmte Person, das Tier oder den Film aus ihren Hinweisen, bevor die Zeit abläuft."
       },
       "category": "party",
-      "version": "1.1.8",
+      "version": "1.1.9",
       "files": [
         "_meta.lua",
         "game.lua",
@@ -5179,7 +5185,7 @@
         "images/whoami.png"
       ],
       "sha256": {
-        "_meta.lua": "2a6420fb88c44757b5f6d847f4af2afb108fa8b573b72d9539690466b6cd8add",
+        "_meta.lua": "427a5edd0d29619d78564616c4ffa5c01d311d54656125d99549d6a4511161f6",
         "game.lua": "9b9c0203c62bd4d2909c8cfdd27bef94d8107a88f76a5ef215c3e73346b135b2",
         "i18n_fr.lua": "cfc2fe7307cb0e1b45fedc8cf203a75bda619b4e74af807fb531c11930ae00a8",
         "main.lua": "64a37d6234ea06e68cfe76da278a7eedba4ec005425b76129f39b7b6c75a57d8",
@@ -5226,8 +5232,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/whoami.koplugin/main/",
       "zip": {
         "path": "dist/whoami.zip",
-        "sha256": "abd8fc7af6cabebd28c02189a6d74ce5b56c1dc79f1a66c581ffb04eb834031f",
-        "size": 265554
+        "sha256": "08e3ae57eec0be0bc50b99ea47251b4e25971ddbb3dcbebaf689d305ea97fdda",
+        "size": 281218
       }
     },
     {
@@ -5241,7 +5247,7 @@
         "de": "Sudoku mit 4 fensterförmigen inneren Regionen"
       },
       "category": "sudoku",
-      "version": "1.7.5",
+      "version": "1.7.6",
       "files": [
         "_meta.lua",
         "board.lua",
@@ -5253,7 +5259,7 @@
         "images/windoku.png"
       ],
       "sha256": {
-        "_meta.lua": "12ee7b6a1c9683cd211145d266435d2a94d1626037a68d127644cd226c072a5d",
+        "_meta.lua": "1ef1dd9f9ad05989a1baf9835de03762de3ed8d40f5094742c5e6aaf2838a177",
         "board.lua": "e0ca245568326b802837755cb12b3209ec6fab1b011d5a8a8ca51cb19c1d60be",
         "board_widget.lua": "1c7ccbb30323495cbc0f4f7d816d27c48a76efbdb01a5998cca156f20a8b23b7",
         "i18n.lua": "60b0a583e37dad43557e2c532b467601cadf6852af6aed3c19bc0054caf49d1d",
@@ -5266,8 +5272,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/windoku.koplugin/main/",
       "zip": {
         "path": "dist/windoku.zip",
-        "sha256": "18cf3404c22207b3e71ea108e4780174ea7f40d2a9e8f45ffb50a77de3eb9b66",
-        "size": 153654
+        "sha256": "d0127ac84ecf38dc50d686969bf42925531f923e76c9b9e1ef36259be5c1eb4f",
+        "size": 159834
       }
     },
     {
@@ -5281,7 +5287,7 @@
         "de": "Verwandle ein Wort in ein anderes, einen Buchstaben nach dem anderen."
       },
       "category": "words",
-      "version": "1.5.0",
+      "version": "1.5.1",
       "files": [
         "_meta.lua",
         "accepted_fr.lua",
@@ -5296,7 +5302,7 @@
         "images/wordladder.png"
       ],
       "sha256": {
-        "_meta.lua": "0123eb0e9df1c3d3727e47013582da9e541f72f1255ee269de7c95a3617e3d88",
+        "_meta.lua": "c6a1e54fb2d3894a0da1f81e80a6fae19cfa2b50724ac4011d17616bbbdd04ce",
         "accepted_fr.lua": "dfc22d057397671727781a5dfad4cd9aaffc7ea8283be3ad3851d2d614b1739c",
         "blocklist.lua": "bfe694d2c4eeaba3e6b65d6fe128cee5a703cc20d7161db2b1fc871fb66f2beb",
         "board.lua": "88ac49c2a9401aef9f9ceb4310a82c75d2603b540a6f3ce7d46d46fa8ae438df",
@@ -5312,8 +5318,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/wordladder.koplugin/main/",
       "zip": {
         "path": "dist/wordladder.zip",
-        "sha256": "8de3dbf848b879e6f82e2966fff2d90bf9f00fce70545e41471e08607c2b668f",
-        "size": 187511
+        "sha256": "febc6efbd3f89a5d6ee1c3506aaab86bfa48f82f5a2e73d896729d8f5ab94baf",
+        "size": 203199
       }
     },
     {
@@ -5327,7 +5333,7 @@
         "de": "Errate das versteckte Wort in 6 Versuchen. Buchstabenhinweise leiten jeden Versuch."
       },
       "category": "words",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "files": [
         "_meta.lua",
         "blocklist.lua",
@@ -5344,7 +5350,7 @@
         "images/wordle.png"
       ],
       "sha256": {
-        "_meta.lua": "b3698f21078e4ae74140aad7415d7c9f87b1701568d24dc1d7458698b383b4ed",
+        "_meta.lua": "fd37192abcd2da858a7437431ec6fde70e0b8d77cb837244b48ec488642349f5",
         "blocklist.lua": "bfe694d2c4eeaba3e6b65d6fe128cee5a703cc20d7161db2b1fc871fb66f2beb",
         "board.lua": "48f932676895262ee9f7caa7bd69b41749fefa5135ae64fb9ce634884af50d48",
         "board_widget.lua": "3d2f9202c43cf9bbc4c5fb2fe4161e2cade6035362b75912cccff3ad453de701",
@@ -5362,8 +5368,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/wordle.koplugin/main/",
       "zip": {
         "path": "dist/wordle.zip",
-        "sha256": "f68530bc8447ade53861e843b1517007c5a1b865e88e8cae31738c2407a64298",
-        "size": 195507
+        "sha256": "dad2b730c85cabde74491abfe904fd35511892405904bc5eaf854ccc5990c5d8",
+        "size": 211170
       }
     },
     {
@@ -5377,7 +5383,7 @@
         "de": "Worträtsel-Partyspiel für vier, zwei Zweierteams, nach dem Vorbild der klassischen französischen TV-Rateshow: Hinweise aus einem Wort, die Steine kosten, Rätsel, Ping-Pong, gegen die Uhr, Eigennamen, dann das Finale der Großen Pyramide."
       },
       "category": "party",
-      "version": "1.2.5",
+      "version": "1.2.6",
       "files": [
         "_meta.lua",
         "game.lua",
@@ -5398,7 +5404,7 @@
         "images/wordpyramid.png"
       ],
       "sha256": {
-        "_meta.lua": "0748647fc1604042ed189f9603f3e4ff0db2d31ca6c5c295c4c6a38d000fbfb5",
+        "_meta.lua": "2b48ae92697af685405cd8d2bd34191b7e827fb16fb7fb3fc7ae2ccc9c462d71",
         "game.lua": "8e93581d1d906a6da2ef1571c88937ef0b259f088834ecc0ef91d1ae84a0e831",
         "i18n_fr.lua": "99ef1cf904030c2485ae238b6160ba30d42d8566372d6615dd090890ceb3e1c9",
         "main.lua": "4f3359871fd227faaa948a3e02bf4a4fc809d8fec00cb75bccf4716552e5555e",
@@ -5420,8 +5426,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/wordpyramid.koplugin/main/",
       "zip": {
         "path": "dist/wordpyramid.zip",
-        "sha256": "e312e43b05118865a022d3fe612e4a471a6a9328418a4d11551b66d2a809c72c",
-        "size": 305105
+        "sha256": "7257c3edad663daa6fb567e9dabbc6c67823b759be3f2de601ecc862e7e1f181",
+        "size": 320799
       }
     },
     {
@@ -5435,7 +5441,7 @@
         "de": "Finde versteckte Wörter in einem Buchstabenraster"
       },
       "category": "words",
-      "version": "1.5.10",
+      "version": "1.5.11",
       "files": [
         "_meta.lua",
         "blocklist.lua",
@@ -5450,7 +5456,7 @@
         "images/wordsearch.png"
       ],
       "sha256": {
-        "_meta.lua": "8a4178edfaae6cdcc5af59b42f53acbcbbf542de2d85c299c7dd7a1c7f58743c",
+        "_meta.lua": "b1f972a7b584776439ea1ebf6d1daa280dc3d19b1a52a526f0be6d6590dc7315",
         "blocklist.lua": "fe132de974c8190cf34abb647b6538fc13f5a35ed233da70fa246ad9a50b323b",
         "board.lua": "68f0453af696e6bf6256c3f50dde60e6f1ba605930c35371740922ee6a67aafc",
         "board_widget.lua": "150fec519a0b636f8c1227c3ce5cbb41b2bdde1c69f638f6df80b7120b07eb29",
@@ -5466,8 +5472,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/wordsearch.koplugin/main/",
       "zip": {
         "path": "dist/wordsearch.zip",
-        "sha256": "3f051b4be218905416bc18d6ccc36159c3709e8c3d7987f5adfc87b1beb21c24",
-        "size": 256029
+        "sha256": "102f39c7895c3eb8f949c979723b884bf94a995794220043c2d6c44d983db801",
+        "size": 271716
       }
     },
     {
@@ -5481,7 +5487,7 @@
         "de": "Das klassische Spiel mit fünf Würfeln: würfeln, behalten, den Block ausfüllen. Allein, zu mehreren oder gegen den Computer."
       },
       "category": "cards",
-      "version": "1.0.10",
+      "version": "1.0.11",
       "files": [
         "_meta.lua",
         "ai.lua",
@@ -5493,7 +5499,7 @@
         "images/yahtzee.png"
       ],
       "sha256": {
-        "_meta.lua": "16e459b9844525c5ad5b64105e80ec23a5ca8110c39a9758b9cfd116f7fce2bc",
+        "_meta.lua": "2206b1ef4112963d19dd0d35f97c9972e2478aca8df4e5182a8d3b3f92b86e77",
         "ai.lua": "bebaa4b1b823fb4f898e2fc677dc04980af5f6024a28193b2fc4725f4ce33632",
         "board.lua": "3f2aa89cb6cf3a1beb7e04cacde5d0184de60758d861a8d5fdf56d57ff0785aa",
         "board_widget.lua": "18522cabed089866e93fb5f25ec452cdc9991d6703295aeaa392857159ecf77d",
@@ -5506,8 +5512,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/yahtzee.koplugin/main/",
       "zip": {
         "path": "dist/yahtzee.zip",
-        "sha256": "dd9e11845eeedace8145d9bb4683ce306076801703df1937f342cda1a7224dbf",
-        "size": 171846
+        "sha256": "536b998fce224e150fe65dbb959da6623504f9d038e3eb2a9ccada1fd88954b3",
+        "size": 187516
       }
     }
   ]

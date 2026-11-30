@@ -112,12 +112,26 @@
   in `pairs()` order, which a build may change (fixed 2026-11-10). Draw from
   `Duo.rng`, iterate in a fixed order, sort with no ties, compare strings by
   bytes (Lua's `<` follows the locale), and pin a few draws in a spec.
+- **Hexagonal offset coordinates: 0- or 1-based decides the row shift.**
+  game-common's hex grids shift even 1-based rows (odd 0-based ones). A cube
+  conversion written for one base and fed the other gives distances that
+  are wrong on every other row: Hidato's hex solver then "proved" puzzles
+  with two solutions (2026-11-30, caught by the exhaustive counter). Use
+  `grid_topology.hexDistance` or check a copy against it, as
+  `hidato.koplugin/test_hex_spec.lua` does.
 - **Generators must not use time budgets.** That breaks the Daily Challenge
   across devices.
 - **Daily Challenge:** any change to a generator's random draws changes the
   daily puzzle once. Say so in the CHANGELOG.
 - **Dashboard tiles:** call `showGame("solo")` explicitly for party-capable
   games. PluginBase remembers the last mode.
+
+## Developer tools
+
+- **`kolua.sh` runs from the emulator's directory**, so a relative output
+  path for `render_screen.lua` lands there, or nowhere if that folder does
+  not exist, and the tool still prints "ok". Pass absolute paths
+  (2026-11-30: four README screenshots were missing until regenerated).
 
 ## UI on e-ink
 
