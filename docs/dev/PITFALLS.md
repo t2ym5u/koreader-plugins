@@ -55,6 +55,19 @@
   its category to `GamesMenu.add` itself, so it did not need the new table).
   Commit the new table in the next game-common release: Letter Pyramid's
   was left out until 1.19.1 (2026-11-24), so every run rewrote it.
+- A new plugin's category in `categories.json` does not reach the Dashboard
+  with the plugin. The Dashboard files each game with its own `common/`
+  copy of `game_categories.lua`, refreshed only when the Dashboard itself is
+  updated. A game-common release alone is not enough: Plugin Manager
+  refreshes a shared library from the smallest consumer zip, whose files
+  are not hash-checked, so a table release without rebuilt consumer zips
+  can install the old table under the new version. Before Dashboard 1.8.4,
+  every new plugin showed under "Other" (2026-12-01: the seven plugins of
+  phase J, although each passes `category` to `GamesMenu.add`). Since
+  1.8.4 the Dashboard falls back to the `category = "..."` a game declares
+  in its `main.lua` when its table says "other", so a new plugin must
+  declare its category there (Letter Pyramid and the phase J plugins do).
+  Check with a scan against the committed table, not the regenerated one.
 - For a release of one or a few plugins, build only them
   (`./scripts/build_release.sh <id>`). A full build rezips every plugin and
   changes every zip's sha256 in the manifest without changing a single

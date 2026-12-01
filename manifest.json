@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "repo": "t2ym5u/koreader-plugins",
   "common": {
     "version": "1.22.0",
@@ -1244,7 +1244,7 @@
         "de": "Startbildschirm: weiterlesen, ein Spiel fortsetzen, Tagesaufgabe, deine Spiele und Statistiken."
       },
       "category": "tools",
-      "version": "1.8.3",
+      "version": "1.8.4",
       "files": [
         "_meta.lua",
         "all_games_screen.lua",
@@ -1262,17 +1262,17 @@
         "images/dashboard.png"
       ],
       "sha256": {
-        "_meta.lua": "f3221e59efcefca6674ca3dc9a8728858dd7be090dc56d6dc0ff726085d44baf",
+        "_meta.lua": "563a17c214a9dfee8a49b15cee1d06d342e81443e63ac017ad18d71a997b3061",
         "all_games_screen.lua": "997c7ec909c8a13ccd333f169a40e48dc78902fe244213f16877bb156126a75e",
         "books.lua": "2fdb11402b83a357b4cdc7c8990894df77d26bc442ac8ce99a6616fba167fa1e",
         "daily.lua": "5e959133a62ac9ed71c150592fd69700dcac532ff7b24199b94d372e0f91bc4c",
         "format.lua": "43632e28d676a6acc8101bf37747cc87b01a1fea47b845340a456b9ae159f0f6",
-        "games.lua": "7d618f9cb54c1c56f2dc4b5e9bceec965eb2f5c3f16be984082c54f4e4712605",
+        "games.lua": "30fd89d625e8f763e6520fe7b5cbf649b082ec6ac4177d0f2c7de82974e2237f",
         "games_screen.lua": "2bc113cbc7de26cb2f2a87d991d10aaed6e482868f406fded2ee77c64ca84dbe",
         "home_screen.lua": "44ebadd960bd0866b5001ada58ebd513729a36f4053ab1ad08f852c66cd00ffa",
         "i18n_fr.lua": "fd522ddf471607c1f4e20ee80ea54fc5f3936189f568fa0d355ddf68ec08dee9",
         "layout.lua": "b648ba16a989f6c9a8fc726aae69495fb8f5f713e9b889ecb7764aa96b7bd53a",
-        "main.lua": "4de9a98413452eaaeb25cf2c5c48dd20cd927a490dae6d06bf8b46fa9d07707a",
+        "main.lua": "1e67745518cbca990fe4e8b0f2b20f597f0ad6d07c47f17bef335195858da547",
         "startup.lua": "fc637e87f1825090cbf20d07340d77b041b4e8143c5bd9960fa586654307720f",
         "widgets.lua": "d723843196d462d5f7e2fbcdd96f7709f6f66ee05d609ceb5b5b63a4fe350b31",
         "images/dashboard.png": "d00c320afca97bd31e11309d2a07df2009138dcbe743919cd1f60515bba1826b"
@@ -1281,8 +1281,8 @@
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/dashboard.koplugin/main/",
       "zip": {
         "path": "dist/dashboard.zip",
-        "sha256": "c3fa217f812d79a1b785ef45d9102360607abf385e48267b2a0b6895be681f6a",
-        "size": 228391
+        "sha256": "b921ddc419416925662e8b88c0c466b496f5d3ddb6038a1ee7750a82bc54ed8d",
+        "size": 228751
       }
     },
     {

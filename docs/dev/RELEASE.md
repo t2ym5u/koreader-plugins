@@ -59,7 +59,10 @@ repos, archive or delete. A GO for one batch does not cover the next.
    symlink. Its `main.lua` `name` must equal the directory name. Don't set
    `name` in `_meta.lua`.
 2. Add it to `.github/scripts/categories.json`, and to dashboard
-   `NON_GAME_IDS` if it is a utility.
+   `NON_GAME_IDS` if it is a utility. Also pass `category = "<cat>"` to
+   `GamesMenu.add` in its `main.lua`: readers' category tables only learn
+   the new id later, and the Dashboard reads that line meanwhile
+   (`docs/dev/PITFALLS.md`).
 3. Run `echo y | ./scripts/new_plugin.sh <id>`. It creates the public repo,
    pushes, registers the submodule, and regenerates the manifest.
 4. Set the topic with

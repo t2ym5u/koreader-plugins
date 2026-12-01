@@ -44,7 +44,9 @@ skeleton has no lazyrequire and no module guard.
 - [ ] `_meta.lua` (no `name`), `CHANGELOG.md`, `README.md` in fleet style with
       `images/<id>.png`, `LICENSE`, `CONTRIBUTING.md`, `.busted`.
 - [ ] Category in `.github/scripts/categories.json`; utilities also go in
-      dashboard `NON_GAME_IDS`.
+      dashboard `NON_GAME_IDS`. The game also passes `category = "<cat>"`
+      to `GamesMenu.add` in `main.lua` (Dashboard and Tools → Games read it
+      until readers get a category table that knows the game).
 - [ ] Onboarding and release as in RELEASE.md, after the owner's GO.
 
 ## Content rules (owner)
