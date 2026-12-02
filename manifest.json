@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "repo": "t2ym5u/koreader-plugins",
   "common": {
     "version": "1.22.0",
@@ -1244,7 +1244,7 @@
         "de": "Startbildschirm: weiterlesen, ein Spiel fortsetzen, Tagesaufgabe, deine Spiele und Statistiken."
       },
       "category": "tools",
-      "version": "1.8.4",
+      "version": "1.9.0",
       "files": [
         "_meta.lua",
         "all_games_screen.lua",
@@ -1262,27 +1262,27 @@
         "images/dashboard.png"
       ],
       "sha256": {
-        "_meta.lua": "563a17c214a9dfee8a49b15cee1d06d342e81443e63ac017ad18d71a997b3061",
+        "_meta.lua": "b743c009896def30ecb4a71803e7b74d08e4db53609b212477cdf78300113923",
         "all_games_screen.lua": "997c7ec909c8a13ccd333f169a40e48dc78902fe244213f16877bb156126a75e",
         "books.lua": "2fdb11402b83a357b4cdc7c8990894df77d26bc442ac8ce99a6616fba167fa1e",
         "daily.lua": "5e959133a62ac9ed71c150592fd69700dcac532ff7b24199b94d372e0f91bc4c",
         "format.lua": "43632e28d676a6acc8101bf37747cc87b01a1fea47b845340a456b9ae159f0f6",
-        "games.lua": "30fd89d625e8f763e6520fe7b5cbf649b082ec6ac4177d0f2c7de82974e2237f",
+        "games.lua": "1c1bb503dc1eacbea678a3b1153c2c544196eafa858adfb7515f54769074de8d",
         "games_screen.lua": "2bc113cbc7de26cb2f2a87d991d10aaed6e482868f406fded2ee77c64ca84dbe",
-        "home_screen.lua": "44ebadd960bd0866b5001ada58ebd513729a36f4053ab1ad08f852c66cd00ffa",
-        "i18n_fr.lua": "fd522ddf471607c1f4e20ee80ea54fc5f3936189f568fa0d355ddf68ec08dee9",
+        "home_screen.lua": "ea30290a665d584609b0461998032b3641c10701586bd00b1202538245e1658e",
+        "i18n_fr.lua": "703f86fc6f9d90d78a4f48a126bfaecd0755ead1e8d5740c49427d3ce1393702",
         "layout.lua": "b648ba16a989f6c9a8fc726aae69495fb8f5f713e9b889ecb7764aa96b7bd53a",
-        "main.lua": "1e67745518cbca990fe4e8b0f2b20f597f0ad6d07c47f17bef335195858da547",
+        "main.lua": "64971058a570fa8d29a54c6cd8c6099e7c6eae8c82f2342a9ec20e8355b1d6de",
         "startup.lua": "fc637e87f1825090cbf20d07340d77b041b4e8143c5bd9960fa586654307720f",
         "widgets.lua": "d723843196d462d5f7e2fbcdd96f7709f6f66ee05d609ceb5b5b63a4fe350b31",
-        "images/dashboard.png": "d00c320afca97bd31e11309d2a07df2009138dcbe743919cd1f60515bba1826b"
+        "images/dashboard.png": "9bd9c3118fcdc696079b35c84aafe091fcc9cf0819ad799e1a60a06fb191d7f5"
       },
       "common_lib": "common",
       "raw_base_url": "https://raw.githubusercontent.com/t2ym5u/dashboard.koplugin/main/",
       "zip": {
         "path": "dist/dashboard.zip",
-        "sha256": "b921ddc419416925662e8b88c0c466b496f5d3ddb6038a1ee7750a82bc54ed8d",
-        "size": 228751
+        "sha256": "8be644c467117cb6d93f29f1c5586f41b345e2caf773b8010bca416fd8b65224",
+        "size": 228067
       }
     },
     {
