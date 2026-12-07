@@ -149,3 +149,34 @@ Do this whenever you change WHEN or HOW shared modules or screens load.
   into `plugins_retired/`; that stays reversible.
 - Hidden folders: in KOReader's file browser use Settings → Show hidden
   files; in Finder press Cmd+Shift+.
+
+## 8. A new KOReader version
+
+When KOReader moves on (a release, or upstream master you want to follow),
+check the whole fleet against it before the device is updated:
+
+```bash
+scripts/dev/koreader_upgrade_check.sh            # sync + build + checks
+scripts/dev/koreader_upgrade_check.sh --no-sync  # checks only, current build
+```
+
+- It fast-forwards `../koreader` (on `master`, clean, with an `upstream`
+  remote on `koreader/koreader`) to `upstream/master`, syncs the submodules,
+  rebuilds the emulator, links every plugin with `scripts/link_plugins.sh`,
+  then runs `run_specs.sh --all`, `check_globals.sh`, `check_i18n.sh` and the
+  startup probe against the newest emulator build. Logs:
+  `$WORK/upgrade-check/`.
+- Pushing the fork (`git -C ../koreader push origin master`) stays a separate
+  step, after the owner's GO.
+- The tools pick the newest `koreader-emulator-*` here; elsewhere,
+  `KOREADER_EMU` defaults to the first one in alphabetical order, which can be
+  an old build: set it explicitly after a rebuild.
+- A memory budget overrun in the startup probe is a warning, not a KOReader
+  incompatibility (`pluginmanager` was already over on the old build).
+- When every check passes, the script prints the repo-radar command that
+  records "verified against vX" for the monorepo and every active plugin;
+  run it yourself. repo-radar flags plugins not verified against the latest
+  release tag of the checkout.
+- Traps it handles: a submodule commit missing from a shallow clone (`l10n`,
+  fetched by hash) and GitHub's release CDN timing out the build's `wget`
+  (archive fetched with `curl`, md5-checked).

@@ -16,6 +16,7 @@ documents the tools it relies on.
 | `realinstall_test.sh` (+ `.lua`, `make_stale_plugin.sh`) | real (non-symlinked) install, every game opened through every entry point, optional stale plugin | no (scratch dir only) |
 | `release_dirty_plugins.py` | commit + tag + push each dirty plugin submodule | **yes** with `--apply` |
 | `fleet_patch_bump.py` | patch-bump every lib consumer with no change of its own | **yes** with `--apply` |
+| `koreader_upgrade_check.sh` | sync the KOReader checkout with upstream, rebuild the emulator, link every plugin, run specs + checks + startup probe against it | no (local checkout and scratch dir; nothing pushed) |
 | `kolua.sh` | run a Lua tool with the emulator's LuaJIT from the emulator dir | no |
 | `headless.lua` | shared bootstrap of the Lua tools (not run directly) | — |
 
