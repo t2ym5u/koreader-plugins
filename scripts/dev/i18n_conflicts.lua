@@ -14,6 +14,11 @@ local function load_table(path)
     local body = src:match("local S = (%b{})")
     return assert(loadstring("return " .. body))()
   end
+  -- A shared module carrying its own strings (puzzle_stats.lua).
+  local strings = src:match("\nlocal STRINGS = (%b{})")
+  if strings then
+    return assert(loadstring("return " .. strings))()
+  end
   local chunk = loadstring(src, "@" .. path)
   if not chunk then return {} end
   local ok, t = pcall(chunk)

@@ -8,7 +8,13 @@ Run every step below before showing a change to the owner.
 ```bash
 scripts/dev/run_specs.sh <plugin> ...        # or --changed / --all
 scripts/dev/check_globals.sh                 # globals read or written by mistake
+scripts/dev/check_lua.sh                     # luacheck (blocking subset)
 ```
+
+- CI runs specs (`--all`), `check_globals.sh`, `check_i18n.sh` and
+  `check_lua.sh` on every push to master (`.github/workflows/checks.yml`,
+  Lua 5.5 + busted + the bit shim, as here). A red run means a broken
+  master: fix it before the next release.
 
 - `--all` runs the dirs in parallel (`JOBS`, default the CPU count). A spec
   with a timing bound must keep a margin for that load.

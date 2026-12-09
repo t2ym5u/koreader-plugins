@@ -2,7 +2,8 @@
 # Report English keys translated differently by two plugins (they all share
 # one i18n slot at runtime, so the last one loaded wins on the device).
 #   scripts/dev/check_i18n.sh            # exit 1 on any conflict
-# Checks game-common/i18n.lua + every *.koplugin/i18n_fr.lua except the
+# Checks game-common/i18n.lua, the strings of game-common/puzzle_stats.lua and game_display.lua
+# and every *.koplugin/i18n_fr.lua except the
 # set-aside plugins and _skeleton. Runs with the emulator's LuaJIT (any
 # LuaJIT/Lua 5.1 works: set LUAJIT to override).
 # Env: REPO, KOREADER_EMU, LUAJIT.
@@ -18,7 +19,7 @@ LUAJIT="${LUAJIT:-$KOREADER_EMU/luajit}"
 SKIP=" kakuro arrowwords startmenu boggleparty doubleornothing chesscourse _skeleton "
 command -v "$LUAJIT" >/dev/null 2>&1 || [[ -x "$LUAJIT" ]] || {
   echo "error: no LuaJIT at $LUAJIT (set KOREADER_EMU or LUAJIT)" >&2; exit 2; }
-files=("$REPO/game-common/i18n.lua")
+files=("$REPO/game-common/i18n.lua" "$REPO/game-common/puzzle_stats.lua" "$REPO/game-common/game_display.lua")
 for f in "$REPO"/*.koplugin/i18n_fr.lua; do
   id="$(basename "$(dirname "$f")" .koplugin)"
   [[ "$SKIP" == *" $id "* ]] && continue

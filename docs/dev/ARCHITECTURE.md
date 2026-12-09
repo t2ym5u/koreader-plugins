@@ -134,6 +134,9 @@ Plugins no longer load their screen or data at KOReader startup.
 | gen_progress | "Generating puzzle…" progress bar after 200 ms: `GenProgress.run(function(p) board:generate(p) end)` |
 | keyboard_widget | shared letter keyboard (layout follows the KOReader UI language), one font size for all keys |
 | daily_seed | deterministic Daily Challenge seed (`DailySeed.run`) |
+| puzzle_stats | records of a single-player puzzle (solves, best time per size and level, streak of days), shown by the "Records" entry ScreenBase adds to the menu; a screen only defines `:solveRecord()` (see screen_base.lua "Records"). A Daily Challenge solved goes to `game_stats.lua` for the Dashboard. Verbatim copy in sudoku-common |
+| game_display | the "Display" setting shared by every game (text size, thick grid lines, landscape controls on the left), in `G_reader_settings` key `game_common_display`; ScreenBase / sudoku BaseScreen add "Display" to the menu and rebuild on change (`applyDisplay`). Defaults draw exactly as before. Boards follow through `Size.line.*` read while painting (scaled by the screen's paint) or `self:lineWidth(w)`. Verbatim copy in sudoku-common |
+| board_zoom | zoom for boards whose cells are under 7 mm (Go 19×19, Slitherlink 20×20, Minesweeper Expert, nonograms...): a screen calls `BoardZoom.attach(self, widget, { cell, build = makeWidget(scale), share?, locate?, frozen? })` after building its board widget; the menu gets "Zoom in on the board", a larger copy of the widget paints part of the board and receives the taps, translated; a drag moves the view. Boards with bigger cells are untouched (attach returns nil). Opted in by go, slitherlink, minesweeper, nonogram, colornonogram, nurikabe, mosaic, lightup, tents, magnets, hex, havannah, ygame |
 | duo | two-reader games: five-digit game code (seed + variant + check digit), `Duo.rng` (same draws on every reader), Start / Join dialog with roles (`Duo.newGameDialog`) |
 | timer, undo_stack, hint, grid_utils, grid_widget_base, menu_helper, settings_dialog, score_tracker, stats_exporter | as named |
 | module_guard, game_common_version | the guard above |
@@ -184,6 +187,12 @@ Plugins no longer load their screen or data at KOReader startup.
 - Multiplayer tiles are `<id>:party`. They are hidden by default and enabled
   in "Choose games".
 - It launches games with `self.ui[id]:showGame(mode)`, closing itself first.
+- The Daily Challenge tile is done when today's puzzle is solved: the game
+  writes `daily_day` into its `game_stats.lua` row (puzzle_stats), and the
+  `_daily_challenge` row holds the streak shown on the tile. A game whose
+  sources show no `solveRecord` (sudoku: `reports_solves = true`) is still
+  marked done on launch (`daily_done`, which also stops a second launch
+  from dealing the puzzle again).
 - Back in the other direction: when `self.ui.dashboard` exists, every game's
   title bar (game-common and sudoku-common `buildTitleBar`) shows a house
   instead of close, which closes the game and calls `dashboard:show()`.
@@ -201,8 +210,15 @@ Installs from one zip per plugin, with a per-file fallback.
   `_skeleton`.
 - Since 1.7.2:
   - The settings/manifest cache is shared across instances at module level.
-  - `main.lua` is a thin stub; `manager.lua` holds the 108 methods and loads
-    on first use.
+  - `main.lua` is a thin stub; the rest loads on first use.
+- Since 1.9.0 the methods are split into parts loaded when first needed
+  (`manager.lua` lists them in `PARTS`): `pmutil.lua` (shared helpers:
+  network, files, staging/backup paths), `pmgithub.lua` (GitHub API),
+  `pminstall.lua` (install/update/remove/backup), `pmlist.lua` (plugin
+  list and dialogs), `pmdiscover.lua`, `pmpatches.lua`, `pmmaintenance.lua`
+  (install everything, reinstall, remove all, export/import). Opening the
+  home screen loads none of the big parts (~215 KB instead of ~400 KB).
+  `tls.lua` checks every download (1.8.0).
 - Since 1.7.5, closing its home screen calls `NetworkMgr:afterWifiAction`
   (next tick): if one of its actions turned Wi-Fi on, KOReader applies the
   user's "Action when done with Wi-Fi" setting. An Update started without
@@ -213,7 +229,7 @@ Installs from one zip per plugin, with a per-file fallback.
   `sub_item_table`, plus an "Updates available" group), stays open under a
   plugin's dialog, and `refreshPluginList` (called from `refreshHome`)
   redraws it in place, in the open group.
-- Its lists go through `full_screen_menu` (`manager.lua`): borderless, not a
+- Its lists go through `full_screen_menu` (`pmutil.lua`): borderless, not a
   popout (KOReader's default draws rounded corners), no page bar on a
   single page.
 

@@ -44,6 +44,12 @@
   - Specs with a stand-in class are not enough: also run the patched path
     against the real module of the KOReader checkout under the emulator
     (`kolua.sh`), on the current and the last stable versions.
+- **Plugin Manager updating itself with parts not loaded yet.** Its methods
+  live in parts loaded on first use (1.9.0). Once it has replaced its own
+  folder, a part loaded afterwards is the new version's file running against
+  the old code in memory, or a file that no longer exists. So before it
+  installs, restores, removes or re-downloads its own folder, it loads every
+  part (`PluginManager.loadAllParts`, test_lazy_parts_spec.lua).
 - **The i18n table is global.** One key, one translation fleet-wide, so keep
   `scripts/dev/check_i18n.sh` at 0. "Classic" in one plugin is « Classiques »
   in another: use whole-phrase keys.
@@ -202,6 +208,19 @@
   moved twice, Memory flipped back cards of the next grid). Use
   `self:schedule` and call `self:cancelScheduled()` when a new game starts
   (2026-11-24, game-common 1.20.0).
+- Grid line widths: read `Size.line.*` inside `paintTo` (or pass a width of
+  your own through `self:lineWidth(w)`), never into a module-level local.
+  The Display setting's thick lines scale `Size.line` only while the screen
+  paints (`game_display.lua` `withLines`); a width cached at load (as
+  sudokukiller's `LINE_W` was) or a literal `1` stays thin (2026-12-09).
+- `Blitbuffer:viewport()` does not keep fills inside the viewport: a
+  `paintRect` clipped to the viewport's width still painted pixels left of
+  it (measured 2026-12-09 on the emulator's BB8). To paint a widget into
+  part of a buffer, paint it into a buffer of its own and `blitFrom` it
+  (`board_zoom.lua` does).
+- A board drawn bigger than its rectangle (`board_zoom.lua`) clips its
+  drawing to the buffer, but `paintCircle` clips pixel by pixel: circles
+  out of view still cost their full area unless skipped first.
 - The Kobo Aura has no sound. Alerts are screen flashes plus a frontlight
   blink.
 

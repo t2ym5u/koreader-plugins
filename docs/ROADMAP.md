@@ -610,6 +610,43 @@ temps de coup, pas sur la moyenne.
 
 ---
 
+### `game-common/mcts.lua` ❌ NON FAIT — décision argumentée (2026-12-09)
+
+`hex`, `ygame` et `havannah` portent chacun un moteur MCTS+RAVE. Les fusionner
+ne vaut pas le coup.
+
+`hex` ne partage aucun code avec les deux autres : 17 de ses 319 lignes de code
+coïncident avec celles d'`ygame`, toutes des `end`, des `}` et le chargement du
+plateau. Il diffère sur chaque point qui décide de ses coups :
+
+| | hex | ygame / havannah |
+|---|---|---|
+| nœud | tableaux denses des coups légaux | tables creuses indexées par case, plateau entier parcouru |
+| poids RAVE | an/(an+n+an·n/K+1), K=600, exploration 0,05, a priori (W+0,5)/(N+1) | sqrt(K/(3n+K)), K=300, exploration 0,25, non visité = 1+random()·1e-3 (tire dans le RNG) |
+| expansion à | 3 visites | 4 visites |
+| portée AMAF | tous les coups du nœud possédés à la fin | seulement les coups à partir de cette profondeur |
+| contrôle du temps | toutes les 128 itérations | toutes les 64 / 32 |
+| extras | playouts qui sauvent les ponts, réutilisation de l'arbre (Difficile) | havannah : test anneau/pont/fourche incrémental, arrêt précoce, nul = 0,5 |
+
+Garder les coups identiques mettrait deux moteurs dans un seul fichier.
+
+`ygame` et `havannah` partagent 94 de leurs ~145 lignes de code. Un cœur commun
+prototypé pour `ygame` (rappels seulement aux grandes étapes : remise à zéro
+par itération, coup par pas de descente, playout par itération) a choisi des
+coups identiques sur 120 positions aléatoires, mais a fait 5,0 % d'itérations
+par seconde en moins sous le LuaJIT de l'émulateur ; sa variante la plus
+légère (seul le playout en rappel) en perdait encore 3,6 %. Sur une Kobo, où le
+plafond de temps CPU termine chaque recherche Difficile, ce sont directement
+des playouts en moins. Un module à deux consommateurs enfreint aussi la règle
+de périmètre de game-common : chaque plugin game-common le téléchargerait.
+
+À faire plutôt, jeu par jeu et avec des parties mesurées depuis des ouvertures
+aléatoires : porter vers `ygame`/`havannah` les nœuds en tableaux denses de
+`hex`, son calendrier RAVE et sa réutilisation de l'arbre. Cela change leur
+jeu : c'est un chantier de force, pas un refactoring.
+
+---
+
 ## Phase F — `arrowwords` : un vrai mots fléchés ❌ NON FAIT, et pourquoi
 
 Demandé le 2026-09-30, évalué, **décliné en connaissance de cause**.

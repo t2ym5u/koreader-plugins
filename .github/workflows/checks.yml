@@ -1,0 +1,52 @@
+name: Checks
+
+# Specs and static checks over every released plugin and both shared libs,
+# the same ones docs/dev/TESTING.md asks for before showing a change. Up to
+# 2026-12-09 CI only built zips and the manifest (audit 2026-12-08).
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      # Specs run on Lua 5.5 with busted, as on the owner's machine (Homebrew),
+      # plus the `bit` shim in scripts/dev/bitshim. Third-party actions are
+      # pinned to a commit.
+      - uses: leafo/gh-actions-lua@32909a2dea0a48c433aec79e7fcd31b4cd55800f # v13.1.0
+        with:
+          luaVersion: "5.5"
+      - uses: leafo/gh-actions-luarocks@1c4a92caecc8f6850f673cbadfd57b3e555417ce # v6.1.1
+
+      - name: Install busted, LuaJIT and luacheck
+        run: |
+          luarocks install busted
+          sudo apt-get update -qq
+          # LuaJIT for check_globals / check_i18n; luacheck does not run on Lua 5.5.
+          sudo apt-get install -y -qq luajit lua-check unzip
+
+      - name: Specs
+        run: JOBS="$(nproc)" scripts/dev/run_specs.sh --all
+
+      - name: Globals
+        run: LUAJIT=luajit scripts/dev/check_globals.sh
+
+      - name: Translations
+        run: LUAJIT=luajit scripts/dev/check_i18n.sh
+
+      - name: luacheck (blocking subset)
+        run: LUACHECK="$(command -v luacheck)" scripts/dev/check_lua.sh
+
+      - name: luacheck (full report, never fails)
+        run: LUACHECK="$(command -v luacheck)" scripts/dev/check_lua.sh --report | tail -40

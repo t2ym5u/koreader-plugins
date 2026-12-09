@@ -10,6 +10,7 @@ documents the tools it relies on.
 | `run_specs.sh` | busted specs, one line per plugin/lib, strict exit code | no |
 | `check_i18n.sh` (+ `i18n_conflicts.lua`) | English keys translated differently by two plugins | no |
 | `check_globals.sh` | globals read or written that Lua/KOReader do not provide (typos, missing `local`) | no |
+| `check_lua.sh` (+ `/.luacheckrc`) | luacheck: syntax, unreachable code, a field set twice; `--report` adds unused/shadowed variables | no |
 | `render_screen.lua` | headless render of a game screen to PNG | no |
 | `startup_cost.lua` | heap/time each plugin costs at KOReader startup | no |
 | `open_close_probe.lua` | open / new game / close / reopen smoke test + memory retained after close | no |
@@ -95,6 +96,24 @@ scripts/dev/check_i18n.sh          # prints CONFLICT lines + "conflicts: N", exi
 It checks `game-common/i18n.lua` plus every `*.koplugin/i18n_fr.lua`, except
 the set-aside plugins and `_skeleton`. `i18n_conflicts.lua` is pure Lua 5.1,
 and `LUAJIT=` can point at any LuaJIT.
+
+### check_lua.sh
+
+```bash
+scripts/dev/check_lua.sh            # blocking subset, exit 1 on a finding
+scripts/dev/check_lua.sh --report   # every warning, never fails
+```
+
+luacheck over every released plugin and both libs, configured in
+`.luacheckrc` at the monorepo root (KOReader's LuaJIT standard; globals left
+to `check_globals.sh`). Blocking: syntax errors, unreachable code, a loop that
+runs at most once (5xx), a table field set twice (314), a read-only field
+written (12x). An intended case gets an inline `-- luacheck: ignore <code>`
+with the reason. The report adds unused and shadowed variables: worth a look
+when touching a file, not a release of every plugin on their own. luacheck
+does not run on Lua 5.5: install it for LuaJIT/5.1
+(`luarocks --lua-version 5.1 --lua-dir=$(brew --prefix luajit) install --local luacheck`),
+or set `LUACHECK`.
 
 ### check_globals.sh
 

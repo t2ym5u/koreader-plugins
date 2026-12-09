@@ -36,8 +36,10 @@ are not repeated here.
   scripts/dev/run_specs.sh <plugin> ...   # or --changed; busted can exit 0 on errors: read the summary
   scripts/dev/check_i18n.sh               # must stay at 0 conflicts
   scripts/dev/check_globals.sh            # no unknown global read or written
+  scripts/dev/check_lua.sh                # luacheck, blocking subset (--report: everything)
   ```
-  plus headless renders you actually looked at, for any visible change.
+  plus headless renders you actually looked at, for any visible change. CI
+  (`.github/workflows/checks.yml`) runs the same four on every push to master.
 - **Release**: only in the order of `docs/dev/RELEASE.md`, after the GO.
 - **Set-aside plugins** (`kakuro`, `arrowwords`, `startmenu`, `boggleparty`, `doubleornothing`,
   `chesscourse`):

@@ -30,6 +30,12 @@ skeleton has no lazyrequire and no module guard.
   - "New game" in the action bar once the round is over;
   - menu in the fleet order: New game, Daily, Difficulty, Size…, Rules;
   - rules popup in EN and FR.
+- [ ] A single-player puzzle defines `solveRecord()` (nil until the player
+      solved it; size and level): records, and the Dashboard's Daily
+      Challenge marked done on the solve (`tracks.koplugin/screen.lua`).
+- [ ] A board whose cells can fall under 7 mm (58 px at 212 dpi, landscape
+      included) builds its widget through a `makeWidget(scale)` function and
+      attaches `board_zoom` to it (see ARCHITECTURE.md, and go or nonogram).
 - [ ] `i18n_fr.lua` with fr/es/de, and 0 conflicts.
 - [ ] Generator:
   - deterministic per seed, capped by counts only;
@@ -40,7 +46,11 @@ skeleton has no lazyrequire and no module guard.
       regenerating (`Board:new{ empty = true }`). Old save formats are read or
       ignored safely.
 - [ ] Specs for the logic, saves and determinism, plus timing bounds.
-- [ ] Renders checked in portrait and landscape, FR and EN, at 212 dpi.
+- [ ] Renders checked in portrait and landscape, FR and EN, at 212 dpi,
+      also with Display → large text, thick lines and landscape controls on
+      the left (`SETUP='G_reader_settings:saveSetting("game_common_display",
+      {text="large", lines="thick", controls="left"})'`). Grid lines come
+      from `Size.line.*` read in `paintTo` or `self:lineWidth(w)`.
 - [ ] `_meta.lua` (no `name`), `CHANGELOG.md`, `README.md` in fleet style with
       `images/<id>.png`, `LICENSE`, `CONTRIBUTING.md`, `.busted`.
 - [ ] Category in `.github/scripts/categories.json`; utilities also go in
