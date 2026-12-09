@@ -36,8 +36,10 @@ jobs:
           # LuaJIT for check_globals / check_i18n; luacheck does not run on Lua 5.5.
           sudo apt-get install -y -qq luajit lua-check unzip
 
+      # Time bounds in the specs are Mac CPU seconds; this runner is about
+      # 2-3x slower (scripts/dev/time_scale.lua). VERBOSE: show what failed.
       - name: Specs
-        run: JOBS="$(nproc)" scripts/dev/run_specs.sh --all
+        run: SPEC_TIME_FACTOR=3 VERBOSE=1 JOBS="$(nproc)" scripts/dev/run_specs.sh --all
 
       - name: Globals
         run: LUAJIT=luajit scripts/dev/check_globals.sh

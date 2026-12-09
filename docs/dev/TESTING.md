@@ -15,6 +15,11 @@ scripts/dev/check_lua.sh                     # luacheck (blocking subset)
   `check_lua.sh` on every push to master (`.github/workflows/checks.yml`,
   Lua 5.5 + busted + the bit shim, as here). A red run means a broken
   master: fix it before the next release.
+- Time bounds in specs are CPU seconds on the owner's Mac. The CI runner is
+  about 2-3x slower, so CI sets `SPEC_TIME_FACTOR=3`: `run_specs.sh` then
+  loads `scripts/dev/time_scale.lua` (LUA_INIT), which divides `os.clock()`
+  by it. Its first run without it failed five generator time bounds
+  (2026-12-09).
 
 - `--all` runs the dirs in parallel (`JOBS`, default the CPU count). A spec
   with a timing bound must keep a margin for that load.

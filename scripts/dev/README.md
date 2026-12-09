@@ -10,6 +10,7 @@ documents the tools it relies on.
 | `run_specs.sh` | busted specs, one line per plugin/lib, strict exit code | no |
 | `check_i18n.sh` (+ `i18n_conflicts.lua`) | English keys translated differently by two plugins | no |
 | `check_globals.sh` | globals read or written that Lua/KOReader do not provide (typos, missing `local`) | no |
+| `time_scale.lua` | loaded by `run_specs.sh` when `SPEC_TIME_FACTOR` is set: scales `os.clock()` for slower machines (CI) | no |
 | `check_lua.sh` (+ `/.luacheckrc`) | luacheck: syntax, unreachable code, a field set twice; `--report` adds unused/shadowed variables | no |
 | `render_screen.lua` | headless render of a game screen to PNG | no |
 | `startup_cost.lua` | heap/time each plugin costs at KOReader startup | no |

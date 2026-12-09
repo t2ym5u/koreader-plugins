@@ -12,6 +12,8 @@
 # the shim sudoku specs error out while busted still exits 0).
 # Exit status: non-zero if any dir had a failure/error, or if busted printed
 # no "N successes / ..." summary line (= it crashed before running).
+# SPEC_TIME_FACTOR=3 divides os.clock() by 3 in the specs (time_scale.lua):
+# their time bounds are Mac CPU seconds; CI runs on a slower machine.
 # Env: REPO (monorepo root), BUSTED (default busted), VERBOSE=1 prints the
 #      full busted output of failing dirs, SPECS a glob of spec files to run
 #      instead of test_*_spec.lua (dirs without a match print "(no specs)"),
@@ -70,7 +72,7 @@ run_one() {
   if [[ ${#specs[@]} -eq 0 ]]; then
     printf '%-18s (no specs)\n' "$label:"; return 0
   fi
-  out="$(cd "$REPO/$d" && LUA_PATH="$DEV_DIR/bitshim/?.lua;;" "$BUSTED" $SPECS 2>&1)"
+  out="$(cd "$REPO/$d" && LUA_PATH="$DEV_DIR/bitshim/?.lua;;" LUA_INIT="${SPEC_TIME_FACTOR:+@$DEV_DIR/time_scale.lua}" "$BUSTED" $SPECS 2>&1)"
   summary="$(printf '%s\n' "$out" | grep -E '^[0-9]+ success' | tail -1)"
   status=OK
   if [[ -z "$summary" ]]; then
