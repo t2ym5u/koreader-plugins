@@ -13,7 +13,7 @@ REPO="${REPO:-$(cd "$DEV_DIR/../.." && pwd -P)}"
 # Default: a KOReader checkout next to this monorepo, with a built emulator
 # (make emulator) -- koreader/koreader-emulator-<arch>/koreader.
 if [ -z "${KOREADER_EMU:-}" ]; then
-  KOREADER_EMU="$(ls -d "$REPO"/../koreader/koreader-emulator-*/koreader 2>/dev/null | head -1)"
+  KOREADER_EMU="$(ls -d "$REPO"/../koreader/koreader-emulator-*/koreader 2>/dev/null | head -1 || true)"
 fi
 LUAJIT="${LUAJIT:-$KOREADER_EMU/luajit}"
 SKIP=" kakuro arrowwords startmenu boggleparty doubleornothing chesscourse _skeleton "
