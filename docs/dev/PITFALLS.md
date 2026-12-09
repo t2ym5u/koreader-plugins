@@ -202,6 +202,15 @@
   2026-11-24). `saveState` defers it; code that calls `self.settings:flush()`
   itself on every move brings the cost back.
 
+- **`verify = "none"` turns off a check KOReader would make.** KOReader
+  ships a CA list (`data/ca-bundle.crt`, since mid-2026), and its LuaSec
+  checks certificates by default from its October 2026 builds. On
+  v2026.07.2 and older, `verify = "peer"` with that `cafile` checks the
+  chain but **not the host name**. Plugin Manager's `tls.lua` (1.8.0) does
+  both and also limits the hosts; reuse it for any new download code.
+  converter (exchange rates) and bookdrop (WebDAV password) still connect
+  unchecked (audit 2026-12-08).
+
 - Kobo Aura: 256 MB RAM, single core, landscape possible, an accelerometer
   that KOReader does not use, no physical page-turn buttons.
 - A Kobo may not know its time zone, so converter / almanac offer a home
