@@ -19,6 +19,16 @@
 - **`_meta.lua` must not set `name`** (deprecated since KOReader 2026.03).
   KOReader keys a plugin on its directory name, which must equal
   `main.lua`'s `name`, or settings and stats go to the wrong file.
+- **Raw FFI arrays have no bounds check.** textadventure keeps the story in
+  an FFI `uint8_t[]`: an address taken from a crafted or damaged file wrote
+  outside it and crashed KOReader (busted, without FFI, only raised an
+  error). Validate the file's header at load, keep a margin past the end,
+  check the pc and anything that can walk further (textadventure 1.1.11,
+  checked against 12 real IF Archive stories on 2026-12-09).
+- **A Blitbuffer colour compared with `==` to nil raises on the device.**
+  `Blitbuffer.COLOR_*` are cdata whose `__eq` fails against a non-colour;
+  busted (Lua 5.5, no FFI) cannot show it. Use `rawequal` or test for nil
+  first (`keyboard_widget.lua`'s `sameColor`, found in a render 2026-12-09).
 - **A field named like a method hides the method.** `self.undo = UndoStack`
   hides `Board:undo()`, so screens must call `Board.undo(self.board)`.
   nonogram, numberlink and slitherlink crashed on Undo because of this.

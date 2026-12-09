@@ -89,8 +89,8 @@ repos, archive or delete. A GO for one batch does not cover the next.
    manifest `retired` key, which Plugin Manager uses to offer removal. Then
    run `python3 .github/scripts/update_manifest.py` and
    `./scripts/build_release.sh`.
-3. Also add it to the exclusion lists in `scripts/bump_versions.sh` and
-   `scripts/sync_community_files.sh`.
+3. Also add it to the exclusion lists in `scripts/bump_versions.sh`,
+   `scripts/sync_community_files.sh` and `scripts/sync_workflow.sh`.
 4. `rm dist/<id>.zip` (build_release does not delete stale zips), then run
    `git rm --cached` on it.
 5. Update the plugin counts in `README.md` and `docs/README.md`, remove the

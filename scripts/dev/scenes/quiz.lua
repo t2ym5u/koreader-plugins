@@ -13,6 +13,9 @@ for _q, winners in ipairs{ { 1, 3 }, { 1, 2, 3 } } do
     for _i, w in ipairs(winners) do scr:onScorePlayer(w) end
     scr:onNextQuestion()
 end
--- A few seconds of the countdown go by.
-for _s = 1, 12 do scr:_onTick(scr._tick_gen) end
+-- A few seconds of the countdown go by: the countdown reads its clock
+-- (a game-common Timer, quiz 1.6.10), so the clock is moved back 12 s and
+-- one tick shows it.
+scr._clock._start_at = scr._clock._start_at - 12
+scr:_onTick(scr._tick_gen)
 scr:_stopCountdown()

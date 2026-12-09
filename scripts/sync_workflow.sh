@@ -58,8 +58,13 @@ sync_plugin() {
 echo "Syncing release workflow to all plugin submodules..."
 echo ""
 
+# Set-aside plugins: their repos are archived, a push would fail and leave a
+# local commit behind (docs/dev/RELEASE.md, Retiring a plugin).
+SET_ASIDE=" kakuro arrowwords startmenu boggleparty doubleornothing chesscourse "
+
 while IFS= read -r dir; do
   [[ "$dir" == "game-common" || "$dir" == "sudoku-common" ]] && continue
+  [[ "$SET_ASIDE" == *" ${dir%.koplugin} "* ]] && { skipped+=("$dir (set aside)"); continue; }
   sync_plugin "$dir" || failed+=("$dir (error)")
 done < <(git -C "$ROOT" submodule status | awk '{print $2}')
 
