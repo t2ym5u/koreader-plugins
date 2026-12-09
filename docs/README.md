@@ -128,7 +128,7 @@ A collection of game and utility plugins for [KOReader](https://koreader.rocks/)
 | [Wordle](https://github.com/t2ym5u/wordle.koplugin) | Guess the 5-letter word in 6 tries |
 | [XV Sudoku](https://github.com/t2ym5u/xvsudoku.koplugin) | Sudoku with X and V between cells: X for two digits adding up to 10, V for 5. |
 | [Y](https://github.com/t2ym5u/ygame.koplugin) | Y — join the three sides of the triangle with one group of stones, against the AI or a friend. |
-| [Yahtzee](https://github.com/t2ym5u/yahtzee.koplugin) | Classic five-dice game: roll, hold and fill your score sheet. Solo, hotseat or against the computer. |
+| [Five Dice](https://github.com/t2ym5u/yahtzee.koplugin) | Classic five-dice game: roll, hold and fill your score sheet. Solo, hotseat or against the computer. |
 
 ---
 

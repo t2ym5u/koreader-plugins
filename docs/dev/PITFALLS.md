@@ -221,6 +221,10 @@
 - A board drawn bigger than its rectangle (`board_zoom.lua`) clips its
   drawing to the buffer, but `paintCircle` clips pixel by pixel: circles
   out of view still cost their full area unless skipped first.
+- A zoomed view with frozen clue strips must stop on cell edges: scrolled
+  half a row, the strip showed a sliver of that row's clue under the frozen
+  corner, read as a stray line (nonogram, fixed 2026-12-09). `board_zoom.lua`
+  snaps the view when a screen gives both `frozen` and `locate`; give both.
 - The Kobo Aura has no sound. Alerts are screen flashes plus a frontlight
   blink.
 

@@ -645,6 +645,16 @@ aléatoires : porter vers `ygame`/`havannah` les nœuds en tableaux denses de
 `hex`, son calendrier RAVE et sa réutilisation de l'arbre. Cela change leur
 jeu : c'est un chantier de force, pas un refactoring.
 
+✅ **Fait le 2026-12-09** (`ygame`, `havannah`, fichiers `ai.lua` seulement) :
+nœuds denses, pondération RAVE et a priori de `hex`, réutilisation de l'arbre
+en Difficile (plafonnée à 150 000 coups stockés). Itérations/s ×3 à ×3,2.
+Matchs contre l'ancien moteur, mêmes budgets, ouvertures aléatoires, couleurs
+alternées : Difficile 0,81 ± 0,05 (Y 11 rangs), 0,85 ± 0,07 (Y 13), 0,70 ± 0,06
+(Havannah côté 6), 0,68 ± 0,12 (côté 8) ; Facile et Moyen gardent leur force
+(exploration plus large conservée). Pire coup Difficile ×25 : Y 13 rangs
+2,36 → 1,56 s, Havannah côté 8 3,59 → 2,53 s. Le gain vient de la formule
+RAVE de `hex` (le nouveau moteur avec l'ancienne formule fait 105-105).
+
 ---
 
 ## Phase F — `arrowwords` : un vrai mots fléchés ❌ NON FAIT, et pourquoi
@@ -854,6 +864,10 @@ nombre d'affaires, qui se répètent vite quand on joue souvent à deux.
 |---|---|---|---|---|
 | fr (2026-11-12) | 89 | 176 | 116 | 112 |
 | en (2026-11-12) | 90 | 183 | 116 | 125 |
+| fr (2026-11-13, detective 1.4.0) | 334 | 311 | 200 | 192 |
+| en (2026-12-09) | 363 | 325 | 183 | 194 |
+
+✅ Objectif atteint dans les deux langues (2026-12-09 pour l'anglais).
 
 Objectif : au moins 300 affaires par langue, réparties dans les 5 thèmes
 (`history`, `art`, `science`, `fiction`, `world`), et 50 % de suspects, lieux
@@ -862,14 +876,14 @@ pas de crimes violents. Une affaire qui nomme sa victime (`victim`) doit citer
 exactement le `name` d'un suspect. Vérifier aussi que l'historique anti-répétition
 du jeu suit la nouvelle taille.
 
-### Captures d'écran des README en anglais (noté le 2026-11-18) — fait le 2026-11-24 sauf `textadventure`
+### Captures d'écran des README en anglais (noté le 2026-11-18) — ✅ fait (2026-11-24, `textadventure` le 2026-12-09)
 
 Fait le 2026-11-24 : 13 captures étaient en français (les autres sont en
 anglais ou sans texte) ; 12 sont refaites en anglais, à leur taille d'origine
 (1080×1440 à 300 dpi, almanac 758×1024), et chaque scène est rejouable depuis
 `scripts/dev/scenes/<id>.lua` (commande en tête de fichier). Reste
-`textadventure` : il faut une histoire anglaise (`STORY=…/Advent.z5`, Colossal
-Cave, IF Archive) ; la scène est écrite mais pas encore rendue.
+`textadventure` : rendue le 2026-12-09 avec `STORY=…/Advent.z5` (Colossal
+Cave, IF Archive games/zcode/), scène `scripts/dev/scenes/textadventure.lua`.
 
 Les README sur GitHub sont en anglais, mais une partie des captures montre le
 jeu en français. Refaire en anglais la capture de chaque plugin

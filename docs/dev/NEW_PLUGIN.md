@@ -66,5 +66,13 @@ fell behind the fleet and was deleted on 2026-12-09).
   private persons.
 - Avoid trademarks in names and in generated content where possible. For
   example "Word tile game", not Scrabble.
+- No trademarked or copyrighted characters, works or brands in content
+  either (word lists, cards, questions, phrases, stories), in any language:
+  no Disney, Marvel, Nintendo, Astérix, Tintin, Harry Potter, film or TV
+  series quotes, toy or product brands. Public-domain characters and
+  traditional works are fine: fairy tales, folklore, myths, and classics
+  whose author died more than 70 years ago (Sherlock Holmes, Dracula,
+  Alice, the 1926 Winnie-the-Pooh book names). Owner's decision,
+  2026-12-09.
 - French first-class: French UI strings and French content banks where the
   game has text.
