@@ -1,7 +1,7 @@
 # Writing a new plugin: checklist
 
-Start from an existing plugin of the same kind, not from `_skeleton`. The
-skeleton has no lazyrequire and no module guard.
+Start from an existing plugin of the same kind (the old `_skeleton` template
+fell behind the fleet and was deleted on 2026-12-09).
 
 | Kind | Good reference |
 |---|---|

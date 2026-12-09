@@ -121,9 +121,9 @@ repos, archive or delete. A GO for one batch does not cover the next.
 
 ## GitHub conventions
 
-They apply to every active `t2ym5u/*.koplugin` repo. Skip `_skeleton.koplugin`
-(template), `game-common`/`sudoku-common` (shared libraries, not plugins) and
-the set-aside plugins. `checkers.koplugin` is a fork (§ Forks) and is treated
+They apply to every active `t2ym5u/*.koplugin` repo. Skip
+`game-common`/`sudoku-common` (shared libraries, not plugins) and the
+set-aside plugins. `checkers.koplugin` is a fork (§ Forks) and is treated
 like the others.
 
 ### Topic

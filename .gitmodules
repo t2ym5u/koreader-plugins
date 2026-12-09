@@ -2,10 +2,6 @@
 	path = 2048.koplugin
 	url = https://github.com/t2ym5u/2048.koplugin.git
 	branch = main
-[submodule "_skeleton.koplugin"]
-	path = _skeleton.koplugin
-	url = https://github.com/t2ym5u/_skeleton.koplugin.git
-	branch = main
 [submodule "anagram.koplugin"]
 	path = anagram.koplugin
 	url = https://github.com/t2ym5u/anagram.koplugin.git
