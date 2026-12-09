@@ -37,7 +37,7 @@ import textwrap
 from pathlib import Path
 
 REPO = Path(os.environ.get("REPO") or Path(__file__).resolve().parents[2])
-EXCLUDED = {"kakuro", "arrowwords", "startmenu", "boggleparty", "doubleornothing", "_skeleton"}
+EXCLUDED = {"kakuro", "arrowwords", "startmenu", "boggleparty", "doubleornothing"}
 VER_RE = re.compile(r'(version\s*=\s*")(\d+)\.(\d+)\.(\d+)(")')
 
 

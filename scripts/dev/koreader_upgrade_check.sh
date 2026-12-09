@@ -24,7 +24,7 @@ REPO="${REPO:-$(cd "$DEV_DIR/../.." && pwd -P)}"
 KOREADER="${KOREADER:-$(cd "$REPO/../koreader" 2>/dev/null && pwd -P)}"
 WORK="${WORK:-${TMPDIR:-/tmp}/koplugins-dev}"
 RADAR="${RADAR:-$HOME/Projets/github/repo-radar/src/cli.js}"
-SKIP=" kakuro arrowwords startmenu boggleparty doubleornothing chesscourse _skeleton "
+SKIP=" kakuro arrowwords startmenu boggleparty doubleornothing chesscourse "
 LOGS="$WORK/upgrade-check"
 
 usage() { sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }

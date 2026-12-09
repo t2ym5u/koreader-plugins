@@ -24,7 +24,7 @@ DEV_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="${REPO:-$(cd "$DEV_DIR/../.." && pwd -P)}"
 BUSTED="${BUSTED:-busted}"
 SPECS="${SPECS:-test_*_spec.lua}"
-SKIP=" kakuro arrowwords startmenu boggleparty doubleornothing chesscourse _skeleton "
+SKIP=" kakuro arrowwords startmenu boggleparty doubleornothing chesscourse "
 JOBS="${JOBS:-$(sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 1)}"
 
 usage() { sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }

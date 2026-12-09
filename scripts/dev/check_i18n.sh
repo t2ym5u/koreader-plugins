@@ -4,7 +4,7 @@
 #   scripts/dev/check_i18n.sh            # exit 1 on any conflict
 # Checks game-common/i18n.lua, the strings of game-common/puzzle_stats.lua and game_display.lua
 # and every *.koplugin/i18n_fr.lua except the
-# set-aside plugins and _skeleton. Runs with the emulator's LuaJIT (any
+# set-aside plugins. Runs with the emulator's LuaJIT (any
 # LuaJIT/Lua 5.1 works: set LUAJIT to override).
 # Env: REPO, KOREADER_EMU, LUAJIT.
 set -euo pipefail
@@ -16,7 +16,7 @@ if [ -z "${KOREADER_EMU:-}" ]; then
   KOREADER_EMU="$(ls -d "$REPO"/../koreader/koreader-emulator-*/koreader 2>/dev/null | head -1 || true)"
 fi
 LUAJIT="${LUAJIT:-$KOREADER_EMU/luajit}"
-SKIP=" kakuro arrowwords startmenu boggleparty doubleornothing chesscourse _skeleton "
+SKIP=" kakuro arrowwords startmenu boggleparty doubleornothing chesscourse "
 command -v "$LUAJIT" >/dev/null 2>&1 || [[ -x "$LUAJIT" ]] || {
   echo "error: no LuaJIT at $LUAJIT (set KOREADER_EMU or LUAJIT)" >&2; exit 2; }
 files=("$REPO/game-common/i18n.lua" "$REPO/game-common/puzzle_stats.lua" "$REPO/game-common/game_display.lua")

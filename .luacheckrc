@@ -21,5 +21,4 @@ exclude_files = {
     "**/common/**",                              -- symlinks to the shared libs
     "kakuro.koplugin/**", "arrowwords.koplugin/**", "startmenu.koplugin/**",
     "boggleparty.koplugin/**", "doubleornothing.koplugin/**", "chesscourse.koplugin/**",
-    "_skeleton.koplugin/**",
 }

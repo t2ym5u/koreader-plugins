@@ -576,7 +576,7 @@ def main() -> int:
     skipped = []
 
     for koplugin_dir in sorted(ROOT.glob("*.koplugin")):
-        # Skip template directories (e.g. _skeleton.koplugin).
+        # Skip template directories (a name starting with "_").
         if koplugin_dir.name.startswith("_"):
             continue
 

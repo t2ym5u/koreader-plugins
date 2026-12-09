@@ -15,7 +15,7 @@ export LC_ALL=C   # bytecode listings hold raw bytes of non-ASCII strings
 DEV_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="${REPO:-$(cd "$DEV_DIR/../.." && pwd -P)}"
 LUAJIT="${LUAJIT:-luajit}"
-SKIP=" kakuro arrowwords startmenu boggleparty doubleornothing chesscourse _skeleton "
+SKIP=" kakuro arrowwords startmenu boggleparty doubleornothing chesscourse "
 
 # Lua 5.1 / LuaJIT
 ALLOWED=" _G _VERSION assert collectgarbage coroutine debug dofile error getfenv

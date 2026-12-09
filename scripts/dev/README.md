@@ -76,8 +76,8 @@ scripts/dev/run_specs.sh --all                      # every *.koplugin + game-co
   `(no specs)` for a dir without specs.
 - Exits 1 if any dir had failures or errors, or printed no
   `N successes / ...` line (busted crashed before running).
-- Never runs kakuro, arrowwords, startmenu, boggleparty, doubleornothing,
-  chesscourse or `_skeleton`.
+- Never runs kakuro, arrowwords, startmenu, boggleparty, doubleornothing or
+  chesscourse.
 - Runs `JOBS` dirs at once (default: the CPU count) and prints them in order
   once all are done: `--all` takes about 2.5 min instead of 10 on this Mac.
   `JOBS=1` runs one at a time, printing as it goes.
@@ -95,7 +95,7 @@ scripts/dev/check_i18n.sh          # prints CONFLICT lines + "conflicts: N", exi
 ```
 
 It checks `game-common/i18n.lua` plus every `*.koplugin/i18n_fr.lua`, except
-the set-aside plugins and `_skeleton`. `i18n_conflicts.lua` is pure Lua 5.1,
+the set-aside plugins. `i18n_conflicts.lua` is pure Lua 5.1,
 and `LUAJIT=` can point at any LuaJIT.
 
 ### check_lua.sh

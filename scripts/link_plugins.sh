@@ -56,17 +56,12 @@ echo ""
 # sudoku-common is already physically duplicated inside each plugin's common/ — no symlink needed
 link "game-common"
 
-# All .koplugin directories (excluding development templates)
-EXCLUDE_PLUGINS=("_skeleton.koplugin")
-
+# All .koplugin directories, except a name starting with "_" (a template,
+# never a plugin: update_manifest.py skips them too).
 for plugin_dir in "$SCRIPT_DIR"/*.koplugin; do
     [[ -d "$plugin_dir" ]] || continue
     name="$(basename "$plugin_dir")"
-    skip=false
-    for excl in "${EXCLUDE_PLUGINS[@]}"; do
-        [[ "$name" == "$excl" ]] && skip=true && break
-    done
-    $skip && echo "  skip  $name (excluded)" && continue
+    [[ "$name" == _* ]] && echo "  skip  $name (template)" && continue
     link "$name"
 done
 
