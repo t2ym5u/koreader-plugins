@@ -92,3 +92,48 @@
   acceptation après confiance.
 - **Déjà vérifié par l'agent** : badssl.com (auto-signé, mauvais nom, expiré) refusé puis
   accepté une fois épinglé, sur les deux versions de LuaSec ; aucun vrai serveur WebDAV essayé.
+
+## T-09 · 2026-12-09 · Zoom en paysage et sur les Sudoku 16×16
+
+- **Quand** : ▶ maintenant
+- **Version** : game-common 1.25.0, sudoku-common 1.16.0 (monorepo `8ed2938`)
+- **Étapes** : 1. Tracks, Bridges ou Battleship en paysage : menu → « Agrandir le plateau ».
+  2. Un Sudoku 16×16 (portrait) : même entrée, puis Astuce. 3. Tents ou Magnets zoomé : faire
+  glisser jusqu'aux bords.
+- **Attendu** : cases d'environ 9 mm ; les indices de Tents (droite, bas) et Magnets (4 côtés)
+  restent visibles ; l'Astuce amène sa case dans la vue ; chaque tap agit sur la case visée.
+- **Déjà vérifié par l'agent** : specs, taps simulés sur le coin opposé, rendus FR regardés
+  (Tracks paysage, Tents, Magnets, Sudoku 16×16), rendus par défaut identiques à l'octet.
+
+## T-10 · 2026-12-09 · Traits épais sur les plateaux dessinés à la main
+
+- **Quand** : ▶ maintenant
+- **Version** : 128 plugins du 2026-12-09 (monorepo `8ed2938`)
+- **Étapes** : 1. Menu → Affichage → traits épais. 2. Ouvrir Échecs, Go, Othello, 2048,
+  Slitherlink, Puissance 4.
+- **Attendu** : lignes et contours plus épais et lisibles, sans chevauchement des pièces ni des
+  chiffres ; en traits normaux, aucun changement.
+- **Déjà vérifié par l'agent** : 54 rendus par défaut identiques à l'octet, rendus en traits
+  épais regardés pour 6 jeux. Aux Échecs, les lignes intérieures restent peu visibles.
+
+## T-11 · 2026-12-09 · Nouvelle IA de Y et Havannah
+
+- **Quand** : ▶ maintenant
+- **Version** : Y 1.1.1, Havannah 1.1.1
+- **Étapes** : 1. Jouer une partie en Difficile sur le plus grand plateau de chaque jeu.
+  2. Quitter le jeu, en relancer un autre.
+- **Attendu** : chaque coup de l'ordinateur en moins de 3 s ; jeu sensiblement plus fort
+  qu'avant ; pas de lenteur après la sortie du jeu (arbre libéré).
+- **Déjà vérifié par l'agent** : matchs contre l'ancien moteur (Difficile 0,81 Y / 0,70
+  Havannah), pire coup estimé ×25 : 1,56 s (Y 13 rangs) et 2,53 s (Havannah côté 8).
+
+## T-12 · 2026-12-09 · Five Dice (ex-Yahtzee) et paquets de Who Am I
+
+- **Quand** : ▶ maintenant
+- **Version** : yahtzee 1.0.15 (Five Dice), whoami 1.1.13
+- **Étapes** : 1. Ouvrir Cinq dés : nom dans le menu Jeux et le Dashboard, une partie en cours
+  reprise. 2. Who Am I : liste des paquets.
+- **Attendu** : « Cinq dés » partout, partie et scores conservés ; paquets « Personnages de
+  livres », « Héros et méchants de fiction », « Fables et contes pour enfants », « Grandes
+  histoires ».
+- **Déjà vérifié par l'agent** : specs, capture du README refaite en anglais.
