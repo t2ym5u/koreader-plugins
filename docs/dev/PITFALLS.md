@@ -22,6 +22,18 @@
 - **A field named like a method hides the method.** `self.undo = UndoStack`
   hides `Board:undo()`, so screens must call `Board.undo(self.board)`.
   nonogram, numberlink and slitherlink crashed on Undo because of this.
+- **A plugin that patches KOReader's own code breaks on KOReader updates,
+  with no error until the patched path runs.** opdsdir wraps `OPDSBrowser`;
+  KOReader's "OPDS update" (2026-10-31) changed `checkSyncDownload`'s
+  argument and `fetchFeed`'s return values, so the long-press Sync crashed
+  KOReader and the catalog cache stopped working (fixed 2026-12-09).
+  - Wrap with `...` and return every value; feature-detect the new API
+    (opdsdir checks `setCatalogDownloadDir`) and keep both versions working.
+  - Prefer wrapping a KOReader dialog to replacing it, or its new buttons
+    disappear.
+  - Specs with a stand-in class are not enough: also run the patched path
+    against the real module of the KOReader checkout under the emulator
+    (`kolua.sh`), on the current and the last stable versions.
 - **The i18n table is global.** One key, one translation fleet-wide, so keep
   `scripts/dev/check_i18n.sh` at 0. "Classic" in one plugin is « Classiques »
   in another: use whole-phrase keys.
@@ -97,6 +109,14 @@
 
 ## Generators and gameplay
 
+- **A time bound measured under Lua 5.5 says little about the Kobo.** The
+  specs run on Homebrew's Lua 5.5 with the pure-Lua `bit` shim, much slower
+  than the device's LuaJIT on bit-heavy generators, and Lua 5.5's
+  `math.random` draws other grids than LuaJIT's for the same seed. Dot
+  Sudoku's consecutive Hard took 7.8 s there against an 8 s bound (flaky),
+  and 0.02-0.26 s under the emulator's LuaJIT (2026-12-09). Measure the
+  device cost with the emulator's `luajit` × 25, and keep the spec bound
+  at least twice the worst grid measured under Lua 5.5.
 - **French word lists have two sources (2026-11-24).**
   `boggle.koplugin/words_fr.lua` keeps its original list in its first
   `[[...]]` block, and the Grammalecte lexicon's forms in a second one
